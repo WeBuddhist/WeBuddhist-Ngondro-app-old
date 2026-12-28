@@ -244,6 +244,11 @@ abstract final class Brand {
     'BRAND_FEATURE_FOUR_THOUGHTS',
   );
 
+  /// The refuge counter. Built for Ngondro too.
+  static const bool featureRefuge = bool.fromEnvironment(
+    'BRAND_FEATURE_REFUGE',
+  );
+
   /// The shortcuts row and My practices on Home. Off, both stay in the
   /// Practice tab.
   static const bool featureHomePractices = bool.fromEnvironment(
@@ -265,6 +270,7 @@ abstract final class Brand {
     BrandFeature.poems => featurePoems,
     BrandFeature.learn => featureLearn,
     BrandFeature.fourThoughts => featureFourThoughts,
+    BrandFeature.refuge => featureRefuge,
     BrandFeature.homePractices => featureHomePractices,
   };
 
@@ -315,6 +321,7 @@ abstract final class Brand {
     'BRAND_FEATURE_POEMS': featurePoems,
     'BRAND_FEATURE_LEARN': featureLearn,
     'BRAND_FEATURE_FOUR_THOUGHTS': featureFourThoughts,
+    'BRAND_FEATURE_REFUGE': featureRefuge,
     'BRAND_FEATURE_HOME_PRACTICES': featureHomePractices,
   };
 }
@@ -336,5 +343,6 @@ enum BrandFeature {
   poems,
   learn,
   fourThoughts,
+  refuge,
   homePractices,
 }

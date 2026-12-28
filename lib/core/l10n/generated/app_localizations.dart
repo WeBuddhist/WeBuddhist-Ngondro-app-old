@@ -10776,6 +10776,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign in to keep your practice days'**
   String get four_thoughts_sign_in_to_keep;
+
+  /// Refuge counter: name of the practice, on Home and where it is first set up
+  ///
+  /// In en, this message translates to:
+  /// **'Refuge and prostrations'**
+  String get refuge_title;
+
+  /// Refuge counter: title of the page where rounds are counted
+  ///
+  /// In en, this message translates to:
+  /// **'Refuge'**
+  String get refuge_short_title;
+
+  /// Refuge counter: on Home, before the first round
+  ///
+  /// In en, this message translates to:
+  /// **'Not started yet'**
+  String get refuge_not_started;
+
+  /// Refuge counter: rounds done of all the rounds to do, e.g. 1,227 of 100,000
+  ///
+  /// In en, this message translates to:
+  /// **'{total} of {goal}'**
+  String refuge_total(String total, String goal);
+
+  /// Refuge counter: on Home, rounds done today
+  ///
+  /// In en, this message translates to:
+  /// **'{count} today'**
+  String refuge_today(String count);
+
+  /// Refuge counter: on Home, when no round was done today
+  ///
+  /// In en, this message translates to:
+  /// **'None yet today'**
+  String get refuge_none_today;
+
+  /// Refuge counter: button, and title of the page it opens, for adding rounds counted elsewhere
+  ///
+  /// In en, this message translates to:
+  /// **'Add by hand'**
+  String get refuge_add_by_hand;
+
+  /// Refuge counter: question before starting, for people who began before using the app
+  ///
+  /// In en, this message translates to:
+  /// **'How many have you done so far?'**
+  String get refuge_so_far;
+
+  /// Refuge counter: under the question how many rounds were done so far
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it at 0 if you are starting now.'**
+  String get refuge_so_far_hint;
+
+  /// Refuge counter: question before starting
+  ///
+  /// In en, this message translates to:
+  /// **'How many will you do in all?'**
+  String get refuge_goal;
+
+  /// Refuge counter: under the question how many rounds there will be in all
+  ///
+  /// In en, this message translates to:
+  /// **'Use the number your teacher gave you.'**
+  String get refuge_goal_hint;
+
+  /// Refuge counter: before starting: the counts are private, and lost with the phone
+  ///
+  /// In en, this message translates to:
+  /// **'Your counts stay on this phone.'**
+  String get refuge_kept_on_phone;
+
+  /// Refuge counter: button after the questions
+  ///
+  /// In en, this message translates to:
+  /// **'Start counting'**
+  String get refuge_start;
+
+  /// Refuge counter: under the large number of rounds done today, which is not in the text
+  ///
+  /// In en, this message translates to:
+  /// **'today, {total} of {goal} in all'**
+  String refuge_count_line(String total, String goal);
+
+  /// Refuge counter: on the large button that counts one round
+  ///
+  /// In en, this message translates to:
+  /// **'Tap after each round'**
+  String get refuge_tap_after_round;
+
+  /// Refuge counter: below the whole image; a tap anywhere counts one round
+  ///
+  /// In en, this message translates to:
+  /// **'Tap anywhere to count'**
+  String get refuge_tap_anywhere;
+
+  /// Refuge counter: after every 108 rounds of the day
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 mala done} other{{count} malas done}}'**
+  String refuge_malas_done(int count);
+
+  /// Refuge counter: for screen readers, the button that counts one round
+  ///
+  /// In en, this message translates to:
+  /// **'Count one round. {count} today'**
+  String refuge_count_one(String count);
+
+  /// Refuge counter: button that ends the session
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get refuge_finish;
+
+  /// Refuge counter: on the page for adding rounds by hand
+  ///
+  /// In en, this message translates to:
+  /// **'For rounds you counted on a mala or away from your phone.'**
+  String get refuge_add_subtitle;
+
+  /// Refuge counter: above the number of rounds to add by hand
+  ///
+  /// In en, this message translates to:
+  /// **'How many?'**
+  String get refuge_add_question;
+
+  /// Refuge counter: what the total will be with the rounds added by hand
+  ///
+  /// In en, this message translates to:
+  /// **'New total: {total} of {goal}'**
+  String refuge_new_total(String total, String goal);
+
+  /// Refuge counter: button that adds this many rounds
+  ///
+  /// In en, this message translates to:
+  /// **'Add {count}'**
+  String refuge_add_amount(String count);
+
+  /// Refuge counter: the button for adding rounds, before a number is typed
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number'**
+  String get refuge_enter_number;
+
+  /// Refuge counter: message after adding rounds by hand, with an Undo button
+  ///
+  /// In en, this message translates to:
+  /// **'{count} added'**
+  String refuge_added(String count);
+
+  /// Refuge counter: at the end, beside the large number of rounds done today, which is not in the text
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get refuge_today_label;
+
+  /// Refuge counter: at the end, rounds left to do
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to go'**
+  String refuge_to_go(String count);
+
+  /// Refuge counter: at the end, when all the rounds are done
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get refuge_complete;
+
+  /// Refuge counter: button at the end that goes back to counting
+  ///
+  /// In en, this message translates to:
+  /// **'Keep counting'**
+  String get refuge_keep_counting;
 }
 
 class _AppLocalizationsDelegate

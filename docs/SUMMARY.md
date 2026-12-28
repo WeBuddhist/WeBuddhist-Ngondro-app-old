@@ -32,6 +32,7 @@ Index and LLM usage guide: [lib/features/doc/README.md](../lib/features/doc/READ
 | [group_chat](../lib/features/group_chat/doc/README.md) | Group and direct chat (WebSocket), reactions, prayer intentions, moderation |
 | [group_profile](../lib/features/group_profile/doc/README.md) | Group pages, events, members, collective accumulators, collections |
 | [four_thoughts](../lib/features/four_thoughts/doc/README.md) | The four thoughts: Home card + timed practice (Ngondro) |
+| [refuge](../lib/features/refuge/doc/README.md) | Refuge and prostrations: Home section + counter (Ngondro) |
 | [home](../lib/features/home/doc/README.md) | Home dashboard + main navigation shell |
 | [learn](../lib/features/learn/doc/README.md) | Placeholder tab (not in navigation) |
 | [library](../lib/features/library/doc/README.md) | WeBuddhist Library API client: texts, TOC, editions, alignments, chants |

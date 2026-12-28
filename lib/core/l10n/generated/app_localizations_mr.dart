@@ -6292,4 +6292,116 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get four_thoughts_sign_in_to_keep =>
       'Sign in to keep your practice days';
+
+  @override
+  String get refuge_title => 'Refuge and prostrations';
+
+  @override
+  String get refuge_short_title => 'Refuge';
+
+  @override
+  String get refuge_not_started => 'Not started yet';
+
+  @override
+  String refuge_total(String total, String goal) {
+    return '$total of $goal';
+  }
+
+  @override
+  String refuge_today(String count) {
+    return '$count today';
+  }
+
+  @override
+  String get refuge_none_today => 'None yet today';
+
+  @override
+  String get refuge_add_by_hand => 'Add by hand';
+
+  @override
+  String get refuge_so_far => 'How many have you done so far?';
+
+  @override
+  String get refuge_so_far_hint => 'Leave it at 0 if you are starting now.';
+
+  @override
+  String get refuge_goal => 'How many will you do in all?';
+
+  @override
+  String get refuge_goal_hint => 'Use the number your teacher gave you.';
+
+  @override
+  String get refuge_kept_on_phone => 'Your counts stay on this phone.';
+
+  @override
+  String get refuge_start => 'Start counting';
+
+  @override
+  String refuge_count_line(String total, String goal) {
+    return 'today, $total of $goal in all';
+  }
+
+  @override
+  String get refuge_tap_after_round => 'Tap after each round';
+
+  @override
+  String get refuge_tap_anywhere => 'Tap anywhere to count';
+
+  @override
+  String refuge_malas_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count malas done',
+      one: '1 mala done',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String refuge_count_one(String count) {
+    return 'Count one round. $count today';
+  }
+
+  @override
+  String get refuge_finish => 'Finish';
+
+  @override
+  String get refuge_add_subtitle =>
+      'For rounds you counted on a mala or away from your phone.';
+
+  @override
+  String get refuge_add_question => 'How many?';
+
+  @override
+  String refuge_new_total(String total, String goal) {
+    return 'New total: $total of $goal';
+  }
+
+  @override
+  String refuge_add_amount(String count) {
+    return 'Add $count';
+  }
+
+  @override
+  String get refuge_enter_number => 'Enter a number';
+
+  @override
+  String refuge_added(String count) {
+    return '$count added';
+  }
+
+  @override
+  String get refuge_today_label => 'today';
+
+  @override
+  String refuge_to_go(String count) {
+    return '$count to go';
+  }
+
+  @override
+  String get refuge_complete => 'Complete';
+
+  @override
+  String get refuge_keep_counting => 'Keep counting';
 }

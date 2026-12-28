@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
@@ -51,7 +53,7 @@ class FourThoughtsButton extends StatelessWidget {
        _lineColor = fourThoughtsLine;
 
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final Color color;
   final Color textColor;
 
@@ -67,6 +69,7 @@ class FourThoughtsButton extends StatelessWidget {
       style: TextButton.styleFrom(
         backgroundColor: color,
         foregroundColor: textColor,
+        disabledForegroundColor: textColor,
         minimumSize: compact ? const Size(0, 44) : const Size.fromHeight(56),
         padding: EdgeInsets.symmetric(
           horizontal: 16,
@@ -204,4 +207,35 @@ class _HandsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_HandsPainter oldDelegate) => false;
+}
+
+/// A ring around the image, gold as far as [progress] has come.
+class FourThoughtsRingPainter extends CustomPainter {
+  FourThoughtsRingPainter(this.progress) : super(repaint: progress);
+
+  final Animation<double> progress;
+
+  static const _width = 6.0;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final ring = (Offset.zero & size).deflate(_width / 2);
+    final paint =
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = _width
+          ..color = fourThoughtsTrack;
+    canvas.drawOval(ring, paint);
+    canvas.drawArc(
+      ring,
+      -pi / 2,
+      2 * pi * progress.value,
+      false,
+      paint..color = fourThoughtsGold,
+    );
+  }
+
+  @override
+  bool shouldRepaint(FourThoughtsRingPainter oldDelegate) =>
+      oldDelegate.progress != progress;
 }
