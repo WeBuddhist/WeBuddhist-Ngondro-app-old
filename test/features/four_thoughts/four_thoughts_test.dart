@@ -1,105 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_pecha/core/l10n/generated/app_localizations.dart';
 import 'package:flutter_pecha/features/four_thoughts/domain/four_thoughts.dart';
-import 'package:flutter_pecha/features/four_thoughts/presentation/providers/four_thoughts_sound_provider.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/screens/four_thoughts_screen.dart';
-import 'package:flutter_pecha/features/four_thoughts/presentation/services/four_thoughts_music.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_card.dart';
 import 'package:flutter_pecha/features/mala/presentation/widgets/mantra_marquee.dart';
-import 'package:flutter_pecha/shared/utils/helper_functions.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-/// A thought shown on 24 December 2026, whichever it is.
-final _day = DateTime(2026, 12, 24, 9);
-
-class _FakeMusic implements FourThoughtsMusic {
-  bool playing = false;
-  late void Function(bool playing) changeElsewhere;
-
-  @override
-  set onChangedElsewhere(void Function(bool playing) listener) =>
-      changeElsewhere = listener;
-
-  @override
-  void setPlaying(bool playing) => this.playing = playing;
-
-  @override
-  Future<void> dispose() async {}
-}
+import 'four_thoughts_harness.dart';
 
 void main() {
-  late _FakeMusic music;
-  setUp(() => music = _FakeMusic());
-
-  Future<void> pumpHome(
-    WidgetTester tester, {
-    String location = '/home',
-    String imageAsset = 'missing.jpg',
-    String audioAsset = 'music.m4a',
-    double textScale = 1,
-    bool reduceMotion = false,
-    Size size = const Size(390, 844),
-  }) async {
-    tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = size;
-    addTearDown(tester.view.reset);
-    final router = GoRouter(
-      initialLocation: location,
-      routes: [
-        GoRoute(
-          path: '/home',
-          builder:
-              (_, __) => Scaffold(
-                body: SingleChildScrollView(
-                  child: FourThoughtsCard(
-                    height: size.height * 0.6,
-                    now: _day,
-                    imageAsset: imageAsset,
-                  ),
-                ),
-              ),
-        ),
-        GoRoute(path: '/other', builder: (_, __) => const SizedBox()),
-        GoRoute(
-          path: '/thoughts',
-          name: 'home-four-thoughts',
-          builder:
-              (_, state) => FourThoughtsScreen(
-                initialThought: int.parse(
-                  state.uri.queryParameters['thought']!,
-                ),
-                imageAsset: imageAsset,
-              ),
-        ),
-      ],
-    );
-    addTearDown(router.dispose);
-    await tester.pumpWidget(
-      ProviderScope(
-        key: UniqueKey(),
-        overrides: [
-          fourThoughtsAudioProvider.overrideWithValue(audioAsset),
-          fourThoughtsMusicProvider.overrideWithValue(music),
-        ],
-        child: MaterialApp.router(
-          routerConfig: router,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          builder:
-              (context, child) => MediaQuery(
-                data: MediaQuery.of(context).copyWith(
-                  textScaler: TextScaler.linear(textScale),
-                  disableAnimations: reduceMotion,
-                ),
-                child: child!,
-              ),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+  late FourThoughtsHarness harness;
+  late FakeMusic music;
+  setUp(() async {
+    await FourThoughtsHarness.reset();
+    harness = FourThoughtsHarness();
+    music = harness.music;
+  });
 
   group('fourThoughtOfDay', () {
     test('is the same all day and moves on at midnight', () {
@@ -116,10 +32,7 @@ void main() {
     });
   });
 
-  Finder heading(FourThought thought) =>
-      find.text(withTibetanLineBreakOpportunities(thought.heading));
-
-  final today = fourThoughtOfDay(_day);
+  final today = fourThoughtOfDay(DateTime(2026, 12, 24));
   FourThought after(int days) => fourThoughts[(today + days) % 4];
 
   Future<void> swipe(WidgetTester tester, {bool back = false}) async {
@@ -131,8 +44,10 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('a tap opens the screen on the thought shown', (tester) async {
-    await pumpHome(tester);
+  testWidgets('a tap opens the practice, and Home stays on the thought shown', (
+    tester,
+  ) async {
+    await harness.pump(tester);
     expect(heading(after(0)), findsOneWidget);
     await swipe(tester);
     expect(heading(after(1)), findsOneWidget);
@@ -141,9 +56,9 @@ void main() {
     await tester.tapAt(const Offset(200, 60));
     await tester.pumpAndSettle();
     expect(find.byType(FourThoughtsScreen), findsOneWidget);
-    expect(heading(after(1)), findsOneWidget);
+    expect(find.text('How long for each thought?'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Close'));
+    await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     expect(find.byType(FourThoughtsScreen), findsNothing);
     expect(heading(after(1)), findsOneWidget);
@@ -152,7 +67,7 @@ void main() {
   testWidgets('the card moves on every 10 seconds and goes round', (
     tester,
   ) async {
-    await pumpHome(tester);
+    await harness.pump(tester);
     await tester.pump(const Duration(seconds: 9));
     await tester.pumpAndSettle();
     expect(heading(after(0)), findsOneWidget);
@@ -169,7 +84,7 @@ void main() {
   });
 
   testWidgets('a swipe starts the 10 seconds again', (tester) async {
-    await pumpHome(tester);
+    await harness.pump(tester);
     await tester.pump(const Duration(seconds: 8));
     await swipe(tester);
     await tester.pump(const Duration(seconds: 8));
@@ -178,15 +93,13 @@ void main() {
   });
 
   testWidgets('the card waits while the screen covers it', (tester) async {
-    await pumpHome(tester);
+    await harness.pump(tester);
     await tester.tapAt(const Offset(200, 60));
     await tester.pumpAndSettle();
     await tester.pump(const Duration(minutes: 1));
     await tester.pumpAndSettle();
-    // The screen itself never moves by itself.
-    expect(heading(after(0)), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Close'));
+    await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     expect(heading(after(0)), findsOneWidget);
     await tester.pump(fourThoughtsInterval);
@@ -197,66 +110,12 @@ void main() {
   testWidgets('with animations off, the card moves only by swipe', (
     tester,
   ) async {
-    await pumpHome(tester, reduceMotion: true);
+    await harness.pump(tester, reduceMotion: true);
     await tester.pump(const Duration(minutes: 1));
     await tester.pumpAndSettle();
     expect(heading(after(0)), findsOneWidget);
     await swipe(tester);
     expect(heading(after(1)), findsOneWidget);
-  });
-
-  testWidgets('a tap on the Tibetan shows the English, another hides it', (
-    tester,
-  ) async {
-    await pumpHome(tester, location: '/thoughts?thought=0');
-    final verse = find.text(
-      withTibetanLineBreakOpportunities(fourThoughts[0].verse.join('\n')),
-    );
-    expect(find.text(fourThoughts[0].meaning), findsNothing);
-    await tester.tap(verse);
-    await tester.pumpAndSettle();
-    expect(verse, findsOneWidget);
-    expect(find.text(fourThoughts[0].meaning), findsOneWidget);
-    // The next thought keeps it.
-    await swipe(tester);
-    expect(find.text(fourThoughts[1].meaning), findsOneWidget);
-    await tester.tap(heading(fourThoughts[1]));
-    await tester.pumpAndSettle();
-    expect(find.text(fourThoughts[1].meaning), findsNothing);
-  });
-
-  testWidgets('the screen goes round both ways by swipe', (tester) async {
-    await pumpHome(tester, location: '/thoughts?thought=0');
-    await swipe(tester, back: true);
-    expect(heading(fourThoughts.last), findsOneWidget);
-    for (final thought in fourThoughts) {
-      await swipe(tester);
-      expect(heading(thought), findsOneWidget);
-    }
-  });
-
-  testWidgets('shows the image alone, then the same thought again', (
-    tester,
-  ) async {
-    await pumpHome(tester, location: '/thoughts?thought=0');
-    await swipe(tester);
-    expect(find.byType(MantraMarquee), findsNothing);
-    await tester.tap(find.byTooltip('Show thangka'));
-    // Not pumpAndSettle: the verse never stops moving.
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
-    expect(heading(fourThoughts[1]).hitTestable(), findsNothing);
-    // Only the verse of the thought they were on.
-    expect(
-      tester.widget<MantraMarquee>(find.byType(MantraMarquee)).text,
-      fourThoughts[1].verse.join(' '),
-    );
-    expect(find.byTooltip('Show thangka'), findsNothing);
-
-    await tester.tap(find.byTooltip('Show verse'));
-    await tester.pumpAndSettle();
-    expect(find.byType(MantraMarquee), findsNothing);
-    expect(heading(fourThoughts[1]).hitTestable(), findsOneWidget);
   });
 
   group('zoom', () {
@@ -281,15 +140,14 @@ void main() {
           );
         }
       });
-      await pumpHome(
+      await harness.pump(
         tester,
-        location: '/thoughts?thought=0',
+        location: '/thoughts',
         imageAsset: asset,
         size: size,
       );
-      await tester.tap(find.byTooltip('Show thangka'));
-      await tester.pump();
-      await tester.pump(const Duration(seconds: 1));
+      await tapAndWait(tester, find.text('Begin'));
+      await tapAndWait(tester, find.byTooltip('Show thangka'));
     }
 
     double zoom(WidgetTester tester) =>
@@ -320,7 +178,7 @@ void main() {
         final verse = tester.getRect(find.byType(MantraMarquee));
         expect(frame.bottom, lessThan(verse.top));
         expect(
-          tester.getRect(find.byTooltip('Close')).bottom,
+          tester.getRect(find.byTooltip('Show verse')).bottom,
           lessThanOrEqualTo(frame.top),
         );
 
@@ -362,9 +220,9 @@ void main() {
   testWidgets('with animations off, the image has no moving verse', (
     tester,
   ) async {
-    await pumpHome(tester, location: '/thoughts?thought=0', reduceMotion: true);
-    await tester.tap(find.byTooltip('Show thangka'));
-    await tester.pumpAndSettle();
+    await harness.pump(tester, location: '/thoughts', reduceMotion: true);
+    await tapAndWait(tester, find.text('Begin'));
+    await tapAndWait(tester, find.byTooltip('Show thangka'));
     expect(find.byTooltip('Show verse'), findsOneWidget);
     expect(find.byType(MantraMarquee), findsNothing);
   });
@@ -382,13 +240,13 @@ void main() {
     }
 
     Future<void> close(WidgetTester tester) async {
-      await tester.tap(find.byTooltip('Close'));
+      await tester.tap(find.byTooltip('Back'));
       await tester.pumpAndSettle();
       expect(find.byType(FourThoughtsScreen), findsNothing);
     }
 
     testWidgets('is off on Home until its button is tapped', (tester) async {
-      await pumpHome(tester);
+      await harness.pump(tester);
       expect(music.playing, isFalse);
       await tapSound(tester, on: true);
       expect(music.playing, isTrue);
@@ -399,7 +257,7 @@ void main() {
     });
 
     testWidgets('its button looks small but is easy to tap', (tester) async {
-      await pumpHome(tester);
+      await harness.pump(tester);
       final button = find.byTooltip('Turn sound on');
       expect(tester.getSize(find.byType(IconButton)), const Size.square(48));
       await tester.tapAt(tester.getCenter(button) + const Offset(22, 0));
@@ -410,7 +268,7 @@ void main() {
     testWidgets('plays while the screen is open, then stops at Home', (
       tester,
     ) async {
-      await pumpHome(tester);
+      await harness.pump(tester);
       await openScreen(tester);
       expect(music.playing, isTrue);
       await close(tester);
@@ -421,7 +279,7 @@ void main() {
     testWidgets('turned on at Home, goes on through the screen and back', (
       tester,
     ) async {
-      await pumpHome(tester);
+      await harness.pump(tester);
       await tapSound(tester, on: true);
       await openScreen(tester);
       expect(music.playing, isTrue);
@@ -432,7 +290,7 @@ void main() {
     testWidgets('turned off in the screen, stays off at Home and next time', (
       tester,
     ) async {
-      await pumpHome(tester);
+      await harness.pump(tester);
       await tapSound(tester, on: true);
       await openScreen(tester);
       await tapSound(tester, on: false);
@@ -446,7 +304,7 @@ void main() {
     });
 
     testWidgets('stops in the background and comes back', (tester) async {
-      await pumpHome(tester);
+      await harness.pump(tester);
       await openScreen(tester);
       final binding = tester.binding;
       binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
@@ -461,7 +319,7 @@ void main() {
     testWidgets('stopped by something else, the button shows it', (
       tester,
     ) async {
-      await pumpHome(tester);
+      await harness.pump(tester);
       await openScreen(tester);
       music.changeElsewhere(false);
       await tester.pumpAndSettle();
@@ -472,7 +330,7 @@ void main() {
     testWidgets('stops when Home goes away, as when changing tabs', (
       tester,
     ) async {
-      await pumpHome(tester);
+      await harness.pump(tester);
       await tapSound(tester, on: true);
       GoRouter.of(tester.element(find.byType(FourThoughtsCard))).go('/other');
       await tester.pumpAndSettle();
@@ -481,7 +339,7 @@ void main() {
     });
 
     testWidgets('a brand without music has no button', (tester) async {
-      await pumpHome(tester, audioAsset: '');
+      await harness.pump(tester, audioAsset: '');
       expect(find.byTooltip('Turn sound on'), findsNothing);
       await openScreen(tester);
       expect(find.byTooltip('Turn sound off'), findsNothing);
@@ -489,35 +347,10 @@ void main() {
     });
   });
 
-  testWidgets('a brand without an image has no button to show it', (
-    tester,
-  ) async {
-    await pumpHome(tester, location: '/thoughts?thought=0', imageAsset: '');
+  testWidgets('a brand without an image has nothing to open', (tester) async {
+    await harness.pump(tester, location: '/thoughts', imageAsset: '');
+    await tapAndWait(tester, find.text('Begin'));
     expect(find.byTooltip('Show thangka'), findsNothing);
     expect(heading(fourThoughts[0]), findsOneWidget);
-  });
-
-  testWidgets('an unknown thought in a link opens the nearest one', (
-    tester,
-  ) async {
-    await pumpHome(tester, location: '/thoughts?thought=99');
-    expect(heading(fourThoughts.last), findsOneWidget);
-  });
-
-  // An overflow fails the test by itself.
-  testWidgets('fits a small phone with large text', (tester) async {
-    const small = Size(320, 568);
-    await pumpHome(tester, textScale: 1.6, size: small);
-    for (var i = 0; i < fourThoughts.length; i++) {
-      await pumpHome(
-        tester,
-        location: '/thoughts?thought=$i',
-        textScale: 1.6,
-        size: small,
-      );
-      await tester.tapAt(const Offset(160, 300));
-      await tester.pumpAndSettle();
-      expect(find.text(fourThoughts[i].meaning), findsOneWidget);
-    }
   });
 }

@@ -17,7 +17,7 @@ const fourThoughtsInterval = Duration(seconds: 10);
 
 /// Leads Home: the four thoughts, one after the other, over the brand's image,
 /// which stays still. Starts on a new thought each day. A tap opens the
-/// reflection screen on the thought shown.
+/// practice, like the button below it.
 class FourThoughtsCard extends ConsumerStatefulWidget {
   const FourThoughtsCard({
     super.key,
@@ -105,10 +105,7 @@ class _FourThoughtsCardState extends ConsumerState<FourThoughtsCard> {
     return true;
   }
 
-  void _open(int thought) => context.pushNamed(
-    'home-four-thoughts',
-    queryParameters: {'thought': '$thought'},
-  );
+  void _open() => context.pushNamed('home-four-thoughts');
 
   @override
   Widget build(BuildContext context) {
@@ -147,13 +144,11 @@ class _FourThoughtsCardState extends ConsumerState<FourThoughtsCard> {
                     onPageChanged:
                         (page) =>
                             setState(() => _thought = fourThoughtOfPage(page)),
-                    itemBuilder: (context, page) {
-                      final thought = fourThoughtOfPage(page);
-                      return _ThoughtPage(
-                        thought: fourThoughts[thought],
-                        onTap: () => _open(thought),
-                      );
-                    },
+                    itemBuilder:
+                        (context, page) => _ThoughtPage(
+                          thought: fourThoughts[fourThoughtOfPage(page)],
+                          onTap: _open,
+                        ),
                   ),
                 ),
               ),
