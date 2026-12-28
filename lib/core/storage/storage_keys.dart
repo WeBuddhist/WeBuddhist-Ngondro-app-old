@@ -263,6 +263,10 @@ class StorageKeys {
   /// has the count.
   static const String malaLastUsedPresetPrefix = 'mala_last_used_preset_';
 
+  /// JSON of the four thoughts practice: the time chosen for each thought, and
+  /// how far today's practice has come.
+  static const String fourThoughtsPractice = 'four_thoughts_practice';
+
   /// Space the Connect tab last showed, by group id.
   static const String connectLastSpaceId = 'connect_last_space_id';
 

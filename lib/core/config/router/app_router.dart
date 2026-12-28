@@ -525,14 +525,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 redirect:
                     (_, __) =>
                         Brand.featureFourThoughts ? null : AppRoutes.home,
-                builder:
-                    (context, state) => FourThoughtsScreen(
-                      initialThought:
-                          int.tryParse(
-                            state.uri.queryParameters['thought'] ?? '',
-                          ) ??
-                          0,
-                    ),
+                builder: (_, __) => const FourThoughtsScreen(),
               ),
               GoRoute(
                 path: "posts/:postId",

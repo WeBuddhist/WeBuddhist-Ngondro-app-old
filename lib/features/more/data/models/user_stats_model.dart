@@ -5,12 +5,14 @@ class UserStatsModel {
   final int totalTimer;
   final int totalAccumulated;
   final int totalPracticeDays;
+  final int activeDays;
 
   const UserStatsModel({
     required this.streak,
     required this.totalTimer,
     required this.totalAccumulated,
     required this.totalPracticeDays,
+    this.activeDays = 0,
   });
 
   factory UserStatsModel.fromJson(Map<String, dynamic> json) {
@@ -21,6 +23,7 @@ class UserStatsModel {
       totalTimer: (json['total_timer'] as num?)?.toInt() ?? 0,
       totalAccumulated: (json['total_accumulated'] as num?)?.toInt() ?? 0,
       totalPracticeDays: (json['total_practice_days'] as num?)?.toInt() ?? 0,
+      activeDays: (json['active_days'] as num?)?.toInt() ?? 0,
     );
   }
 
@@ -30,6 +33,7 @@ class UserStatsModel {
       'total_timer': totalTimer,
       'total_accumulated': totalAccumulated,
       'total_practice_days': totalPracticeDays,
+      'active_days': activeDays,
     };
   }
 
@@ -39,6 +43,7 @@ class UserStatsModel {
       totalTimer: totalTimer,
       totalAccumulated: totalAccumulated,
       totalPracticeDays: totalPracticeDays,
+      activeDays: activeDays,
     );
   }
 }

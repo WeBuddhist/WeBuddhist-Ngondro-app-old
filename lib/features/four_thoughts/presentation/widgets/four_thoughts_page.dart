@@ -1,0 +1,110 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_buttons.dart';
+
+/// One page of the practice: the speaker button at the top right, [child],
+/// which scrolls when it doesn't fit, and [footer], always in view.
+class FourThoughtsPage extends StatelessWidget {
+  const FourThoughtsPage({
+    super.key,
+    required this.color,
+    required this.child,
+    this.leading,
+    this.middle,
+    this.footer,
+    this.alignment = Alignment.center,
+    this.scrolls = true,
+    this.fills = false,
+    this.scrollKey,
+  });
+
+  final Color color;
+  final Widget child;
+  final Widget? leading;
+  final Widget? middle;
+  final Widget? footer;
+  final Alignment alignment;
+
+  /// False for a [child] that fits itself to the space.
+  final bool scrolls;
+
+  /// Gives [child] the whole height to share out, and scrolls only when that is
+  /// less than its smallest.
+  final bool fills;
+
+  /// A new one starts [child] at the top again.
+  final Key? scrollKey;
+
+  static const _sidePadding = 20.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final onDark =
+        ThemeData.estimateBrightnessForColor(color) == Brightness.dark;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: onDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      child: ColoredBox(
+        color: color,
+        child: SafeArea(
+          minimum: const EdgeInsets.only(top: 12, bottom: 20),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: SizedBox(
+                  height: 48,
+                  child: Row(
+                    spacing: 8,
+                    children: [
+                      if (leading case final leading?) leading,
+                      Expanded(child: middle ?? const SizedBox.shrink()),
+                      const FourThoughtsSoundButton.screen(),
+                    ],
+                  ),
+                ),
+              ),
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, space) {
+                    if (!scrolls) return child;
+                    final padding = EdgeInsets.symmetric(
+                      horizontal: _sidePadding,
+                      vertical: fills ? 6 : 16,
+                    );
+                    return Align(
+                      alignment: alignment,
+                      child: SingleChildScrollView(
+                        key: scrollKey,
+                        padding: padding,
+                        child:
+                            fills
+                                ? ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    minHeight:
+                                        space.maxHeight - padding.vertical,
+                                  ),
+                                  child: IntrinsicHeight(child: child),
+                                )
+                                : child,
+                      ),
+                    );
+                  },
+                ),
+              ),
+              if (footer case final footer?)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    _sidePadding,
+                    8,
+                    _sidePadding,
+                    0,
+                  ),
+                  child: footer,
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -12200,4 +12200,209 @@ class TolgeeAppLocalizations extends AppLocalizations {
     'four_thoughts_sound_off',
     () => _fallback.four_thoughts_sound_off,
   );
+
+  @override
+  String get four_thoughts_practice_title => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_practice_title',
+    () => _fallback.four_thoughts_practice_title,
+  );
+
+  @override
+  String four_thoughts_practice_subtitle(int minutes) => TolgeeBridge.format(
+    localeName,
+    'four_thoughts_practice_subtitle',
+    <String, Object>{'minutes': minutes},
+    () => _fallback.four_thoughts_practice_subtitle(minutes),
+  );
+
+  @override
+  String get four_thoughts_practice_partway_title => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_practice_partway_title',
+    () => _fallback.four_thoughts_practice_partway_title,
+  );
+
+  @override
+  String four_thoughts_practice_partway_subtitle(int done) =>
+      TolgeeBridge.format(
+        localeName,
+        'four_thoughts_practice_partway_subtitle',
+        <String, Object>{'done': done},
+        () => _fallback.four_thoughts_practice_partway_subtitle(done),
+      );
+
+  @override
+  String four_thoughts_practice_partway_again(int done) => TolgeeBridge.format(
+    localeName,
+    'four_thoughts_practice_partway_again',
+    <String, Object>{'done': done},
+    () => _fallback.four_thoughts_practice_partway_again(done),
+  );
+
+  @override
+  String get four_thoughts_practice_continue => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_practice_continue',
+    () => _fallback.four_thoughts_practice_continue,
+  );
+
+  @override
+  String get four_thoughts_practice_done_title => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_practice_done_title',
+    () => _fallback.four_thoughts_practice_done_title,
+  );
+
+  @override
+  String get four_thoughts_practice_done_subtitle => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_practice_done_subtitle',
+    () => _fallback.four_thoughts_practice_done_subtitle,
+  );
+
+  @override
+  String get four_thoughts_practice_again => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_practice_again',
+    () => _fallback.four_thoughts_practice_again,
+  );
+
+  @override
+  String get four_thoughts_time_title => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_time_title',
+    () => _fallback.four_thoughts_time_title,
+  );
+
+  @override
+  String get four_thoughts_time_subtitle => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_time_subtitle',
+    () => _fallback.four_thoughts_time_subtitle,
+  );
+
+  @override
+  String four_thoughts_time_minutes(int minutes) => TolgeeBridge.format(
+    localeName,
+    'four_thoughts_time_minutes',
+    <String, Object>{'minutes': minutes},
+    () => _fallback.four_thoughts_time_minutes(minutes),
+  );
+
+  @override
+  String four_thoughts_time_total(int minutes) => TolgeeBridge.format(
+    localeName,
+    'four_thoughts_time_total',
+    <String, Object>{'minutes': minutes},
+    () => _fallback.four_thoughts_time_total(minutes),
+  );
+
+  @override
+  String get four_thoughts_time_begin => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_time_begin',
+    () => _fallback.four_thoughts_time_begin,
+  );
+
+  @override
+  String get four_thoughts_leave => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_leave',
+    () => _fallback.four_thoughts_leave,
+  );
+
+  @override
+  String four_thoughts_position(int number) => TolgeeBridge.format(
+    localeName,
+    'four_thoughts_position',
+    <String, Object>{'number': number},
+    () => _fallback.four_thoughts_position(number),
+  );
+
+  @override
+  String get four_thoughts_show_english => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_show_english',
+    () => _fallback.four_thoughts_show_english,
+  );
+
+  @override
+  String get four_thoughts_show_tibetan => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_show_tibetan',
+    () => _fallback.four_thoughts_show_tibetan,
+  );
+
+  @override
+  String get four_thoughts_paused => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_paused',
+    () => _fallback.four_thoughts_paused,
+  );
+
+  @override
+  String get four_thoughts_stay => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_stay',
+    () => _fallback.four_thoughts_stay,
+  );
+
+  @override
+  String get four_thoughts_pause => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_pause',
+    () => _fallback.four_thoughts_pause,
+  );
+
+  @override
+  String get four_thoughts_resume => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_resume',
+    () => _fallback.four_thoughts_resume,
+  );
+
+  @override
+  String get four_thoughts_next => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_next',
+    () => _fallback.four_thoughts_next,
+  );
+
+  @override
+  String get four_thoughts_dedicate => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_dedicate',
+    () => _fallback.four_thoughts_dedicate,
+  );
+
+  @override
+  String get four_thoughts_dedicate_finish => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_dedicate_finish',
+    () => _fallback.four_thoughts_dedicate_finish,
+  );
+
+  @override
+  String four_thoughts_days_in_a_row(int count) => TolgeeBridge.format(
+    localeName,
+    'four_thoughts_days_in_a_row',
+    <String, Object>{'count': count},
+    () => _fallback.four_thoughts_days_in_a_row(count),
+  );
+
+  @override
+  String four_thoughts_days_total(int count) => TolgeeBridge.format(
+    localeName,
+    'four_thoughts_days_total',
+    <String, Object>{'count': count},
+    () => _fallback.four_thoughts_days_total(count),
+  );
+
+  @override
+  String get four_thoughts_sign_in_to_keep => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_sign_in_to_keep',
+    () => _fallback.four_thoughts_sign_in_to_keep,
+  );
 }
