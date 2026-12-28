@@ -21,11 +21,15 @@ class UserStats extends Equatable {
   final int totalAccumulated;
   final int totalPracticeDays;
 
+  /// Every day the streak has counted, in a row or not.
+  final int activeDays;
+
   const UserStats({
     required this.streak,
     required this.totalTimer,
     required this.totalAccumulated,
     required this.totalPracticeDays,
+    this.activeDays = 0,
   });
 
   static const empty = UserStats(
@@ -41,5 +45,6 @@ class UserStats extends Equatable {
     totalTimer,
     totalAccumulated,
     totalPracticeDays,
+    activeDays,
   ];
 }

@@ -2,10 +2,14 @@
 /// before the counted practices.
 class FourThought {
   const FourThought({
+    required this.name,
     required this.heading,
     required this.verse,
     required this.meaning,
   });
+
+  /// In English.
+  final String name;
 
   /// In Tibetan.
   final String heading;
@@ -23,7 +27,7 @@ class FourThought {
 /// draft text doesn't reach the shared translation project.
 const fourThoughts = [
   FourThought(
-    // Precious human life.
+    name: 'Precious human life',
     heading: 'དལ་འབྱོར་གྱི་མི་ལུས་རིན་ཆེན་བསམ་པ།',
     verse: [
       // The source has དུམྺ་ར, which the app's Tibetan font can't draw.
@@ -42,7 +46,7 @@ const fourThoughts = [
         'Bless us to make this life meaningful.',
   ),
   FourThought(
-    // Impermanence.
+    name: 'Impermanence',
     heading: 'འཆི་བ་དང་མི་རྟག་པར་བསམ་པ།',
     verse: [
       'འདུས་བྱས་ཐམས་ཅད་མི་རྟག་གློག་བཞིན་གཡོ། །',
@@ -61,7 +65,7 @@ const fourThoughts = [
         'Bless us to remember impermanence and death.',
   ),
   FourThought(
-    // Karma, cause and effect.
+    name: 'Karma, cause and effect',
     heading: 'ལས་རྒྱུ་འབྲས་ལ་བསམ་པ།',
     verse: [
       'དཀར་ནག་ལས་འབྲས་ནམ་ཡང་ཆུད་མི་ཟ། །',
@@ -80,7 +84,7 @@ const fourThoughts = [
         'Bless us to take up virtue and give up harm.',
   ),
   FourThought(
-    // The faults of samsara.
+    name: 'The faults of samsara',
     heading: 'འཁོར་བའི་ཉེས་དམིགས་བསམ་པ།',
     verse: [
       'བཟོད་པར་དཀའ་བའི་སྡུག་བསྔལ་མང་དང་ལྡན། །',
@@ -99,6 +103,12 @@ const fourThoughts = [
         'Bless us with the wish to be free.',
   ),
 ];
+
+/// PLACEHOLDER TEXT like [fourThoughts], and kept out of the ARB files for the
+/// same reason.
+const fourThoughtsDedication =
+    'May the good of this practice reach every being. '
+    'May all be free from suffering.';
 
 /// The index in [fourThoughts] for [date]'s calendar day: the next thought each
 /// day, the same one all day.

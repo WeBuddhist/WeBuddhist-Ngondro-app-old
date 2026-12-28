@@ -25,11 +25,13 @@ class FourThoughtsImage extends StatelessWidget {
     super.key,
     required this.asset,
     required this.fit,
+    this.alignment = Alignment.center,
     this.sharpness = 1,
   });
 
   final String asset;
   final BoxFit fit;
+  final Alignment alignment;
 
   /// How many times the screen's width to decode, for zooming in.
   final double sharpness;
@@ -48,6 +50,7 @@ class FourThoughtsImage extends StatelessWidget {
         policy: ResizeImagePolicy.fit,
       ),
       fit: fit,
+      alignment: alignment,
       excludeFromSemantics: true,
       errorBuilder: (_, __, ___) => const SizedBox.shrink(),
     );

@@ -4,6 +4,7 @@ import 'package:flutter_pecha/core/extensions/context_ext.dart';
 import 'package:flutter_pecha/features/home/presentation/screens/main_navigation_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_card.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_practice_section.dart';
 import 'package:flutter_pecha/features/home/presentation/providers/use_case_providers.dart';
 import 'package:flutter_pecha/core/config/locale/locale_notifier.dart';
 import 'package:flutter_pecha/core/services/service_providers.dart';
@@ -412,11 +413,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       child: HomeLeadSections(
                         fourThoughts:
                             Brand.featureFourThoughts
-                                ? FourThoughtsCard(
-                                  height:
-                                      constraints.maxHeight *
-                                      HomeScreenConstants
-                                          .fourThoughtsHeightShare,
+                                ? Column(
+                                  children: [
+                                    FourThoughtsCard(
+                                      height:
+                                          constraints.maxHeight *
+                                          HomeScreenConstants
+                                              .fourThoughtsHeightShare,
+                                    ),
+                                    const FourThoughtsPracticeSection(),
+                                  ],
                                 )
                                 : null,
                         verseOfDay: _buildVerseOfDaySection(),

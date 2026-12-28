@@ -10608,6 +10608,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Turn sound off'**
   String get four_thoughts_sound_off;
+
+  /// Four thoughts practice: title of the practice section under the card, before today's practice is done
+  ///
+  /// In en, this message translates to:
+  /// **'Practise today'**
+  String get four_thoughts_practice_title;
+
+  /// Four thoughts practice: line under the title; minutes is the time for all four thoughts together
+  ///
+  /// In en, this message translates to:
+  /// **'Reflect on the four thoughts, about {minutes, plural, =1{1 minute} other{{minutes} minutes}}.'**
+  String four_thoughts_practice_subtitle(int minutes);
+
+  /// Four thoughts practice: title of the practice section when some of the four thoughts are done today
+  ///
+  /// In en, this message translates to:
+  /// **'Carry on when you can'**
+  String get four_thoughts_practice_partway_title;
+
+  /// Four thoughts practice: line under the title when some of the four thoughts are done today
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of 4 thoughts done. They are kept until midnight.'**
+  String four_thoughts_practice_partway_subtitle(int done);
+
+  /// Four thoughts practice: line under the title when today's practice is done and another round was started
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of 4 thoughts done, if you wish to carry on.'**
+  String four_thoughts_practice_partway_again(int done);
+
+  /// Four thoughts practice: button that goes on from the thought they stopped at
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get four_thoughts_practice_continue;
+
+  /// Four thoughts practice: title once today's practice is done: on Home, and at the end of the practice
+  ///
+  /// In en, this message translates to:
+  /// **'You practised today'**
+  String get four_thoughts_practice_done_title;
+
+  /// Four thoughts practice: line under the title once today's practice is done
+  ///
+  /// In en, this message translates to:
+  /// **'You reflected on all four thoughts.'**
+  String get four_thoughts_practice_done_subtitle;
+
+  /// Four thoughts practice: button that starts another round after today's practice is done
+  ///
+  /// In en, this message translates to:
+  /// **'Reflect again'**
+  String get four_thoughts_practice_again;
+
+  /// Four thoughts practice: title of the page where people choose the time
+  ///
+  /// In en, this message translates to:
+  /// **'How long for each thought?'**
+  String get four_thoughts_time_title;
+
+  /// Four thoughts practice: line under the title where people choose the time
+  ///
+  /// In en, this message translates to:
+  /// **'A bell sounds when the time is up, so you can close your eyes.'**
+  String get four_thoughts_time_subtitle;
+
+  /// Four thoughts practice: a choice of time for each thought
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =1{1 minute} other{{minutes} minutes}}'**
+  String four_thoughts_time_minutes(int minutes);
+
+  /// Four thoughts practice: beside a choice of time: how long the four thoughts take together
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =1{1 minute} other{{minutes} minutes}} in all'**
+  String four_thoughts_time_total(int minutes);
+
+  /// Four thoughts practice: button on Home that opens the practice, and the one that starts the first thought
+  ///
+  /// In en, this message translates to:
+  /// **'Begin'**
+  String get four_thoughts_time_begin;
+
+  /// Four thoughts practice: name of the icon button that closes the practice; finished thoughts are kept
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get four_thoughts_leave;
+
+  /// Four thoughts practice: read out by screen readers for the four bars during the practice
+  ///
+  /// In en, this message translates to:
+  /// **'Thought {number} of 4'**
+  String four_thoughts_position(int number);
+
+  /// Four thoughts practice: button that shows the meaning in English in place of the Tibetan verse
+  ///
+  /// In en, this message translates to:
+  /// **'Show English'**
+  String get four_thoughts_show_english;
+
+  /// Four thoughts practice: button that shows the Tibetan verse in place of the English
+  ///
+  /// In en, this message translates to:
+  /// **'Show Tibetan'**
+  String get four_thoughts_show_tibetan;
+
+  /// Four thoughts practice: line above the Resume button while the time is stopped
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get four_thoughts_paused;
+
+  /// Four thoughts practice: line above the Next thought button once the time is up
+  ///
+  /// In en, this message translates to:
+  /// **'Stay as long as you like.'**
+  String get four_thoughts_stay;
+
+  /// Four thoughts practice: button that stops the time
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get four_thoughts_pause;
+
+  /// Four thoughts practice: button that lets the time go on
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get four_thoughts_resume;
+
+  /// Four thoughts practice: button that goes to the next thought once the time is up
+  ///
+  /// In en, this message translates to:
+  /// **'Next thought'**
+  String get four_thoughts_next;
+
+  /// Four thoughts practice: button after the last thought, and title of the dedication page
+  ///
+  /// In en, this message translates to:
+  /// **'Dedicate your practice'**
+  String get four_thoughts_dedicate;
+
+  /// Four thoughts practice: button on the dedication page that ends the practice
+  ///
+  /// In en, this message translates to:
+  /// **'Dedicate and finish'**
+  String get four_thoughts_dedicate_finish;
+
+  /// Four thoughts practice: beside the large number of days practised in a row, which is not in the text
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day in a row} other{days in a row}}'**
+  String four_thoughts_days_in_a_row(int count);
+
+  /// Four thoughts practice: beside the number of days practised in total, which is not in the text
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day practised in total} other{days practised in total}}. This number never goes down.'**
+  String four_thoughts_days_total(int count);
+
+  /// Four thoughts practice: button for guests at the end of the practice
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to keep your practice days'**
+  String get four_thoughts_sign_in_to_keep;
 }
 
 class _AppLocalizationsDelegate

@@ -6176,4 +6176,137 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get four_thoughts_sound_off => 'Turn sound off';
+
+  @override
+  String get four_thoughts_practice_title => 'Practise today';
+
+  @override
+  String four_thoughts_practice_subtitle(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '1 minute',
+    );
+    return 'Reflect on the four thoughts, about $_temp0.';
+  }
+
+  @override
+  String get four_thoughts_practice_partway_title => 'Carry on when you can';
+
+  @override
+  String four_thoughts_practice_partway_subtitle(int done) {
+    return '$done of 4 thoughts done. They are kept until midnight.';
+  }
+
+  @override
+  String four_thoughts_practice_partway_again(int done) {
+    return '$done of 4 thoughts done, if you wish to carry on.';
+  }
+
+  @override
+  String get four_thoughts_practice_continue => 'Continue';
+
+  @override
+  String get four_thoughts_practice_done_title => 'You practised today';
+
+  @override
+  String get four_thoughts_practice_done_subtitle =>
+      'You reflected on all four thoughts.';
+
+  @override
+  String get four_thoughts_practice_again => 'Reflect again';
+
+  @override
+  String get four_thoughts_time_title => 'How long for each thought?';
+
+  @override
+  String get four_thoughts_time_subtitle =>
+      'A bell sounds when the time is up, so you can close your eyes.';
+
+  @override
+  String four_thoughts_time_minutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String four_thoughts_time_total(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '1 minute',
+    );
+    return '$_temp0 in all';
+  }
+
+  @override
+  String get four_thoughts_time_begin => 'Begin';
+
+  @override
+  String get four_thoughts_leave => 'Leave';
+
+  @override
+  String four_thoughts_position(int number) {
+    return 'Thought $number of 4';
+  }
+
+  @override
+  String get four_thoughts_show_english => 'Show English';
+
+  @override
+  String get four_thoughts_show_tibetan => 'Show Tibetan';
+
+  @override
+  String get four_thoughts_paused => 'Paused';
+
+  @override
+  String get four_thoughts_stay => 'Stay as long as you like.';
+
+  @override
+  String get four_thoughts_pause => 'Pause';
+
+  @override
+  String get four_thoughts_resume => 'Resume';
+
+  @override
+  String get four_thoughts_next => 'Next thought';
+
+  @override
+  String get four_thoughts_dedicate => 'Dedicate your practice';
+
+  @override
+  String get four_thoughts_dedicate_finish => 'Dedicate and finish';
+
+  @override
+  String four_thoughts_days_in_a_row(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days in a row',
+      one: 'day in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String four_thoughts_days_total(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days practised in total',
+      one: 'day practised in total',
+    );
+    return '$_temp0. This number never goes down.';
+  }
+
+  @override
+  String get four_thoughts_sign_in_to_keep =>
+      'Sign in to keep your practice days';
 }
