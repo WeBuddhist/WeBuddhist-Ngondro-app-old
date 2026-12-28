@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/constants/app_assets.dart';
@@ -407,7 +406,7 @@ class _TimeCircle extends StatelessWidget {
     final still = MediaQuery.disableAnimationsOf(context);
     final image = RepaintBoundary(
       child: CustomPaint(
-        painter: _RingPainter(time),
+        painter: FourThoughtsRingPainter(time),
         child: SizedBox.expand(
           child: Padding(
             padding: const EdgeInsets.all(12),
@@ -471,33 +470,4 @@ class _TimeCircle extends StatelessWidget {
       ),
     );
   }
-}
-
-class _RingPainter extends CustomPainter {
-  _RingPainter(this.time) : super(repaint: time);
-
-  final Animation<double> time;
-
-  static const _width = 6.0;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final ring = (Offset.zero & size).deflate(_width / 2);
-    final paint =
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = _width
-          ..color = fourThoughtsTrack;
-    canvas.drawOval(ring, paint);
-    canvas.drawArc(
-      ring,
-      -pi / 2,
-      2 * pi * time.value,
-      false,
-      paint..color = fourThoughtsGold,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_RingPainter oldDelegate) => oldDelegate.time != time;
 }

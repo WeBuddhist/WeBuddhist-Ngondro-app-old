@@ -244,10 +244,27 @@ abstract final class Brand {
     'BRAND_FEATURE_FOUR_THOUGHTS',
   );
 
+  /// The refuge counter. Built for Ngondro too.
+  static const bool featureRefuge = bool.fromEnvironment(
+    'BRAND_FEATURE_REFUGE',
+  );
+
   /// The shortcuts row and My practices on Home. Off, both stay in the
   /// Practice tab.
   static const bool featureHomePractices = bool.fromEnvironment(
     'BRAND_FEATURE_HOME_PRACTICES',
+    defaultValue: true,
+  );
+
+  /// The verse of the day on Home. The phone's verse widget has no switch.
+  static const bool featureHomeVerse = bool.fromEnvironment(
+    'BRAND_FEATURE_HOME_VERSE',
+    defaultValue: true,
+  );
+
+  /// The block in Home's feed that asks to share the app and give feedback.
+  static const bool featureHomeShare = bool.fromEnvironment(
+    'BRAND_FEATURE_HOME_SHARE',
     defaultValue: true,
   );
 
@@ -265,7 +282,10 @@ abstract final class Brand {
     BrandFeature.poems => featurePoems,
     BrandFeature.learn => featureLearn,
     BrandFeature.fourThoughts => featureFourThoughts,
+    BrandFeature.refuge => featureRefuge,
     BrandFeature.homePractices => featureHomePractices,
+    BrandFeature.homeVerse => featureHomeVerse,
+    BrandFeature.homeShare => featureHomeShare,
   };
 
   /// Every setting by its key, as compiled into this build. Tests compare it
@@ -315,7 +335,10 @@ abstract final class Brand {
     'BRAND_FEATURE_POEMS': featurePoems,
     'BRAND_FEATURE_LEARN': featureLearn,
     'BRAND_FEATURE_FOUR_THOUGHTS': featureFourThoughts,
+    'BRAND_FEATURE_REFUGE': featureRefuge,
     'BRAND_FEATURE_HOME_PRACTICES': featureHomePractices,
+    'BRAND_FEATURE_HOME_VERSE': featureHomeVerse,
+    'BRAND_FEATURE_HOME_SHARE': featureHomeShare,
   };
 }
 
@@ -336,5 +359,8 @@ enum BrandFeature {
   poems,
   learn,
   fourThoughts,
+  refuge,
   homePractices,
+  homeVerse,
+  homeShare,
 }

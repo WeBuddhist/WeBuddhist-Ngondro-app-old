@@ -3756,5 +3756,175 @@
   "four_thoughts_sign_in_to_keep": "Sign in to keep your practice days",
   "@four_thoughts_sign_in_to_keep": {
     "description": "Four thoughts practice: button for guests at the end of the practice"
+  },
+  "refuge_title": "Refuge and prostrations",
+  "@refuge_title": {
+    "description": "Refuge counter: name of the practice, on Home and where it is first set up"
+  },
+  "refuge_short_title": "Refuge",
+  "@refuge_short_title": {
+    "description": "Refuge counter: title of the page where rounds are counted"
+  },
+  "refuge_not_started": "Not started yet",
+  "@refuge_not_started": {
+    "description": "Refuge counter: on Home, before the first round"
+  },
+  "refuge_total": "{total} of {goal}",
+  "@refuge_total": {
+    "description": "Refuge counter: rounds done of all the rounds to do, e.g. 1,227 of 100,000",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "refuge_today": "{count} today",
+  "@refuge_today": {
+    "description": "Refuge counter: on Home, rounds done today",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "refuge_none_today": "None yet today",
+  "@refuge_none_today": {
+    "description": "Refuge counter: on Home, when no round was done today"
+  },
+  "refuge_add_by_hand": "Add by hand",
+  "@refuge_add_by_hand": {
+    "description": "Refuge counter: button, and title of the page it opens, for adding rounds counted elsewhere"
+  },
+  "refuge_so_far": "How many have you done so far?",
+  "@refuge_so_far": {
+    "description": "Refuge counter: question before starting, for people who began before using the app"
+  },
+  "refuge_so_far_hint": "Leave it at 0 if you are starting now.",
+  "@refuge_so_far_hint": {
+    "description": "Refuge counter: under the question how many rounds were done so far"
+  },
+  "refuge_goal": "How many will you do in all?",
+  "@refuge_goal": {
+    "description": "Refuge counter: question before starting"
+  },
+  "refuge_goal_hint": "Use the number your teacher gave you.",
+  "@refuge_goal_hint": {
+    "description": "Refuge counter: under the question how many rounds there will be in all"
+  },
+  "refuge_kept_on_phone": "Your counts stay on this phone.",
+  "@refuge_kept_on_phone": {
+    "description": "Refuge counter: before starting: the counts are private, and lost with the phone"
+  },
+  "refuge_start": "Start counting",
+  "@refuge_start": {
+    "description": "Refuge counter: button after the questions"
+  },
+  "refuge_count_line": "today, {total} of {goal} in all",
+  "@refuge_count_line": {
+    "description": "Refuge counter: under the large number of rounds done today, which is not in the text",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "refuge_tap_after_round": "Tap after each round",
+  "@refuge_tap_after_round": {
+    "description": "Refuge counter: on the large button that counts one round"
+  },
+  "refuge_tap_anywhere": "Tap anywhere to count",
+  "@refuge_tap_anywhere": {
+    "description": "Refuge counter: below the whole image; a tap anywhere counts one round"
+  },
+  "refuge_malas_done": "{count, plural, =1{1 mala done} other{{count} malas done}}",
+  "@refuge_malas_done": {
+    "description": "Refuge counter: after every 108 rounds of the day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "refuge_count_one": "Count one round. {count} today",
+  "@refuge_count_one": {
+    "description": "Refuge counter: for screen readers, the button that counts one round",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "refuge_finish": "Finish",
+  "@refuge_finish": {
+    "description": "Refuge counter: button that ends the session"
+  },
+  "refuge_add_subtitle": "For rounds you counted on a mala or away from your phone.",
+  "@refuge_add_subtitle": {
+    "description": "Refuge counter: on the page for adding rounds by hand"
+  },
+  "refuge_add_question": "How many?",
+  "@refuge_add_question": {
+    "description": "Refuge counter: above the number of rounds to add by hand"
+  },
+  "refuge_new_total": "New total: {total} of {goal}",
+  "@refuge_new_total": {
+    "description": "Refuge counter: what the total will be with the rounds added by hand",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "refuge_add_amount": "Add {count}",
+  "@refuge_add_amount": {
+    "description": "Refuge counter: button that adds this many rounds",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "refuge_enter_number": "Enter a number",
+  "@refuge_enter_number": {
+    "description": "Refuge counter: the button for adding rounds, before a number is typed"
+  },
+  "refuge_added": "{count} added",
+  "@refuge_added": {
+    "description": "Refuge counter: message after adding rounds by hand, with an Undo button",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "refuge_today_label": "today",
+  "@refuge_today_label": {
+    "description": "Refuge counter: at the end, beside the large number of rounds done today, which is not in the text"
+  },
+  "refuge_to_go": "{count} to go",
+  "@refuge_to_go": {
+    "description": "Refuge counter: at the end, rounds left to do",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "refuge_complete": "Complete",
+  "@refuge_complete": {
+    "description": "Refuge counter: at the end, when all the rounds are done"
+  },
+  "refuge_keep_counting": "Keep counting",
+  "@refuge_keep_counting": {
+    "description": "Refuge counter: button at the end that goes back to counting"
   }
 }
