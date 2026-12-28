@@ -430,7 +430,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                   ],
                                 )
                                 : null,
-                        verseOfDay: _buildVerseOfDaySection(),
+                        verseOfDay:
+                            Brand.featureHomeVerse
+                                ? _buildVerseOfDaySection()
+                                : null,
                         shortcuts:
                             Brand.featureHomePractices &&
                                     HomeShortcutsRow.hasShortcuts

@@ -59,12 +59,21 @@ void main() {
     expect(buildHomeFeedRows(const [], feedEnded: false), isEmpty);
   });
 
+  test('without the share block, nothing asks to share', () {
+    String shape(int count) => _shape(
+      buildHomeFeedRows(_items(count), feedEnded: true, showShare: false),
+    );
+    expect(shape(9), '0 1 2 3 P 4 5 6 7 8');
+    expect(shape(2), '0 1 P');
+  });
+
   test('cards keep their feed position and item', () {
     final items = _items(5);
     final cards =
-        buildHomeFeedRows(items, feedEnded: false)
-            .whereType<HomeFeedItemRow>()
-            .toList();
+        buildHomeFeedRows(
+          items,
+          feedEnded: false,
+        ).whereType<HomeFeedItemRow>().toList();
     expect(cards.map((row) => row.position), [0, 1, 2, 3, 4]);
     expect(cards.map((row) => row.item), items);
   });

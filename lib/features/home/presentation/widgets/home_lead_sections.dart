@@ -43,7 +43,7 @@ class HomeLeadSections extends ConsumerStatefulWidget {
   });
 
   final Widget? fourThoughts;
-  final Widget verseOfDay;
+  final Widget? verseOfDay;
   final Widget? shortcuts;
   final Widget? myPractices;
   final Widget? myEvents;
@@ -89,7 +89,7 @@ class _HomeLeadSectionsState extends ConsumerState<HomeLeadSections> {
     final shortcuts = widget.shortcuts;
     final myPractices = widget.myPractices;
     final myEvents = widget.myEvents;
-    if (!_settled && fourThoughts == null) {
+    if (!_settled && fourThoughts == null && widget.verseOfDay != null) {
       return Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -105,10 +105,10 @@ class _HomeLeadSectionsState extends ConsumerState<HomeLeadSections> {
     final liveNow =
         Brand.featureSpaces &&
         ref.watch(homeLiveNowProvider.select((events) => events.isNotEmpty));
-    final verseOfDay = KeyedSubtree(
-      key: _verseOfDayKey,
-      child: widget.verseOfDay,
-    );
+    final verseOfDay = switch (widget.verseOfDay) {
+      final verse? => KeyedSubtree(key: _verseOfDayKey, child: verse),
+      null => null,
+    };
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -117,13 +117,16 @@ class _HomeLeadSectionsState extends ConsumerState<HomeLeadSections> {
           if (fourThoughts == null) const SizedBox(height: 8),
           // With its own spacing below.
           const HomeLiveEventsSection(),
-        ] else if (fourThoughts == null) ...[
+        ] else if (fourThoughts == null && verseOfDay != null) ...[
           verseOfDay,
           gap,
         ],
         if (shortcuts != null) ...[shortcuts, gap],
         if (myPractices != null) ...[myPractices, gap],
-        if (liveNow || fourThoughts != null) ...[verseOfDay, gap],
+        if (verseOfDay != null && (liveNow || fourThoughts != null)) ...[
+          verseOfDay,
+          gap,
+        ],
         if (myEvents != null) myEvents,
       ],
     );
