@@ -54,6 +54,11 @@ class PracticeCountNotifier extends StateNotifier<PracticeCount?> {
   /// to.
   PracticeCount? add(int rounds) => _change((count) => count.add(rounds));
 
+  void correct({required int today, required int total, required int goal}) =>
+      _change(
+        (count) => count.corrected(today: today, total: total, goal: goal),
+      );
+
   void undo() => _change((count) => count.undo());
 
   /// Only while nothing has been counted since [count].

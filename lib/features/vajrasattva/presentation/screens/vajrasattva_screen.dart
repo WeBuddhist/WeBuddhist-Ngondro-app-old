@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
 import 'package:flutter_pecha/features/practice_count/domain/practice_count.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/practice_counting.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/practice_entry.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/providers/practice_count_notifier.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_forms.dart';
 import 'package:flutter_pecha/features/vajrasattva/presentation/providers/vajrasattva_count_provider.dart';
@@ -14,6 +15,7 @@ enum _Stage {
   counting,
   largeText,
   addByHand,
+  edit,
   confession,
   purified,
   ending,
@@ -23,10 +25,10 @@ enum _Stage {
 /// with a tap for each, confess, and dedicate. The first time, it asks where to
 /// begin.
 class VajrasattvaScreen extends ConsumerStatefulWidget {
-  const VajrasattvaScreen({super.key, this.addsByHand = false});
+  const VajrasattvaScreen({super.key, this.entry = PracticeEntry.practice});
 
-  /// Opened from Home only to add mantras by hand, and closes after that.
-  final bool addsByHand;
+  /// Opened from Home at a page of its own, it closes after that.
+  final PracticeEntry entry;
 
   @override
   ConsumerState<VajrasattvaScreen> createState() => _VajrasattvaScreenState();
@@ -34,17 +36,11 @@ class VajrasattvaScreen extends ConsumerStatefulWidget {
 
 class _VajrasattvaScreenState extends ConsumerState<VajrasattvaScreen>
     with PracticeCounting {
-  late _Stage _stage =
-      widget.addsByHand ? _Stage.addByHand : _Stage.visualisation;
-
-  /// Kept from one page to the next.
-  final _showsEnglish = ValueNotifier(false);
-
-  @override
-  void dispose() {
-    _showsEnglish.dispose();
-    super.dispose();
-  }
+  late _Stage _stage = switch (widget.entry) {
+    PracticeEntry.practice => _Stage.visualisation,
+    PracticeEntry.addByHand => _Stage.addByHand,
+    PracticeEntry.edit => _Stage.edit,
+  };
 
   @override
   PracticeCountProvider get countProvider => vajrasattvaCountProvider;
@@ -62,15 +58,17 @@ class _VajrasattvaScreenState extends ConsumerState<VajrasattvaScreen>
   }
 
   void _leaveAddByHand() =>
-      widget.addsByHand ? close() : _show(_Stage.counting);
+      widget.entry == PracticeEntry.addByHand
+          ? close()
+          : _show(_Stage.counting);
 
   void _finish(PracticeCount count) =>
       count.today > 0 ? _show(_Stage.confession) : close();
 
   /// Where back leads; null closes the practice.
   _Stage? get _previous => switch (_stage) {
-    _Stage.visualisation || _Stage.counting => null,
-    _Stage.addByHand when widget.addsByHand => null,
+    _Stage.visualisation || _Stage.counting || _Stage.edit => null,
+    _Stage.addByHand when widget.entry == PracticeEntry.addByHand => null,
     _Stage.purified => _Stage.confession,
     _Stage.largeText ||
     _Stage.addByHand ||
@@ -108,7 +106,6 @@ class _VajrasattvaScreenState extends ConsumerState<VajrasattvaScreen>
 
   Widget _buildStage(PracticeCount count) => switch (_stage) {
     _Stage.visualisation => VajrasattvaVisualisation(
-      showsEnglish: _showsEnglish,
       onBegin: () => _show(_Stage.counting),
       onLeave: close,
     ),
@@ -129,17 +126,15 @@ class _VajrasattvaScreenState extends ConsumerState<VajrasattvaScreen>
       onClose: _leaveAddByHand,
     ),
     _Stage.confession => VajrasattvaConfession(
-      showsEnglish: _showsEnglish,
       onNext: () => _show(_Stage.purified),
       onBack: () => _show(_Stage.counting),
     ),
     _Stage.purified => VajrasattvaPurified(
-      showsEnglish: _showsEnglish,
       onNext: () => _show(_Stage.ending),
       onBack: () => _show(_Stage.confession),
     ),
+    _Stage.edit => buildEdit(count),
     _Stage.ending => VajrasattvaEnding(
-      showsEnglish: _showsEnglish,
       count: count,
       onDone: close,
       onKeepCounting: () => _show(_Stage.counting),

@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/theme/font_config.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/providers/practice_language_provider.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_image.dart';
 import 'package:flutter_pecha/shared/utils/helper_functions.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// The Tibetan, or its meaning or pronunciation. As high as the longer of the
+/// The Tibetan, or its meaning or pronunciation, by the language chosen at the
+/// top of the page. As high as the longer of the
 /// two, so that nothing moves from one to the other.
-class PracticeTwoTexts extends StatelessWidget {
+class PracticeTwoTexts extends ConsumerWidget {
   const PracticeTwoTexts({
     super.key,
-    required this.showsSecond,
     required this.tibetan,
     required this.other,
     this.tibetanSize = 19,
@@ -16,7 +18,6 @@ class PracticeTwoTexts extends StatelessWidget {
     this.color,
   });
 
-  final bool showsSecond;
   final String tibetan;
   final String other;
   final double tibetanSize;
@@ -26,9 +27,9 @@ class PracticeTwoTexts extends StatelessWidget {
   final Color? color;
 
   @override
-  Widget build(BuildContext context) => IndexedStack(
+  Widget build(BuildContext context, WidgetRef ref) => IndexedStack(
     alignment: Alignment.center,
-    index: showsSecond ? 1 : 0,
+    index: ref.watch(practiceInEnglishProvider) ? 1 : 0,
     children: [
       PracticeTibetan(tibetan, size: tibetanSize, color: color),
       PracticeEnglish(other, size: otherSize, color: color),

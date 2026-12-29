@@ -5,14 +5,17 @@ import 'package:flutter_pecha/core/constants/app_assets.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
 import 'package:flutter_pecha/core/theme/font_config.dart';
 import 'package:flutter_pecha/features/four_thoughts/domain/four_thoughts.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/providers/practice_language_provider.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_buttons.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_image.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_page.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_whole_image.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/practice_language_button.dart';
 import 'package:flutter_pecha/features/learn/presentation/utils/reel_wakelock.dart';
 import 'package:flutter_pecha/features/timer/presentation/services/timer_sound_player.dart';
 import 'package:flutter_pecha/shared/utils/helper_functions.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The thoughts one after the other, each for [time]. Then a bell sounds, the
 /// folded hands rise, and the next one waits until they are ready. The time
@@ -49,9 +52,6 @@ class _FourThoughtsReflectionState extends State<FourThoughtsReflection>
   late final AnimationController _time;
   late final AppLifecycleListener _lifecycle;
   bool _imageOpen = false;
-
-  /// Stays as it is from one thought to the next.
-  bool _showEnglish = false;
 
   /// Stopped by leaving the app, not by the button.
   bool _stoppedByLeaving = false;
@@ -167,15 +167,22 @@ class _FourThoughtsReflectionState extends State<FourThoughtsReflection>
                   onPressed: widget.onLeave,
                 ),
                 middle: bars,
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const FourThoughtsSoundButton.screen(),
+                    PracticeLanguageButton(
+                      style: FourThoughtsRoundButton.style,
+                      iconSize: FourThoughtsRoundButton.iconSize,
+                    ),
+                  ],
+                ),
                 footer: _buildFooter(context),
                 child: _ThoughtBody(
                   thought: thought,
                   time: _time,
                   ready: _ready,
                   imageAsset: widget.imageAsset,
-                  showEnglish: _showEnglish,
-                  onToggleEnglish:
-                      () => setState(() => _showEnglish = !_showEnglish),
                   onOpenImage: () => _setImageOpen(true),
                 ),
               ),
@@ -237,14 +244,12 @@ class _FourThoughtsReflectionState extends State<FourThoughtsReflection>
   }
 }
 
-class _ThoughtBody extends StatelessWidget {
+class _ThoughtBody extends ConsumerWidget {
   const _ThoughtBody({
     required this.thought,
     required this.time,
     required this.ready,
     required this.imageAsset,
-    required this.showEnglish,
-    required this.onToggleEnglish,
     required this.onOpenImage,
   });
 
@@ -252,15 +257,11 @@ class _ThoughtBody extends StatelessWidget {
   final Animation<double> time;
   final bool ready;
   final String imageAsset;
-  final bool showEnglish;
-  final VoidCallback onToggleEnglish;
   final VoidCallback onOpenImage;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final english = fourThoughtsSecondaryText;
-
+  Widget build(BuildContext context, WidgetRef ref) {
+    final showEnglish = ref.watch(practiceInEnglishProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -298,26 +299,6 @@ class _ThoughtBody extends StatelessWidget {
               _Words(thought: thought, english: true),
             ],
           ],
-        ),
-        Center(
-          child: TextButton(
-            onPressed: onToggleEnglish,
-            style: TextButton.styleFrom(
-              foregroundColor: english,
-              minimumSize: const Size(48, 40),
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
-            child: Text(
-              showEnglish
-                  ? l10n.four_thoughts_show_tibetan
-                  : l10n.four_thoughts_show_english,
-              style: TextStyle(
-                fontSize: 14,
-                decoration: TextDecoration.underline,
-                decorationColor: english,
-              ),
-            ),
-          ),
         ),
       ],
     );

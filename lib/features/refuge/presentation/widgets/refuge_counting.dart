@@ -6,7 +6,6 @@ import 'package:flutter_pecha/features/practice_count/domain/practice_count.dart
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_card.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_numbers.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_counting_page.dart';
-import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_page.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_two_texts.dart';
 import 'package:flutter_pecha/features/refuge/domain/refuge_prayer.dart';
 import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_picture.dart';
@@ -44,8 +43,6 @@ class RefugeCounting extends StatefulWidget {
 }
 
 class _RefugeCountingState extends State<RefugeCounting> {
-  bool _showEnglish = false;
-
   @override
   void initState() {
     super.initState();
@@ -86,21 +83,13 @@ class _RefugeCountingState extends State<RefugeCounting> {
                   onTap: () => widget.onImageOpen(true),
                 ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
                 child: PracticeTwoTexts(
-                  showsSecond: _showEnglish,
                   tibetan: refugePrayer.join('\n'),
                   tibetanSize: 18,
                   other: refugePrayerMeaning,
                   otherSize: 15,
                 ),
-              ),
-              PracticeTextLink(
-                label:
-                    _showEnglish
-                        ? l10n.four_thoughts_show_tibetan
-                        : l10n.four_thoughts_show_english,
-                onTap: () => setState(() => _showEnglish = !_showEnglish),
               ),
             ],
           ),

@@ -7,6 +7,7 @@ import 'package:flutter_pecha/core/extensions/context_ext.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/providers/four_thoughts_practice_provider.dart';
 import 'package:flutter_pecha/features/practice_count/domain/practice_count.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/providers/practice_count_notifier.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_forms.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_numbers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -39,6 +40,16 @@ mixin PracticeCounting<T extends ConsumerStatefulWidget> on ConsumerState<T> {
       unawaited(HapticFeedback.lightImpact());
     }
   }
+
+  /// The page for correcting the numbers, opened from Home.
+  Widget buildEdit(PracticeCount count) => PracticeEdit(
+    count: count,
+    onSave: ({required today, required total, required goal}) {
+      counter.correct(today: today, total: total, goal: goal);
+      close();
+    },
+    onClose: close,
+  );
 
   void addByHand(int amount) {
     final l10n = context.l10n;

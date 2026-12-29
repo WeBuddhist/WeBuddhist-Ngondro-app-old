@@ -12209,14 +12209,6 @@ class TolgeeAppLocalizations extends AppLocalizations {
   );
 
   @override
-  String four_thoughts_practice_subtitle(int minutes) => TolgeeBridge.format(
-    localeName,
-    'four_thoughts_practice_subtitle',
-    <String, Object>{'minutes': minutes},
-    () => _fallback.four_thoughts_practice_subtitle(minutes),
-  );
-
-  @override
   String get four_thoughts_practice_partway_title => TolgeeBridge.get(
     localeName,
     'four_thoughts_practice_partway_title',
@@ -12318,20 +12310,6 @@ class TolgeeAppLocalizations extends AppLocalizations {
     'four_thoughts_position',
     <String, Object>{'number': number},
     () => _fallback.four_thoughts_position(number),
-  );
-
-  @override
-  String get four_thoughts_show_english => TolgeeBridge.get(
-    localeName,
-    'four_thoughts_show_english',
-    () => _fallback.four_thoughts_show_english,
-  );
-
-  @override
-  String get four_thoughts_show_tibetan => TolgeeBridge.get(
-    localeName,
-    'four_thoughts_show_tibetan',
-    () => _fallback.four_thoughts_show_tibetan,
   );
 
   @override
@@ -12455,6 +12433,34 @@ class TolgeeAppLocalizations extends AppLocalizations {
     localeName,
     'refuge_add_by_hand',
     () => _fallback.refuge_add_by_hand,
+  );
+
+  @override
+  String get refuge_edit_title => TolgeeBridge.get(
+    localeName,
+    'refuge_edit_title',
+    () => _fallback.refuge_edit_title,
+  );
+
+  @override
+  String get refuge_edit_today => TolgeeBridge.get(
+    localeName,
+    'refuge_edit_today',
+    () => _fallback.refuge_edit_today,
+  );
+
+  @override
+  String get refuge_edit_today_hint => TolgeeBridge.get(
+    localeName,
+    'refuge_edit_today_hint',
+    () => _fallback.refuge_edit_today_hint,
+  );
+
+  @override
+  String get refuge_edit_total => TolgeeBridge.get(
+    localeName,
+    'refuge_edit_total',
+    () => _fallback.refuge_edit_total,
   );
 
   @override
@@ -12656,13 +12662,6 @@ class TolgeeAppLocalizations extends AppLocalizations {
     'vajrasattva_count_one',
     <String, Object>{'count': count},
     () => _fallback.vajrasattva_count_one(count),
-  );
-
-  @override
-  String get vajrasattva_show_pronunciation => TolgeeBridge.get(
-    localeName,
-    'vajrasattva_show_pronunciation',
-    () => _fallback.vajrasattva_show_pronunciation,
   );
 
   @override

@@ -14,12 +14,10 @@ import 'package:flutter_pecha/features/vajrasattva/presentation/widgets/vajrasat
 class VajrasattvaVisualisation extends StatelessWidget {
   const VajrasattvaVisualisation({
     super.key,
-    required this.showsEnglish,
     required this.onBegin,
     required this.onLeave,
   });
 
-  final ValueNotifier<bool> showsEnglish;
   final VoidCallback onBegin;
   final VoidCallback onLeave;
 
@@ -33,7 +31,6 @@ class VajrasattvaVisualisation extends StatelessWidget {
     card: _TextCard(
       moonSize: _moonSize(context, 0.28),
       showsMantra: true,
-      showsEnglish: showsEnglish,
       tibetan: vajrasattvaVisualisation.join('\n'),
       english: vajrasattvaVisualisationMeaning,
     ),
@@ -44,12 +41,10 @@ class VajrasattvaVisualisation extends StatelessWidget {
 class VajrasattvaConfession extends StatelessWidget {
   const VajrasattvaConfession({
     super.key,
-    required this.showsEnglish,
     required this.onNext,
     required this.onBack,
   });
 
-  final ValueNotifier<bool> showsEnglish;
   final VoidCallback onNext;
   final VoidCallback onBack;
 
@@ -61,7 +56,6 @@ class VajrasattvaConfession extends StatelessWidget {
     onBack: onBack,
     card: _TextCard(
       moonSize: _moonSize(context, 0.13),
-      showsEnglish: showsEnglish,
       tibetan:
           '${vajrasattvaConfession.join('\n')}\n$vajrasattvaConfessionPrayer',
       english:
@@ -75,12 +69,10 @@ class VajrasattvaConfession extends StatelessWidget {
 class VajrasattvaPurified extends StatelessWidget {
   const VajrasattvaPurified({
     super.key,
-    required this.showsEnglish,
     required this.onNext,
     required this.onBack,
   });
 
-  final ValueNotifier<bool> showsEnglish;
   final VoidCallback onNext;
   final VoidCallback onBack;
 
@@ -98,7 +90,6 @@ class VajrasattvaPurified extends StatelessWidget {
       onBack: onBack,
       card: _TextCard(
         moonSize: _moonSize(context, 0.21),
-        showsEnglish: showsEnglish,
         tibetan: vajrasattvaAnswer,
         // On one line.
         tibetanSize: 16,
@@ -132,13 +123,11 @@ class VajrasattvaPurified extends StatelessWidget {
 class VajrasattvaEnding extends StatelessWidget {
   const VajrasattvaEnding({
     super.key,
-    required this.showsEnglish,
     required this.count,
     required this.onDone,
     required this.onKeepCounting,
   });
 
-  final ValueNotifier<bool> showsEnglish;
   final PracticeCount count;
   final VoidCallback onDone;
   final VoidCallback onKeepCounting;
@@ -148,14 +137,14 @@ class VajrasattvaEnding extends StatelessWidget {
     count: count,
     onDone: onDone,
     onKeepCounting: onKeepCounting,
+    hasLanguages: true,
     dedication: Column(
       spacing: 10,
       children: [
         const FourThoughtsHands(width: 60),
-        _TwoLanguages(
-          showsEnglish: showsEnglish,
+        PracticeTwoTexts(
           tibetan: vajrasattvaDedication.join('\n'),
-          english: vajrasattvaDedicationMeaning,
+          other: vajrasattvaDedicationMeaning,
           color: AppColors.surfaceWhite,
         ),
       ],
@@ -190,6 +179,7 @@ class _RecitationPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => PracticePage(
     title: title,
+    hasLanguages: true,
     wayOut: leaves ? PracticeWayOut.leave : PracticeWayOut.back,
     onOut: onBack,
     footer: FourThoughtsButton.card(label: button, onPressed: onNext),
@@ -204,7 +194,6 @@ class _RecitationPage extends StatelessWidget {
 class _TextCard extends StatelessWidget {
   const _TextCard({
     required this.moonSize,
-    required this.showsEnglish,
     required this.tibetan,
     required this.english,
     this.showsMantra = false,
@@ -213,7 +202,6 @@ class _TextCard extends StatelessWidget {
 
   final double moonSize;
   final bool showsMantra;
-  final ValueNotifier<bool> showsEnglish;
   final String tibetan;
   final String english;
   final double tibetanSize;
@@ -230,57 +218,14 @@ class _TextCard extends StatelessWidget {
           child: VajrasattvaMoon(size: moonSize, showsMantra: showsMantra),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
-          child: _TwoLanguages(
-            showsEnglish: showsEnglish,
+          padding: const EdgeInsets.all(16),
+          child: PracticeTwoTexts(
             tibetan: tibetan,
             tibetanSize: tibetanSize,
-            english: english,
+            other: english,
           ),
         ),
       ],
     ),
-  );
-}
-
-/// The Tibetan, or what it means, with a link from one to the other.
-class _TwoLanguages extends StatelessWidget {
-  const _TwoLanguages({
-    required this.showsEnglish,
-    required this.tibetan,
-    required this.english,
-    this.tibetanSize = 19,
-    this.color,
-  });
-
-  final ValueNotifier<bool> showsEnglish;
-  final String tibetan;
-  final String english;
-  final double tibetanSize;
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) => ValueListenableBuilder(
-    valueListenable: showsEnglish,
-    builder:
-        (context, inEnglish, _) => Column(
-          children: [
-            PracticeTwoTexts(
-              showsSecond: inEnglish,
-              tibetan: tibetan,
-              tibetanSize: tibetanSize,
-              other: english,
-              color: color,
-            ),
-            PracticeTextLink(
-              label:
-                  inEnglish
-                      ? context.l10n.four_thoughts_show_tibetan
-                      : context.l10n.four_thoughts_show_english,
-              color: color,
-              onTap: () => showsEnglish.value = !inEnglish,
-            ),
-          ],
-        ),
   );
 }

@@ -22,22 +22,25 @@ class FourThoughtsRoundButton extends StatelessWidget {
   final VoidCallback onPressed;
 
   static const _size = 34.0;
+  static const iconSize = 18.0;
+
+  static final style = IconButton.styleFrom(
+    backgroundColor: fourThoughtsBackground.withValues(alpha: 0.8),
+    foregroundColor: AppColors.surfaceWhite,
+    padding: EdgeInsets.zero,
+    minimumSize: const Size.square(_size),
+    fixedSize: const Size.square(_size),
+    // Looks small, but still takes taps on 48 points.
+    tapTargetSize: MaterialTapTargetSize.padded,
+  );
 
   @override
   Widget build(BuildContext context) {
     return IconButton(
       onPressed: onPressed,
       tooltip: label,
-      icon: Icon(icon, size: 18),
-      style: IconButton.styleFrom(
-        backgroundColor: fourThoughtsBackground.withValues(alpha: 0.8),
-        foregroundColor: AppColors.surfaceWhite,
-        padding: EdgeInsets.zero,
-        minimumSize: const Size.square(_size),
-        fixedSize: const Size.square(_size),
-        // Looks small, but still takes taps on 48 points.
-        tapTargetSize: MaterialTapTargetSize.padded,
-      ),
+      icon: Icon(icon, size: iconSize),
+      style: style,
     );
   }
 }

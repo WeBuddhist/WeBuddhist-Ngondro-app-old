@@ -3,6 +3,7 @@ import 'package:flutter_pecha/core/constants/app_assets.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_page.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/practice_language_button.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_card.dart';
 
 /// The button at the top left of a [PracticePage].
@@ -26,6 +27,7 @@ class PracticePage extends StatelessWidget {
     this.wayOut = PracticeWayOut.back,
     this.onOut,
     this.trailing,
+    this.hasLanguages = false,
     this.footer,
     this.scrolls = true,
     this.fills = false,
@@ -38,6 +40,9 @@ class PracticePage extends StatelessWidget {
   /// Without it there is no button.
   final VoidCallback? onOut;
   final Widget? trailing;
+
+  /// Its text comes in Tibetan and in English: adds the button to choose.
+  final bool hasLanguages;
   final Widget? footer;
 
   /// As in [FourThoughtsPage].
@@ -77,10 +82,7 @@ class PracticePage extends StatelessWidget {
                           : AppAssets.x,
                       size: 20,
                     ),
-                    style: practiceTopButtonStyle(context).copyWith(
-                      fixedSize: const WidgetStatePropertyAll(Size.square(44)),
-                      padding: const WidgetStatePropertyAll(EdgeInsets.zero),
-                    ),
+                    style: _roundStyle(context),
                   ),
                 ),
         middle: Semantics(
@@ -97,12 +99,31 @@ class PracticePage extends StatelessWidget {
             ),
           ),
         ),
-        trailing: trailing,
+        trailing:
+            hasLanguages
+                ? Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 6,
+                  children: [
+                    if (trailing case final trailing?) trailing,
+                    PracticeLanguageButton(
+                      style: _roundStyle(context),
+                      iconSize: 20,
+                    ),
+                  ],
+                )
+                : trailing,
       ),
       child: child,
     );
   }
 }
+
+ButtonStyle _roundStyle(BuildContext context) =>
+    practiceTopButtonStyle(context).copyWith(
+      fixedSize: const WidgetStatePropertyAll(Size.square(44)),
+      padding: const WidgetStatePropertyAll(EdgeInsets.zero),
+    );
 
 /// The buttons at the top of a [PracticePage]: small cards.
 ButtonStyle practiceTopButtonStyle(BuildContext context) {
@@ -153,13 +174,15 @@ class PracticeButtons extends StatelessWidget {
   );
 }
 
-/// Underlined words that change what a page shows.
+/// Words to tap: underlined where they change what a page shows, [quiet] beside
+/// a button.
 class PracticeTextLink extends StatelessWidget {
   const PracticeTextLink({
     super.key,
     required this.label,
     required this.onTap,
     this.color,
+    this.quiet = false,
   });
 
   final String label;
@@ -167,6 +190,9 @@ class PracticeTextLink extends StatelessWidget {
 
   /// For a card of another colour than the theme's.
   final Color? color;
+
+  /// Smaller, and without the line.
+  final bool quiet;
 
   @override
   Widget build(BuildContext context) {
@@ -182,9 +208,9 @@ class PracticeTextLink extends StatelessWidget {
       child: Text(
         label,
         style: TextStyle(
-          fontSize: 14,
+          fontSize: quiet ? 12 : 14,
           fontWeight: FontWeight.w500,
-          decoration: TextDecoration.underline,
+          decoration: quiet ? null : TextDecoration.underline,
           decorationColor: color,
         ),
       ),

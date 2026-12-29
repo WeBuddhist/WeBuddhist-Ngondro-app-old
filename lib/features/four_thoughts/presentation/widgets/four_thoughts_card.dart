@@ -204,7 +204,7 @@ class _ThoughtPage extends StatelessWidget {
                           locale: const Locale('bo'),
                           textAlign: TextAlign.center,
                           style: fourThoughtsTibetanStyle.copyWith(
-                            fontSize: 24,
+                            fontSize: 28,
                             height: 1.6,
                           ),
                         ),

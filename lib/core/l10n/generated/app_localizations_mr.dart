@@ -6161,18 +6161,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get four_thoughts_sound_off => 'Turn sound off';
 
   @override
-  String get four_thoughts_practice_title => 'Practise today';
-
-  @override
-  String four_thoughts_practice_subtitle(int minutes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      minutes,
-      locale: localeName,
-      other: '$minutes minutes',
-      one: '1 minute',
-    );
-    return 'Reflect on the four thoughts, about $_temp0.';
-  }
+  String get four_thoughts_practice_title => 'Reflect today 🙏';
 
   @override
   String get four_thoughts_practice_partway_title => 'Carry on when you can';
@@ -6241,12 +6230,6 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
-  String get four_thoughts_show_english => 'Show English';
-
-  @override
-  String get four_thoughts_show_tibetan => 'Show Tibetan';
-
-  @override
   String get four_thoughts_paused => 'Paused';
 
   @override
@@ -6304,7 +6287,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String refuge_total(String total, String goal) {
-    return '$total of $goal';
+    return '$total / $goal';
   }
 
   @override
@@ -6316,7 +6299,19 @@ class AppLocalizationsMr extends AppLocalizations {
   String get refuge_none_today => 'None yet today';
 
   @override
-  String get refuge_add_by_hand => 'Add by hand';
+  String get refuge_add_by_hand => 'Add manually';
+
+  @override
+  String get refuge_edit_title => 'Edit count';
+
+  @override
+  String get refuge_edit_today => 'Today';
+
+  @override
+  String get refuge_edit_today_hint => 'The total changes with it.';
+
+  @override
+  String get refuge_edit_total => 'Total so far';
 
   @override
   String get refuge_so_far => 'How many have you done so far?';
@@ -6338,7 +6333,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String refuge_count_line(String total, String goal) {
-    return 'today, $total of $goal in all';
+    return 'today, $total / $goal in all';
   }
 
   @override
@@ -6378,7 +6373,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String refuge_new_total(String total, String goal) {
-    return 'New total: $total of $goal';
+    return 'New total: $total / $goal';
   }
 
   @override
@@ -6424,9 +6419,6 @@ class AppLocalizationsMr extends AppLocalizations {
   String vajrasattva_count_one(String count) {
     return 'Count one mantra. $count today';
   }
-
-  @override
-  String get vajrasattva_show_pronunciation => 'Show pronunciation';
 
   @override
   String get vajrasattva_larger_text => 'Larger text';

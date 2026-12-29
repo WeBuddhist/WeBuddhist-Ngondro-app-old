@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/providers/practice_language_provider.dart';
 import 'package:flutter_pecha/features/learn/presentation/utils/reel_wakelock.dart';
 import 'package:flutter_pecha/features/practice_count/domain/practice_count.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_card.dart';
@@ -9,10 +10,11 @@ import 'package:flutter_pecha/features/practice_count/presentation/widgets/pract
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_two_texts.dart';
 import 'package:flutter_pecha/features/vajrasattva/domain/vajrasattva_text.dart';
 import 'package:flutter_pecha/features/vajrasattva/presentation/widgets/vajrasattva_moon.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The moon and the long mantra, in Tibetan or as it is pronounced, and a tap
 /// after each one. The screen stays on: a mantra takes a while.
-class VajrasattvaCounting extends StatefulWidget {
+class VajrasattvaCounting extends ConsumerStatefulWidget {
   const VajrasattvaCounting({
     super.key,
     required this.count,
@@ -37,12 +39,11 @@ class VajrasattvaCounting extends StatefulWidget {
   final VoidCallback onLeave;
 
   @override
-  State<VajrasattvaCounting> createState() => _VajrasattvaCountingState();
+  ConsumerState<VajrasattvaCounting> createState() =>
+      _VajrasattvaCountingState();
 }
 
-class _VajrasattvaCountingState extends State<VajrasattvaCounting> {
-  bool _showPronunciation = false;
-
+class _VajrasattvaCountingState extends ConsumerState<VajrasattvaCounting> {
   @override
   void initState() {
     super.initState();
@@ -64,6 +65,7 @@ class _VajrasattvaCountingState extends State<VajrasattvaCounting> {
     if (widget.textIsLarge) {
       return PracticeTapAnywherePage(
         title: l10n.vajrasattva_title,
+        hasLanguages: true,
         count: widget.count,
         countLabel: countLabel,
         onCount: widget.onMantra,
@@ -71,7 +73,7 @@ class _VajrasattvaCountingState extends State<VajrasattvaCounting> {
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
           child:
-              _showPronunciation
+              ref.watch(practiceInEnglishProvider)
                   ? const PracticeEnglish(
                     vajrasattvaMantraPronunciation,
                     size: 22,
@@ -108,30 +110,13 @@ class _VajrasattvaCountingState extends State<VajrasattvaCounting> {
                 ).colorScheme.onSurface.withValues(alpha: 0.1),
               ),
               PracticeTwoTexts(
-                showsSecond: _showPronunciation,
                 tibetan: vajrasattvaMantra,
                 other: vajrasattvaMantraPronunciation,
                 otherSize: 15,
               ),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 8,
-                children: [
-                  PracticeTextLink(
-                    label:
-                        _showPronunciation
-                            ? l10n.four_thoughts_show_tibetan
-                            : l10n.vajrasattva_show_pronunciation,
-                    onTap:
-                        () => setState(
-                          () => _showPronunciation = !_showPronunciation,
-                        ),
-                  ),
-                  PracticeTextLink(
-                    label: l10n.vajrasattva_larger_text,
-                    onTap: () => widget.onTextLarge(true),
-                  ),
-                ],
+              PracticeTextLink(
+                label: l10n.vajrasattva_larger_text,
+                onTap: () => widget.onTextLarge(true),
               ),
             ],
           ),

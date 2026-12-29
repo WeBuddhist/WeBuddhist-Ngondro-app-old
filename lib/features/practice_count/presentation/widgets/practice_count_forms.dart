@@ -1,4 +1,7 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
 import 'package:flutter_pecha/features/practice_count/domain/practice_count.dart';
@@ -183,7 +186,11 @@ class _PracticeAddByHandState extends State<PracticeAddByHand> {
                               alpha: 0.07,
                             ),
                             foregroundColor: colors.onSurface,
-                            shape: const StadiumBorder(),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                Brand.radiusButton * 1.0,
+                              ),
+                            ),
                           ),
                           child: Text(
                             '+${practiceNumber(context, rounds)}',
@@ -205,18 +212,107 @@ class _PracticeAddByHandState extends State<PracticeAddByHand> {
   }
 }
 
+/// For numbers entered by mistake: today's, the total and the goal.
+class PracticeEdit extends StatefulWidget {
+  const PracticeEdit({
+    super.key,
+    required this.count,
+    required this.onSave,
+    required this.onClose,
+  });
+
+  final PracticeCount count;
+  final void Function({
+    required int today,
+    required int total,
+    required int goal,
+  })
+  onSave;
+  final VoidCallback onClose;
+
+  @override
+  State<PracticeEdit> createState() => _PracticeEditState();
+}
+
+class _PracticeEditState extends State<PracticeEdit> {
+  late int _todayBefore = widget.count.today;
+  late final _today = TextEditingController(text: practiceTyped(_todayBefore));
+  late final _total = TextEditingController(
+    text: practiceTyped(widget.count.total),
+  );
+  late final _goal = TextEditingController(
+    text: practiceTyped(widget.count.goal),
+  );
+
+  @override
+  void dispose() {
+    _today.dispose();
+    _total.dispose();
+    _goal.dispose();
+    super.dispose();
+  }
+
+  /// Today's are in the total too.
+  void _onTodayChanged(String text) {
+    final today = practiceParse(text);
+    final total = practiceParse(_total.text) + today - _todayBefore;
+    _todayBefore = today;
+    _total.text = practiceTyped(max(0, total));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return PracticePage(
+      title: l10n.refuge_edit_title,
+      onOut: widget.onClose,
+      footer: FourThoughtsButton.card(
+        label: l10n.save,
+        onPressed:
+            () => widget.onSave(
+              today: practiceParse(_today.text),
+              total: practiceParse(_total.text),
+              goal: practiceParse(_goal.text),
+            ),
+      ),
+      child: PracticeCard(
+        padding: _cardPadding,
+        child: Column(
+          spacing: 20,
+          children: [
+            _NumberField(
+              label: l10n.refuge_edit_today,
+              hint: l10n.refuge_edit_today_hint,
+              controller: _today,
+              onChanged: _onTodayChanged,
+            ),
+            _NumberField(label: l10n.refuge_edit_total, controller: _total),
+            _NumberField(
+              label: l10n.refuge_goal,
+              placeholder: practiceTyped(widget.count.goal),
+              controller: _goal,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _NumberField extends StatelessWidget {
   const _NumberField({
     required this.label,
-    required this.hint,
     required this.controller,
+    this.hint,
+    this.onChanged,
     this.placeholder = '0',
     this.large = false,
   });
 
   final String label;
-  final String hint;
+  final String? hint;
   final String placeholder;
+  final ValueChanged<String>? onChanged;
   final TextEditingController controller;
   final bool large;
 
@@ -245,13 +341,16 @@ class _NumberField extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 4),
-        _Softer(hint, textAlign: TextAlign.start),
-        const SizedBox(height: 12),
+        if (hint case final hint?) ...[
+          const SizedBox(height: 4),
+          _Softer(hint, textAlign: TextAlign.start),
+        ],
+        const SizedBox(height: 10),
         Semantics(
           label: label,
           child: TextField(
             controller: controller,
+            onChanged: onChanged,
             keyboardType: TextInputType.number,
             inputFormatters: const [PracticeNumberFormatter()],
             textAlign: large ? TextAlign.center : TextAlign.start,

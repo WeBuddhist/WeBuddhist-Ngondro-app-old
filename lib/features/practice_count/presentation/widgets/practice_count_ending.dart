@@ -90,6 +90,7 @@ class PracticeEndingPage extends StatelessWidget {
   const PracticeEndingPage({
     super.key,
     required this.dedication,
+    this.hasLanguages = false,
     required this.count,
     required this.onDone,
     required this.onKeepCounting,
@@ -97,6 +98,7 @@ class PracticeEndingPage extends StatelessWidget {
 
   /// On maroon.
   final Widget dedication;
+  final bool hasLanguages;
   final PracticeCount count;
   final VoidCallback onDone;
   final VoidCallback onKeepCounting;
@@ -106,6 +108,7 @@ class PracticeEndingPage extends StatelessWidget {
     final l10n = context.l10n;
     return PracticePage(
       title: l10n.four_thoughts_dedicate,
+      hasLanguages: hasLanguages,
       footer: PracticeButtons(
         quietLabel: l10n.refuge_keep_counting,
         onQuiet: onKeepCounting,
@@ -117,7 +120,7 @@ class PracticeEndingPage extends StatelessWidget {
         children: [
           PracticeCard(
             color: fourThoughtsMaroon,
-            padding: const EdgeInsets.fromLTRB(16, 18, 16, 4),
+            padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
             child: dedication,
           ),
           PracticeCountSummary(count),

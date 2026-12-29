@@ -45,6 +45,7 @@ class PracticeCountingPage extends StatelessWidget {
       wayOut: PracticeWayOut.leave,
       onOut: onLeave,
       fills: true,
+      hasLanguages: true,
       trailing: TextButton(
         onPressed: count.additions.isEmpty ? null : onUndo,
         style: practiceTopButtonStyle(context),
@@ -89,6 +90,7 @@ class PracticeTapAnywherePage extends StatelessWidget {
     required this.onClose,
     this.caption,
     this.color,
+    this.hasLanguages = false,
   });
 
   final String title;
@@ -101,6 +103,7 @@ class PracticeTapAnywherePage extends StatelessWidget {
 
   /// Behind [child]; the theme's, when null.
   final Color? color;
+  final bool hasLanguages;
   final VoidCallback onCount;
   final VoidCallback onClose;
 
@@ -112,6 +115,7 @@ class PracticeTapAnywherePage extends StatelessWidget {
       wayOut: PracticeWayOut.close,
       onOut: onClose,
       scrolls: false,
+      hasLanguages: hasLanguages,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
           PracticePage.sidePadding,

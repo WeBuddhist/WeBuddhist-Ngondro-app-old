@@ -3,6 +3,7 @@ import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
 import 'package:flutter_pecha/features/practice_count/domain/practice_count.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/practice_counting.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/practice_entry.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/providers/practice_count_notifier.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_forms.dart';
 import 'package:flutter_pecha/features/refuge/presentation/providers/refuge_count_provider.dart';
@@ -10,19 +11,19 @@ import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_counti
 import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_ending.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-enum _Stage { counting, wholeImage, addByHand, ending }
+enum _Stage { counting, wholeImage, addByHand, edit, ending }
 
 /// Refuge and prostrations: one tap for each round of the prayer said with a
 /// prostration. The first time, it asks where to begin.
 class RefugeScreen extends ConsumerStatefulWidget {
   const RefugeScreen({
     super.key,
-    this.addsByHand = false,
+    this.entry = PracticeEntry.practice,
     this.imageAsset = Brand.fourThoughtsImage,
   });
 
-  /// Opened from Home only to add rounds by hand, and closes after that.
-  final bool addsByHand;
+  /// Opened from Home at a page of its own, it closes after that.
+  final PracticeEntry entry;
   final String imageAsset;
 
   @override
@@ -31,7 +32,11 @@ class RefugeScreen extends ConsumerStatefulWidget {
 
 class _RefugeScreenState extends ConsumerState<RefugeScreen>
     with PracticeCounting {
-  late _Stage _stage = widget.addsByHand ? _Stage.addByHand : _Stage.counting;
+  late _Stage _stage = switch (widget.entry) {
+    PracticeEntry.practice => _Stage.counting,
+    PracticeEntry.addByHand => _Stage.addByHand,
+    PracticeEntry.edit => _Stage.edit,
+  };
 
   @override
   PracticeCountProvider get countProvider => refugeCountProvider;
@@ -49,7 +54,9 @@ class _RefugeScreenState extends ConsumerState<RefugeScreen>
   }
 
   void _leaveAddByHand() =>
-      widget.addsByHand ? close() : _show(_Stage.counting);
+      widget.entry == PracticeEntry.addByHand
+          ? close()
+          : _show(_Stage.counting);
 
   void _finish(PracticeCount count) =>
       count.today > 0 ? _show(_Stage.ending) : close();
@@ -61,7 +68,8 @@ class _RefugeScreenState extends ConsumerState<RefugeScreen>
     final closesOnBack =
         !isStarted ||
         _stage == _Stage.counting ||
-        (_stage == _Stage.addByHand && widget.addsByHand);
+        _stage == _Stage.edit ||
+        (_stage == _Stage.addByHand && widget.entry == PracticeEntry.addByHand);
 
     return PopScope(
       canPop: closesOnBack,
@@ -103,6 +111,7 @@ class _RefugeScreenState extends ConsumerState<RefugeScreen>
       onAdd: _addByHand,
       onClose: _leaveAddByHand,
     ),
+    _Stage.edit => buildEdit(count),
     _Stage.ending => RefugeEnding(
       count: count,
       onDone: close,

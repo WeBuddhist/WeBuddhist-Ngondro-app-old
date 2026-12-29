@@ -13,6 +13,7 @@ import 'package:flutter_pecha/features/refuge/domain/refuge_prayer.dart';
 import 'package:flutter_pecha/features/refuge/presentation/screens/refuge_screen.dart';
 import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_counting.dart';
 import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_ending.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/practice_entry.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_forms.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_numbers.dart';
 import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_section.dart';
@@ -21,7 +22,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../four_thoughts/four_thoughts_harness.dart' show FakeBell;
+import '../four_thoughts/four_thoughts_harness.dart'
+    show FakeBell, chooseLanguage;
 
 void main() {
   late FakeBell bell;
@@ -69,7 +71,7 @@ void main() {
           name: 'home-refuge',
           builder:
               (_, state) => RefugeScreen(
-                addsByHand: state.uri.queryParameters['add'] == '1',
+                entry: PracticeEntry.of(state.uri.queryParameters),
                 imageAsset: imageAsset,
               ),
         ),
@@ -185,7 +187,7 @@ void main() {
   testWidgets('the first time, it asks where to begin', (tester) async {
     await pump(tester);
     expect(find.text('Not started yet'), findsOneWidget);
-    expect(find.text('Add by hand'), findsNothing);
+    expect(find.text('Add manually'), findsNothing);
     await tap(tester, button('Begin'));
 
     expect(find.byType(PracticeSetup), findsOneWidget);
@@ -193,7 +195,7 @@ void main() {
     expect(find.text('30,000'), findsOneWidget);
     await tester.enterText(find.byType(TextField).last, '111111');
     await tap(tester, button('Start counting'));
-    expect(find.text('today, 30,000 of 111,111 in all'), findsOneWidget);
+    expect(find.text('today, 30,000 / 111,111 in all'), findsOneWidget);
     expect((stored().total, stored().goal), (30000, 111111));
   });
 
@@ -216,7 +218,7 @@ void main() {
   testWidgets('counts taps, takes them back and keeps them', (tester) async {
     await store();
     await pump(tester);
-    expect(find.text('1,200 of 100,000'), findsOneWidget);
+    expect(find.text('1,200 / 100,000'), findsOneWidget);
     expect(find.text('None yet today'), findsOneWidget);
     await tap(tester, button('Continue'));
 
@@ -226,20 +228,20 @@ void main() {
     await tester.tap(counter);
     await tester.pumpAndSettle();
     expect(find.text('3'), findsOneWidget);
-    expect(find.text('today, 1,203 of 100,000 in all'), findsOneWidget);
+    expect(find.text('today, 1,203 / 100,000 in all'), findsOneWidget);
 
     await tap(tester, find.text('Undo'));
     expect(find.text('2'), findsOneWidget);
     expect((stored().today, stored().total), (2, 1202));
 
     await tap(tester, find.byTooltip('Leave'));
-    expect(find.text('1,202 of 100,000'), findsOneWidget);
+    expect(find.text('1,202 / 100,000'), findsOneWidget);
     expect(find.text('2 today'), findsOneWidget);
 
     // Opened again another day.
     now = DateTime(2026, 12, 29, 0, 1);
     await pump(tester);
-    expect(find.text('1,202 of 100,000'), findsOneWidget);
+    expect(find.text('1,202 / 100,000'), findsOneWidget);
     expect(find.text('None yet today'), findsOneWidget);
   });
 
@@ -291,7 +293,7 @@ void main() {
   testWidgets('adds by hand from Home, and undo takes it back', (tester) async {
     await store();
     await pump(tester);
-    await tap(tester, find.text('Add by hand'));
+    await tap(tester, find.text('Add manually'));
     expect(find.byType(PracticeAddByHand), findsOneWidget);
     // Nothing to add yet.
     await tap(tester, button('Enter a number'));
@@ -299,15 +301,43 @@ void main() {
 
     await tap(tester, find.text('+108'));
     await tap(tester, find.text('+1,000'));
-    expect(find.text('New total: 2,308 of 100,000'), findsOneWidget);
+    expect(find.text('New total: 2,308 / 100,000'), findsOneWidget);
     await tap(tester, button('Add 1,108'));
     expect(find.byType(RefugeScreen), findsNothing);
-    expect(find.text('2,308 of 100,000'), findsOneWidget);
+    expect(find.text('2,308 / 100,000'), findsOneWidget);
     expect(find.text('1,108 added'), findsOneWidget);
 
     await tap(tester, find.text('Undo'));
-    expect(find.text('1,200 of 100,000'), findsOneWidget);
+    expect(find.text('1,200 / 100,000'), findsOneWidget);
     expect(stored().total, 1200);
+  });
+
+  testWidgets('numbers entered by mistake can be put right', (tester) async {
+    await store(today: 1027);
+    await pump(tester);
+    await tap(tester, find.text('Edit'));
+    expect(find.byType(PracticeEdit), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, '27');
+    // The total goes down with today's number.
+    expect(find.text('1,227'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).last, '111111');
+    await tap(tester, button('Save'));
+    expect(find.byType(RefugeScreen), findsNothing);
+    expect(find.text('1,227 / 111,111'), findsOneWidget);
+    expect(find.text('27 today'), findsOneWidget);
+    expect((stored().today, stored().total), (27, 1227));
+
+    await tap(tester, find.text('Edit'));
+    await tester.enterText(find.byType(TextField).at(1), '20');
+    await tester.enterText(find.byType(TextField).last, '');
+    await tap(tester, button('Save'));
+    expect((stored().today, stored().total, stored().goal), (20, 20, 111111));
+
+    // Going back changes nothing.
+    await tap(tester, find.text('Edit'));
+    await tester.enterText(find.byType(TextField).first, '5');
+    await tap(tester, find.byTooltip('Back'));
+    expect(stored().today, 20);
   });
 
   testWidgets('adds by hand while counting, and goes back to it', (
@@ -316,7 +346,7 @@ void main() {
     await store(today: 5);
     await pump(tester);
     await tap(tester, button('Continue'));
-    await tap(tester, button('Add by hand'));
+    await tap(tester, button('Add manually'));
     await tester.enterText(find.byType(TextField), '21');
     await tester.pump();
     await tap(tester, button('Add 21'));
@@ -334,7 +364,7 @@ void main() {
     await tap(tester, button('Finish'));
     expect(find.byType(RefugeEnding), findsOneWidget);
     expect(find.text('27'), findsOneWidget);
-    expect(find.text('1,227 of 100,000'), findsOneWidget);
+    expect(find.text('1,227 / 100,000'), findsOneWidget);
     expect(find.text('98,773 to go'), findsOneWidget);
     await tap(tester, find.text('Keep counting'));
     expect(counter, findsOneWidget);
@@ -380,7 +410,7 @@ void main() {
       );
       final places = [find.byTooltip('Show thangka'), counter];
       final before = places.map(tester.getRect).toList();
-      await tap(tester, find.text('Show English'));
+      await chooseLanguage(tester, 'English');
       expect(find.text(refugePrayerMeaning), findsOneWidget);
       expect(places.map(tester.getRect).toList(), before);
     }
@@ -401,7 +431,7 @@ void main() {
       expect(find.bySemanticsLabel('Count one round. 1 today'), findsOneWidget);
       await tap(tester, find.byTooltip('Show thangka'));
       await tap(tester, find.byTooltip('Close'));
-      await tap(tester, button('Add by hand'));
+      await tap(tester, button('Add manually'));
       await tap(tester, find.byTooltip('Back'));
       await tap(tester, button('Finish'));
       expect(find.text('Complete'), findsOneWidget);

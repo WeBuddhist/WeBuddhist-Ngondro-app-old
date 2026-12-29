@@ -85,6 +85,19 @@ class PracticeCount extends Equatable {
     ],
   );
 
+  /// With numbers put right by hand, after which nothing can be taken back.
+  /// Today is never more than the total.
+  PracticeCount corrected({
+    required int today,
+    required int total,
+    required int goal,
+  }) => PracticeCount(
+    goal: goal > 0 ? goal : this.goal,
+    total: total,
+    day: day,
+    today: min(today, total),
+  );
+
   /// Without the latest addition of the day.
   PracticeCount undo() =>
       additions.isEmpty

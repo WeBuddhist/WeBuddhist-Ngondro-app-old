@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/providers/four_thoughts_practice_provider.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/practice_entry.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/providers/practice_count_notifier.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_card.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_numbers.dart';
@@ -28,7 +29,7 @@ class PracticeCountSection extends ConsumerStatefulWidget {
   final Widget Function(double size) picture;
   final PracticeCountProvider provider;
 
-  /// Opens the practice, and with `?add=1` its page for adding by hand.
+  /// Opens the practice, at the page a [PracticeEntry] names.
   final String routeName;
 
   @override
@@ -37,7 +38,7 @@ class PracticeCountSection extends ConsumerStatefulWidget {
 }
 
 class _PracticeCountSectionState extends ConsumerState<PracticeCountSection> {
-  static const _ringSize = 76.0;
+  static const _ringSize = 56.0;
 
   late final AppLifecycleListener _lifecycle;
 
@@ -53,6 +54,9 @@ class _PracticeCountSectionState extends ConsumerState<PracticeCountSection> {
     _lifecycle.dispose();
     super.dispose();
   }
+
+  void _open(PracticeEntry entry) =>
+      context.pushNamed(widget.routeName, queryParameters: entry.query);
 
   @override
   Widget build(BuildContext context) {
@@ -76,13 +80,13 @@ class _PracticeCountSectionState extends ConsumerState<PracticeCountSection> {
     }
 
     return PracticeCard(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 10,
+        spacing: 4,
         children: [
           Row(
-            spacing: 14,
+            spacing: 12,
             children: [
               PracticeRing(
                 size: _ringSize,
@@ -92,7 +96,6 @@ class _PracticeCountSectionState extends ConsumerState<PracticeCountSection> {
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 2,
                   children: [
                     Semantics(
                       header: true,
@@ -100,7 +103,7 @@ class _PracticeCountSectionState extends ConsumerState<PracticeCountSection> {
                         widget.title,
                         style: fourThoughtsTitleStyle(
                           context,
-                          size: 18,
+                          size: 17,
                           color: colors.onSurface,
                         ),
                       ),
@@ -108,7 +111,7 @@ class _PracticeCountSectionState extends ConsumerState<PracticeCountSection> {
                     Text(
                       status,
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: 13,
                         color: colors.onSurface.withValues(alpha: 0.7),
                       ),
                     ),
@@ -120,7 +123,7 @@ class _PracticeCountSectionState extends ConsumerState<PracticeCountSection> {
                             )
                             : l10n.refuge_none_today,
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: practiceAccent(context, gold: true),
                         ),
@@ -130,7 +133,6 @@ class _PracticeCountSectionState extends ConsumerState<PracticeCountSection> {
               ),
             ],
           ),
-          Divider(height: 1, color: colors.onSurface.withValues(alpha: 0.1)),
           // Below each other when large text leaves no room side by side.
           Wrap(
             alignment:
@@ -139,13 +141,19 @@ class _PracticeCountSectionState extends ConsumerState<PracticeCountSection> {
             spacing: 12,
             children: [
               if (isStarted)
-                PracticeTextLink(
-                  label: l10n.refuge_add_by_hand,
-                  onTap:
-                      () => context.pushNamed(
-                        widget.routeName,
-                        queryParameters: {'add': '1'},
-                      ),
+                Wrap(
+                  children: [
+                    PracticeTextLink(
+                      label: l10n.refuge_add_by_hand,
+                      quiet: true,
+                      onTap: () => _open(PracticeEntry.addByHand),
+                    ),
+                    PracticeTextLink(
+                      label: l10n.edit,
+                      quiet: true,
+                      onTap: () => _open(PracticeEntry.edit),
+                    ),
+                  ],
                 ),
               FourThoughtsButton.card(
                 label:
@@ -153,7 +161,7 @@ class _PracticeCountSectionState extends ConsumerState<PracticeCountSection> {
                         ? l10n.four_thoughts_practice_continue
                         : l10n.four_thoughts_time_begin,
                 compact: true,
-                onPressed: () => context.pushNamed(widget.routeName),
+                onPressed: () => _open(PracticeEntry.practice),
               ),
             ],
           ),

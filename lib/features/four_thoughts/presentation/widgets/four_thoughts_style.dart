@@ -33,7 +33,7 @@ TextStyle fourThoughtsTitleStyle(
 );
 
 /// The practice's button: gold, or an outline for the quieter one. On a card,
-/// in the colours of the theme, maroon and rounder.
+/// in the colours of the theme, maroon and smaller.
 class FourThoughtsButton extends StatelessWidget {
   const FourThoughtsButton({
     super.key,
@@ -87,7 +87,7 @@ class FourThoughtsButton extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final color = _onCard && _isQuiet ? colors.surfaceContainer : this.color;
     final textColor = _onCard && _isQuiet ? colors.onSurface : this.textColor;
-    final height = _onCard ? 52.0 : 56.0;
+    final height = _onCard ? (compact ? 36.0 : 46.0) : (compact ? 44.0 : 56.0);
     return TextButton(
       onPressed: onPressed,
       style: TextButton.styleFrom(
@@ -97,28 +97,22 @@ class FourThoughtsButton extends StatelessWidget {
             _onCard ? colors.onSurface.withValues(alpha: 0.1) : null,
         disabledForegroundColor:
             _onCard ? colors.onSurface.withValues(alpha: 0.7) : textColor,
-        minimumSize: compact ? const Size(0, 44) : Size.fromHeight(height),
+        minimumSize: compact ? Size(0, height) : Size.fromHeight(height),
         padding: EdgeInsets.symmetric(
-          horizontal: 16,
+          horizontal: _onCard && compact ? 14 : 16,
           vertical: compact ? 8 : 12,
         ),
+        tapTargetSize: _onCard ? MaterialTapTargetSize.shrinkWrap : null,
         side: lineColor == null ? null : BorderSide(color: lineColor),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(
-            _onCard ? height / 2 : Brand.radiusButton * 1.0,
-          ),
+          borderRadius: BorderRadius.circular(Brand.radiusButton * 1.0),
         ),
       ),
       child: Text(
         label,
         textAlign: TextAlign.center,
         style: TextStyle(
-          fontSize:
-              compact
-                  ? 15
-                  : _onCard
-                  ? 16
-                  : 17,
+          fontSize: _onCard ? (compact ? 14 : 15) : (compact ? 15 : 17),
           fontWeight: FontWeight.w600,
         ),
       ),

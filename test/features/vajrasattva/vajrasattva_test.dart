@@ -9,6 +9,7 @@ import 'package:flutter_pecha/core/theme/font_config.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/providers/four_thoughts_practice_provider.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
 import 'package:flutter_pecha/features/practice_count/domain/practice_count.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/practice_entry.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_forms.dart';
 import 'package:flutter_pecha/features/vajrasattva/domain/vajrasattva_text.dart';
 import 'package:flutter_pecha/features/vajrasattva/presentation/screens/vajrasattva_screen.dart';
@@ -22,7 +23,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../four_thoughts/four_thoughts_harness.dart' show FakeBell;
+import '../four_thoughts/four_thoughts_harness.dart'
+    show FakeBell, chooseLanguage;
 
 void main() {
   late FakeBell bell;
@@ -70,7 +72,7 @@ void main() {
           name: 'home-vajrasattva',
           builder:
               (_, state) => VajrasattvaScreen(
-                addsByHand: state.uri.queryParameters['add'] == '1',
+                entry: PracticeEntry.of(state.uri.queryParameters),
               ),
         ),
       ],
@@ -144,7 +146,7 @@ void main() {
     await tap(tester, button('Begin the mantra'));
     await tap(tester, counter);
     await tap(tester, counter);
-    expect(find.text('today, 202 of 100,000 in all'), findsOneWidget);
+    expect(find.text('today, 202 / 100,000 in all'), findsOneWidget);
 
     await tap(tester, button('Finish'));
     expect(find.byType(VajrasattvaConfession), findsOneWidget);
@@ -160,7 +162,7 @@ void main() {
     await tap(tester, button('Finish'));
 
     expect(find.byType(VajrasattvaScreen), findsNothing);
-    expect(find.text('202 of 100,000'), findsOneWidget);
+    expect(find.text('202 / 100,000'), findsOneWidget);
     expect(find.text('2 today'), findsOneWidget);
   });
 
@@ -171,7 +173,7 @@ void main() {
     );
     await store();
     await pump(tester);
-    expect(find.text('324 of 100,000'), findsOneWidget);
+    expect(find.text('324 / 100,000'), findsOneWidget);
     await openCounting(tester);
     await tap(tester, counter);
     expect(stored().total, 325);
@@ -202,7 +204,7 @@ void main() {
     await store();
     await pump(tester);
     await openCounting(tester);
-    await tap(tester, find.text('Show pronunciation'));
+    await chooseLanguage(tester, 'English');
     await tap(tester, find.text('Larger text'));
     expect(find.text(vajrasattvaMantraPronunciation), findsOneWidget);
     await tester.tapAt(const Offset(180, 200));
@@ -211,7 +213,7 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(counter, findsOneWidget);
-    expect(find.text('Show Tibetan'), findsOneWidget);
+    expect(find.text(vajrasattvaMantraPronunciation), findsOneWidget);
   });
 
   testWidgets('back goes one page back, and closes from counting', (
@@ -251,21 +253,24 @@ void main() {
     await store(today: 3);
     await pump(tester);
     await tap(tester, button('Continue'));
-    await tap(tester, find.text('Show English'));
+    await chooseLanguage(tester, 'English');
     expect(find.text(vajrasattvaVisualisationMeaning), findsOneWidget);
     await tap(tester, button('Begin the mantra'));
     await tap(tester, button('Finish'));
-    expect(find.text('Show Tibetan'), findsOneWidget);
     await tap(tester, button('Continue'));
     expect(find.text(vajrasattvaAnswerMeaning), findsOneWidget);
     await tap(tester, button('Continue'));
     expect(find.text(vajrasattvaDedicationMeaning), findsOneWidget);
+    // And the next time the app opens.
+    await pump(tester);
+    await tap(tester, button('Continue'));
+    expect(find.text(vajrasattvaVisualisationMeaning), findsOneWidget);
   });
 
   testWidgets('adds by hand from Home', (tester) async {
     await store();
     await pump(tester);
-    await tap(tester, find.text('Add by hand'));
+    await tap(tester, find.text('Add manually'));
     expect(
       find.text('For mantras counted on a mala, 108 a round.'),
       findsOneWidget,
@@ -273,7 +278,7 @@ void main() {
     await tap(tester, find.text('+108'));
     await tap(tester, button('Add 108'));
     expect(find.byType(VajrasattvaScreen), findsNothing);
-    expect(find.text('432 of 100,000'), findsOneWidget);
+    expect(find.text('432 / 100,000'), findsOneWidget);
     await tap(tester, find.text('Undo'));
     expect(stored().total, 324);
   });
@@ -316,13 +321,14 @@ void main() {
       await tap(tester, button('Continue'));
       expectFits('visualisation');
       final moon = tester.getRect(find.byType(VajrasattvaMoon));
-      await tap(tester, find.text('Show English'));
+      await chooseLanguage(tester, 'English');
       expect(tester.getRect(find.byType(VajrasattvaMoon)), moon);
       await tap(tester, button('Begin the mantra'));
       expectFits('counting');
       final places = [find.byType(VajrasattvaMoon), counter];
+      await chooseLanguage(tester, 'Tibetan');
       final before = places.map(tester.getRect).toList();
-      await tap(tester, find.text('Show pronunciation'));
+      await chooseLanguage(tester, 'English');
       expect(places.map(tester.getRect).toList(), before);
       await tap(tester, button('Finish'));
       expectFits('confession');

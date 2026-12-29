@@ -3605,18 +3605,9 @@
   "@four_thoughts_sound_off": {
     "description": "Four thoughts: name of the speaker button that stops the quiet music"
   },
-  "four_thoughts_practice_title": "Practise today",
+  "four_thoughts_practice_title": "Reflect today 🙏",
   "@four_thoughts_practice_title": {
     "description": "Four thoughts practice: title of the practice section under the card, before today's practice is done"
-  },
-  "four_thoughts_practice_subtitle": "Reflect on the four thoughts, about {minutes, plural, =1{1 minute} other{{minutes} minutes}}.",
-  "@four_thoughts_practice_subtitle": {
-    "description": "Four thoughts practice: line under the title; minutes is the time for all four thoughts together",
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
   },
   "four_thoughts_practice_partway_title": "Carry on when you can",
   "@four_thoughts_practice_partway_title": {
@@ -3699,14 +3690,6 @@
       }
     }
   },
-  "four_thoughts_show_english": "Show English",
-  "@four_thoughts_show_english": {
-    "description": "Four thoughts practice: button that shows the meaning in English in place of the Tibetan verse"
-  },
-  "four_thoughts_show_tibetan": "Show Tibetan",
-  "@four_thoughts_show_tibetan": {
-    "description": "Four thoughts practice: button that shows the Tibetan verse in place of the English"
-  },
   "four_thoughts_paused": "Paused",
   "@four_thoughts_paused": {
     "description": "Four thoughts practice: line above the Resume button while the time is stopped"
@@ -3769,9 +3752,9 @@
   "@refuge_not_started": {
     "description": "Refuge counter: on Home, before the first round"
   },
-  "refuge_total": "{total} of {goal}",
+  "refuge_total": "{total} / {goal}",
   "@refuge_total": {
-    "description": "Refuge counter: rounds done of all the rounds to do, e.g. 1,227 of 100,000",
+    "description": "Refuge counter: rounds done of all the rounds to do, e.g. 1,227 / 100,000",
     "placeholders": {
       "total": {
         "type": "String"
@@ -3794,9 +3777,25 @@
   "@refuge_none_today": {
     "description": "Refuge counter: on Home, when no round was done today"
   },
-  "refuge_add_by_hand": "Add by hand",
+  "refuge_add_by_hand": "Add manually",
   "@refuge_add_by_hand": {
     "description": "Refuge counter: button, and title of the page it opens, for adding rounds counted elsewhere"
+  },
+  "refuge_edit_title": "Edit count",
+  "@refuge_edit_title": {
+    "description": "Counted practices: title of the page for correcting the numbers"
+  },
+  "refuge_edit_today": "Today",
+  "@refuge_edit_today": {
+    "description": "Counted practices, edit page: label of the field for today's number"
+  },
+  "refuge_edit_today_hint": "The total changes with it.",
+  "@refuge_edit_today_hint": {
+    "description": "Counted practices, edit page: under the label of today's number"
+  },
+  "refuge_edit_total": "Total so far",
+  "@refuge_edit_total": {
+    "description": "Counted practices, edit page: label of the field for the total of all days"
   },
   "refuge_so_far": "How many have you done so far?",
   "@refuge_so_far": {
@@ -3822,7 +3821,7 @@
   "@refuge_start": {
     "description": "Refuge counter: button after the questions"
   },
-  "refuge_count_line": "today, {total} of {goal} in all",
+  "refuge_count_line": "today, {total} / {goal} in all",
   "@refuge_count_line": {
     "description": "Refuge counter: under the large number of rounds done today, which is not in the text",
     "placeholders": {
@@ -3876,7 +3875,7 @@
   "@refuge_add_question": {
     "description": "Refuge counter: above the number of rounds to add by hand"
   },
-  "refuge_new_total": "New total: {total} of {goal}",
+  "refuge_new_total": "New total: {total} / {goal}",
   "@refuge_new_total": {
     "description": "Refuge counter: what the total will be with the rounds added by hand",
     "placeholders": {
@@ -3955,10 +3954,6 @@
         "type": "String"
       }
     }
-  },
-  "vajrasattva_show_pronunciation": "Show pronunciation",
-  "@vajrasattva_show_pronunciation": {
-    "description": "Vajrasattva practice: link that shows the mantra in Latin letters instead of Tibetan"
   },
   "vajrasattva_larger_text": "Larger text",
   "@vajrasattva_larger_text": {

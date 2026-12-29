@@ -28,9 +28,9 @@ class HomeScreenConstants {
   /// of refuge and Vajrasattva.
   static const double fourThoughtsHeightShare =
       Brand.featureVajrasattva
-          ? 0.25
+          ? 0.44
           : Brand.featureRefuge
-          ? 0.5
+          ? 0.62
           : 0.68;
   static const double emptyStatePadding = 32.0;
   static const double errorIconSize = 48.0;

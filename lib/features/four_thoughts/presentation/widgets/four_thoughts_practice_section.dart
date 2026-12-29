@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
-import 'package:flutter_pecha/features/four_thoughts/domain/four_thoughts.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/providers/four_thoughts_practice_provider.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,7 +41,7 @@ class _FourThoughtsPracticeSectionState
     final partway = done > 0;
 
     final String title;
-    final String subtitle;
+    final String? subtitle;
     if (practice.finished) {
       title = l10n.four_thoughts_practice_done_title;
       subtitle =
@@ -54,16 +53,14 @@ class _FourThoughtsPracticeSectionState
       subtitle = l10n.four_thoughts_practice_partway_subtitle(done);
     } else {
       title = l10n.four_thoughts_practice_title;
-      subtitle = l10n.four_thoughts_practice_subtitle(
-        practice.minutes * fourThoughts.length,
-      );
+      subtitle = null;
     }
 
     void open() => context.pushNamed('home-four-thoughts');
 
     final colors = Theme.of(context).colorScheme;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      padding: const EdgeInsets.fromLTRB(16, 10, 14, 10),
       child: Row(
         spacing: 12,
         children: [
@@ -82,14 +79,14 @@ class _FourThoughtsPracticeSectionState
                     ),
                   ),
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  subtitle,
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: colors.onSurface.withValues(alpha: 0.7),
+                if (subtitle != null)
+                  Text(
+                    subtitle,
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: colors.onSurface.withValues(alpha: 0.7),
+                    ),
                   ),
-                ),
               ],
             ),
           ),
