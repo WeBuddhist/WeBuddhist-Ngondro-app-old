@@ -174,6 +174,7 @@ class PracticeMala extends StatelessWidget {
     super.key,
     required this.size,
     required this.picture,
+    this.trailing,
   });
 
   final PracticeCount count;
@@ -181,6 +182,9 @@ class PracticeMala extends StatelessWidget {
 
   /// Given its size.
   final Widget Function(double size) picture;
+
+  /// Beside the words; made smaller when it doesn't fit.
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -195,6 +199,7 @@ class PracticeMala extends StatelessWidget {
           child: picture(PracticeRing.pictureSize(size)),
         ),
         Expanded(
+          flex: 2,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 2,
@@ -219,6 +224,11 @@ class PracticeMala extends StatelessWidget {
             ],
           ),
         ),
+        if (trailing case final trailing?)
+          Flexible(
+            flex: 3,
+            child: FittedBox(fit: BoxFit.scaleDown, child: trailing),
+          ),
       ],
     );
   }

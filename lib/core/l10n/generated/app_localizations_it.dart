@@ -6414,7 +6414,144 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get refuge_bell_at_mala => 'A bell sounds at 108.';
+  String get refuge_bell_at_mala => 'Bell at 108';
+
+  @override
+  String get hands_free => 'Hands-free';
+
+  @override
+  String get hands_free_intro =>
+      'Each round counts by itself. You don\'t need to touch the phone.';
+
+  @override
+  String get hands_free_sound => 'What you hear';
+
+  @override
+  String get hands_free_chanting => 'Chanting';
+
+  @override
+  String get hands_free_bell => 'Bell only';
+
+  @override
+  String get hands_free_chanting_soon =>
+      'Chanting comes when the recording is ready.';
+
+  @override
+  String get hands_free_recite => 'Recite';
+
+  @override
+  String get hands_free_recite_hint => 'Time for the prayer';
+
+  @override
+  String hands_free_seconds(int count) {
+    return '$count s';
+  }
+
+  @override
+  String hands_free_less_time(String part) {
+    return '$part: less time';
+  }
+
+  @override
+  String hands_free_more_time(String part) {
+    return '$part: more time';
+  }
+
+  @override
+  String get hands_free_stop_after => 'Stop after';
+
+  @override
+  String get hands_free_no_end => 'I stop it';
+
+  @override
+  String hands_free_all_take(String rounds, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$rounds rounds take about $count minutes',
+      one: '$rounds rounds take about 1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hands_free_one_takes(int count) {
+    return 'One round takes $count seconds';
+  }
+
+  @override
+  String get hands_free_start => 'Start';
+
+  @override
+  String get hands_free_start_now => 'Start now';
+
+  @override
+  String get hands_free_ready => 'Get ready';
+
+  @override
+  String get hands_free_ready_hint => 'Put the phone where you can hear it';
+
+  @override
+  String get hands_free_seconds_unit => 'seconds';
+
+  @override
+  String hands_free_next_part(String part, int count) {
+    return '$part in $count';
+  }
+
+  @override
+  String hands_free_next_round(int count) {
+    return 'Next round in $count';
+  }
+
+  @override
+  String hands_free_of(String count) {
+    return '/ $count';
+  }
+
+  @override
+  String get hands_free_rounds_unit => 'rounds';
+
+  @override
+  String get hands_free_rounds_done => 'rounds done';
+
+  @override
+  String get hands_free_paused_hint => 'The round goes on from here';
+
+  @override
+  String get hands_free_rounds_title => 'Rounds';
+
+  @override
+  String get hands_free_fewer_rounds => 'One round less';
+
+  @override
+  String get hands_free_more_rounds => 'One round more';
+
+  @override
+  String hands_free_total(String today, String total, String goal) {
+    return '$today today, $total / $goal in all';
+  }
+
+  @override
+  String get hands_free_rest => 'Rest for a moment';
+
+  @override
+  String hands_free_again(String count) {
+    return '$count more';
+  }
+
+  @override
+  String get hands_free_dedicate => 'Dedicate';
+
+  @override
+  String get refuge_hands_free_act => 'Prostrate';
+
+  @override
+  String get refuge_hands_free_act_hint => 'Time to bow down and stand up';
+
+  @override
+  String get refuge_hands_free_sound_hint =>
+      'A bell starts each round, and a click tells you to prostrate.';
 
   @override
   String get refuge_finish => 'Finish';

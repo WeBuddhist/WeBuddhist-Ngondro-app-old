@@ -1,0 +1,481 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_pecha/core/constants/app_assets.dart';
+import 'package:flutter_pecha/core/extensions/context_ext.dart';
+import 'package:flutter_pecha/core/theme/app_colors.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/providers/four_thoughts_practice_provider.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_buttons.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_image.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_page.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/practice_language_button.dart';
+import 'package:flutter_pecha/features/learn/presentation/utils/reel_wakelock.dart';
+import 'package:flutter_pecha/features/mala/presentation/providers/mala_providers.dart';
+import 'package:flutter_pecha/features/practice_count/domain/practice_count.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/hands_free/hands_free_background.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/hands_free/hands_free_ring.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/hands_free/hands_free_run.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/hands_free/hands_free_setup.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/providers/hands_free_settings_provider.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/providers/practice_count_notifier.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_numbers.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_page.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+/// A practice whose rounds count by themselves: set it up, get ready, and
+/// practise to the bell. The number can be read from the floor.
+class HandsFreePractice extends ConsumerStatefulWidget {
+  const HandsFreePractice({
+    super.key,
+    required this.title,
+    required this.count,
+    required this.counter,
+    required this.words,
+    required this.text,
+    required this.onClose,
+    required this.onFinish,
+  });
+
+  final String title;
+  final PracticeCount count;
+  final PracticeCountNotifier counter;
+
+  final HandsFreeWords words;
+
+  /// What is recited, on a dark ground.
+  final Widget text;
+  final VoidCallback onClose;
+
+  /// To the dedication.
+  final VoidCallback onFinish;
+
+  @override
+  ConsumerState<HandsFreePractice> createState() => _HandsFreePracticeState();
+}
+
+class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
+  /// The one that keeps the phone awake now.
+  HandsFreeBackground? _background;
+
+  /// Null while it is being set up.
+  HandsFreeRun? _run;
+  @override
+  void dispose() {
+    _setAwake(false);
+    _run?.dispose();
+    super.dispose();
+  }
+
+  void _start() {
+    final settings = ref.read(handsFreeSettingsProvider);
+    final bell = ref.read(fourThoughtsBellProvider);
+    final click = ref.read(malaSoundPlayerProvider);
+    _run?.dispose();
+    final run = HandsFreeRun(
+      reciteSeconds: settings.recite,
+      actSeconds: settings.act,
+      target: settings.target,
+      onBell: () => unawaited(bell.play()),
+      onClick: click.play,
+      onRound: () => widget.counter.add(1),
+    );
+    _run = run;
+    run
+      ..addListener(_onRun)
+      ..start();
+  }
+
+  void _onRun() {
+    _setAwake(_run?.isActive ?? false);
+    setState(() {});
+  }
+
+  void _setAwake(bool awake) {
+    if (awake == (_background != null)) return;
+    if (awake) {
+      ReelWakelock.hold(this);
+      final background = ref.read(handsFreeBackgroundProvider);
+      _background = background;
+      background.start(title: widget.title, onStopped: () => _run?.pause());
+    } else {
+      ReelWakelock.release(this);
+      _background?.stop();
+      _background = null;
+    }
+  }
+
+  void _setSeconds(HandsFreeRun run, {int? recite, int? act}) {
+    final settings = ref
+        .read(handsFreeSettingsProvider)
+        .copyWith(recite: recite, act: act);
+    ref.read(handsFreeSettingsProvider.notifier).set(settings);
+    run.setSeconds(recite: settings.recite, act: settings.act);
+  }
+
+  void _correct(HandsFreeRun run, int by) {
+    by > 0 ? widget.counter.add(by) : widget.counter.undo();
+    run.correct(by);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Kept while this is open: they would go away unused.
+    ref
+      ..watch(fourThoughtsBellProvider)
+      ..watch(malaSoundPlayerProvider)
+      ..watch(handsFreeBackgroundProvider);
+    final run = _run;
+    if (run == null) {
+      return HandsFreeSetup(
+        words: widget.words,
+        onStart: _start,
+        onBack: widget.onClose,
+      );
+    }
+    final l10n = context.l10n;
+    final stage = run.stage;
+    return DefaultTextStyle.merge(
+      style: const TextStyle(color: AppColors.surfaceWhite),
+      child: FourThoughtsPage(
+        color: fourThoughtsBackground,
+        fills: true,
+        sidePadding: PracticePage.sidePadding,
+        leading: FourThoughtsRoundButton(
+          icon: AppAssets.x,
+          label: l10n.four_thoughts_leave,
+          onPressed: widget.onClose,
+        ),
+        middle: Semantics(
+          header: true,
+          child: Text(
+            widget.title,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+          ),
+        ),
+        trailing: PracticeLanguageButton(
+          style: FourThoughtsRoundButton.style,
+          iconSize: FourThoughtsRoundButton.iconSize,
+        ),
+        footer: _buildFooter(context, run),
+        child: Column(
+          children: [
+            Expanded(child: _Circle(run)),
+            const SizedBox(height: 14),
+            // Always as high, so that the circle never moves.
+            _Line(
+              height: 29,
+              child: Text(
+                switch (stage) {
+                  HandsFreeStage.ready => l10n.hands_free_ready,
+                  HandsFreeStage.running =>
+                    run.isReciting ? l10n.hands_free_recite : widget.words.act,
+                  HandsFreeStage.paused => l10n.four_thoughts_paused,
+                  HandsFreeStage.done => l10n.hands_free_rest,
+                },
+                style: TextStyle(
+                  fontSize: 21,
+                  fontWeight: FontWeight.w600,
+                  color:
+                      stage == HandsFreeStage.running && run.isReciting
+                          ? fourThoughtsGold
+                          : null,
+                ),
+              ),
+            ),
+            const SizedBox(height: 2),
+            _Line(
+              height: 20,
+              child: Text(
+                switch (stage) {
+                  HandsFreeStage.ready => l10n.hands_free_ready_hint,
+                  HandsFreeStage.running =>
+                    run.isReciting
+                        ? l10n.hands_free_next_part(
+                          widget.words.act,
+                          run.secondsLeft,
+                        )
+                        : l10n.hands_free_next_round(run.secondsLeft),
+                  HandsFreeStage.paused => l10n.hands_free_paused_hint,
+                  HandsFreeStage.done => '\u00a0',
+                },
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: fourThoughtsSecondaryText,
+                ),
+              ),
+            ),
+            const SizedBox(height: 18),
+            // As high as the highest, so that the circle never moves.
+            IndexedStack(
+              alignment: Alignment.center,
+              index: switch (stage) {
+                HandsFreeStage.paused => 1,
+                HandsFreeStage.done => 2,
+                _ => 0,
+              },
+              children: [
+                widget.text,
+                _buildCorrections(context, run),
+                const SizedBox.shrink(),
+              ],
+            ),
+            const SizedBox(height: 12),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCorrections(BuildContext context, HandsFreeRun run) {
+    final l10n = context.l10n;
+    final canAdd = run.target == 0 || run.rounds < run.target - 1;
+    // Its rounds are the latest additions, one by one, until midnight.
+    final canTakeOff = run.rounds > 0 && widget.count.additions.isNotEmpty;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 6, 10, 6),
+      decoration: BoxDecoration(
+        color: fourThoughtsMaroon,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        children: [
+          HandsFreeStepRow(
+            title: l10n.hands_free_rounds_title,
+            value: practiceNumber(context, run.rounds),
+            lessLabel: l10n.hands_free_fewer_rounds,
+            moreLabel: l10n.hands_free_more_rounds,
+            onLess: canTakeOff ? () => _correct(run, -1) : null,
+            onMore: canAdd ? () => _correct(run, 1) : null,
+          ),
+          HandsFreeTimeRow(
+            title: l10n.hands_free_recite,
+            seconds: run.reciteSeconds,
+            onChanged: (seconds) => _setSeconds(run, recite: seconds),
+          ),
+          HandsFreeTimeRow(
+            title: widget.words.act,
+            seconds: run.actSeconds,
+            onChanged: (seconds) => _setSeconds(run, act: seconds),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFooter(BuildContext context, HandsFreeRun run) {
+    final l10n = context.l10n;
+    final count = widget.count;
+    return Column(
+      spacing: 10,
+      children: [
+        Text(
+          l10n.hands_free_total(
+            practiceNumber(context, count.today),
+            practiceNumber(context, count.total),
+            practiceNumber(context, count.goal),
+          ),
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontSize: 14,
+            color: fourThoughtsSecondaryText,
+          ),
+        ),
+        switch (run.stage) {
+          HandsFreeStage.ready => _One(
+            l10n.hands_free_start_now,
+            run.skipReady,
+          ),
+          HandsFreeStage.running => _One(l10n.four_thoughts_pause, run.pause),
+          HandsFreeStage.paused => _Two(
+            quietLabel: l10n.refuge_finish,
+            onQuiet: widget.onFinish,
+            label: l10n.four_thoughts_resume,
+            onPressed: run.start,
+          ),
+          HandsFreeStage.done => _Two(
+            quietLabel: l10n.hands_free_again(
+              practiceNumber(context, run.target),
+            ),
+            onQuiet: _start,
+            label: l10n.hands_free_dedicate,
+            onPressed: widget.onFinish,
+          ),
+        },
+      ],
+    );
+  }
+}
+
+/// [child] on one line of [height], made smaller when it is too long.
+class _Line extends StatelessWidget {
+  const _Line({required this.height, required this.child});
+
+  final double height;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    height: MediaQuery.textScalerOf(context).scale(height),
+    child: FittedBox(fit: BoxFit.scaleDown, child: child),
+  );
+}
+
+/// The number, in a ring that fills with every round, part by part.
+class _Circle extends StatelessWidget {
+  const _Circle(this.run);
+
+  final HandsFreeRun run;
+
+  static const _minSize = 170.0;
+  static const _maxSize = 290.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final (number, unit) = switch (run.stage) {
+      HandsFreeStage.ready => (run.secondsLeft, l10n.hands_free_seconds_unit),
+      HandsFreeStage.done => (run.rounds, l10n.hands_free_rounds_done),
+      _ when run.target == 0 => (run.rounds, l10n.hands_free_rounds_unit),
+      _ => (
+        run.rounds,
+        l10n.hands_free_of(practiceNumber(context, run.target)),
+      ),
+    };
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: _minSize),
+      // Positioned, it doesn't count when the page measures its height.
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: _maxSize),
+                child: AspectRatio(
+                  aspectRatio: 1,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Opacity(
+                        opacity: run.stage == HandsFreeStage.paused ? 0.5 : 1,
+                        child: RepaintBoundary(
+                          child: CustomPaint(
+                            painter: HandsFreeRingPainter(
+                              run.progress,
+                              split: run.split,
+                            ),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(36),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Column(
+                            children: [
+                              Text(
+                                practiceNumber(context, number),
+                                style: fourThoughtsTitleStyle(
+                                  context,
+                                  size: 104,
+                                ),
+                              ),
+                              Text(
+                                unit,
+                                style: const TextStyle(
+                                  fontSize: 17,
+                                  color: fourThoughtsSecondaryText,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _One extends StatelessWidget {
+  const _One(this.label, this.onPressed);
+
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(minWidth: 170),
+    child: FourThoughtsButton.outlined(
+      label: label,
+      compact: true,
+      onPressed: onPressed,
+    ),
+  );
+}
+
+class _Two extends StatelessWidget {
+  const _Two({
+    required this.quietLabel,
+    required this.onQuiet,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final String quietLabel;
+  final VoidCallback onQuiet;
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    spacing: 10,
+    children: [
+      Expanded(
+        child: FourThoughtsButton.outlined(
+          label: quietLabel,
+          compact: true,
+          onPressed: onQuiet,
+        ),
+      ),
+      Expanded(
+        child: FourThoughtsButton(
+          label: label,
+          compact: true,
+          onPressed: onPressed,
+        ),
+      ),
+    ],
+  );
+}
+
+/// Opens it, from the page where rounds are counted by hand.
+class HandsFreeButton extends StatelessWidget {
+  const HandsFreeButton({super.key, required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => TextButton.icon(
+    onPressed: onPressed,
+    icon: const Icon(AppAssets.headphones, size: 17),
+    label: Text(
+      context.l10n.hands_free,
+      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+    ),
+    style: TextButton.styleFrom(
+      backgroundColor: fourThoughtsGold.withValues(alpha: 0.35),
+      foregroundColor: Theme.of(context).colorScheme.onSurface,
+      minimumSize: const Size(0, 40),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    ),
+  );
+}

@@ -3,6 +3,7 @@ import 'package:flutter_pecha/core/extensions/context_ext.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_image.dart';
 import 'package:flutter_pecha/features/learn/presentation/utils/reel_wakelock.dart';
 import 'package:flutter_pecha/features/practice_count/domain/practice_count.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/hands_free/hands_free_practice.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_card.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_numbers.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_counting_page.dart';
@@ -22,6 +23,7 @@ class RefugeCounting extends StatefulWidget {
     required this.onRound,
     required this.onUndo,
     required this.onAddByHand,
+    required this.onHandsFree,
     required this.onFinish,
     required this.onLeave,
   });
@@ -35,6 +37,7 @@ class RefugeCounting extends StatefulWidget {
   final VoidCallback onRound;
   final VoidCallback onUndo;
   final VoidCallback onAddByHand;
+  final VoidCallback onHandsFree;
   final VoidCallback onFinish;
   final VoidCallback onLeave;
 
@@ -100,6 +103,7 @@ class _RefugeCountingState extends State<RefugeCounting> {
             widget.count,
             size: 60,
             picture: (_) => RefugePicture(asset: widget.imageAsset),
+            trailing: HandsFreeButton(onPressed: widget.onHandsFree),
           ),
         ),
       ],
