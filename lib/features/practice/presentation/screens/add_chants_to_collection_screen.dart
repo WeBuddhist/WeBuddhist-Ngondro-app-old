@@ -8,6 +8,7 @@ import 'package:flutter_pecha/features/practice/presentation/widgets/chants/chan
 import 'package:flutter_pecha/features/practice/presentation/widgets/practice_chant_list_tile.dart';
 import 'package:flutter_pecha/features/recitation/data/models/recitation_model.dart';
 import 'package:flutter_pecha/features/recitation/presentation/widgets/recitation_list_skeleton.dart';
+import 'package:flutter_pecha/shared/widgets/appBottomNavBar/floating_bottom_nav_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Multi-select chants screen. Returns the full selected list on confirm.
@@ -271,7 +272,7 @@ class _AddChantsToCollectionScreenState
 
     return ListView.builder(
       controller: _scrollController,
-      padding: const EdgeInsets.only(top: 8, bottom: 100),
+      padding: EdgeInsets.only(top: 8, bottom: 100 + floatingNavSpace(context)),
       itemCount: state.recitations.length + (state.hasMore ? 1 : 0),
       itemBuilder: (context, index) {
         if (index == state.recitations.length) {
@@ -320,7 +321,7 @@ class _AddChantsToCollectionScreenState
     }
 
     return ListView.builder(
-      padding: const EdgeInsets.only(top: 8, bottom: 100),
+      padding: EdgeInsets.only(top: 8, bottom: 100 + floatingNavSpace(context)),
       itemCount: searchState.results.length,
       itemBuilder: (context, index) {
         return _selectableTile(searchState.results[index]);

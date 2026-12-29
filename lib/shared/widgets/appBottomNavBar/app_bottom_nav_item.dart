@@ -9,10 +9,16 @@ class AppBottomNavItem<T> extends StatelessWidget {
     super.key,
     required this.model,
     required this.selectedType,
+    this.activeColor,
+    this.inactiveColor,
   });
 
   final AppBottomBarItemModel model;
   final T selectedType;
+
+  /// Of the icon and the name; the theme's when null.
+  final Color? activeColor;
+  final Color? inactiveColor;
 
   @override
   Widget build(BuildContext context) {
@@ -20,11 +26,13 @@ class AppBottomNavItem<T> extends StatelessWidget {
     final isDarkMode = theme.brightness == Brightness.dark;
     // Active color uses primary color, inactive uses grey (dark mode friendly)
     final activeColor =
-        theme.colorScheme.brightness == Brightness.dark
+        this.activeColor ??
+        (theme.colorScheme.brightness == Brightness.dark
             ? Colors.white
-            : Colors.black;
+            : Colors.black);
     final inactiveColor =
-        isDarkMode ? Colors.grey.shade500 : Colors.grey.shade600;
+        this.inactiveColor ??
+        (isDarkMode ? Colors.grey.shade500 : Colors.grey.shade600);
 
     final isSelected = model.type == selectedType;
 

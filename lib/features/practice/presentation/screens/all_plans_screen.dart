@@ -16,6 +16,7 @@ import 'package:flutter_pecha/features/practice/presentation/widgets/practice_pl
 import 'package:flutter_pecha/features/practice/presentation/widgets/practice_space_cards.dart';
 import 'package:flutter_pecha/features/practice/presentation/widgets/practice_spaces_section.dart';
 import 'package:flutter_pecha/features/practice/presentation/widgets/space_filter_pills.dart';
+import 'package:flutter_pecha/shared/widgets/appBottomNavBar/floating_bottom_nav_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:go_router/go_router.dart';
@@ -266,7 +267,10 @@ class _AllPlansScreenState extends ConsumerState<AllPlansScreen> {
         ),
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.only(top: 16, bottom: 32),
+            padding: EdgeInsets.only(
+              top: 16,
+              bottom: 32 + floatingNavSpace(context),
+            ),
             child:
                 isLoading
                     ? const Center(child: CircularProgressIndicator())

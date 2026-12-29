@@ -9,6 +9,7 @@ import 'package:flutter_pecha/core/widgets/meditation_icon.dart';
 import 'package:flutter_pecha/core/widgets/reels_icon.dart';
 import 'package:flutter_pecha/core/theme/app_theme.dart';
 import 'package:flutter_pecha/env.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
 import 'package:flutter_pecha/features/learn/presentation/screens/learn_screen.dart';
 import 'package:flutter_pecha/features/connect/presentation/providers/connect_space_providers.dart';
 import 'package:flutter_pecha/features/connect/presentation/screens/connect_tab_screen.dart';
@@ -17,6 +18,7 @@ import 'package:flutter_pecha/features/home/presentation/widgets/verse_home_widg
 import 'package:flutter_pecha/features/practice/presentation/screens/practice_explore_screen.dart';
 import 'package:flutter_pecha/shared/widgets/appBottomNavBar/app_bottom_nav_bar.dart';
 import 'package:flutter_pecha/shared/widgets/appBottomNavBar/app_bottom_nav_item.dart';
+import 'package:flutter_pecha/shared/widgets/appBottomNavBar/floating_bottom_nav_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_pecha/core/config/router/app_router.dart';
 import 'package:go_router/go_router.dart';
@@ -113,6 +115,10 @@ List<AppBottomBarItemModel<int>> mainNavigationItems(
   ];
 }
 
+/// Learn keeps the attached bar: its video ends where the bar begins.
+bool _navFloats(int selectedIndex) =>
+    Brand.featureFloatingNav && selectedIndex != MainTab.learn.index;
+
 class MainNavigationBottomBar extends ConsumerWidget {
   const MainNavigationBottomBar({super.key, this.onTabChanged});
 
@@ -136,12 +142,23 @@ class MainNavigationBottomBar extends ConsumerWidget {
     );
     final selectedIndex = ref.watch(mainNavigationIndexProvider);
 
+    void onChanged(int index) {
+      ref.read(mainNavigationIndexProvider.notifier).state = index;
+      onTabChanged?.call(index);
+    }
+
+    if (_navFloats(selectedIndex)) {
+      return FloatingBottomNavBar(
+        items: items,
+        onChanged: onChanged,
+        type: selectedIndex,
+        selectedColor: fourThoughtsDeepMaroon,
+      );
+    }
+
     final bar = AppBottomNavBar(
       items: items,
-      onChanged: (index) {
-        ref.read(mainNavigationIndexProvider.notifier).state = index;
-        onTabChanged?.call(index);
-      },
+      onChanged: onChanged,
       type: selectedIndex,
     );
     if (selectedIndex != MainTab.learn.index) return bar;
@@ -180,10 +197,13 @@ class HomeShellScaffold extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final location = GoRouterState.of(context).uri.toString();
-    final hideBottomNav = location.startsWith('/home/timers');
-
     final bool isAndroid = Theme.of(context).platform == TargetPlatform.android;
     final int selectedIndex = ref.watch(mainNavigationIndexProvider);
+    final bool navFloats = _navFloats(selectedIndex);
+    final bool hideBottomNav =
+        location.startsWith('/home/timers') ||
+        // The page would reach under the keyboard by the height of the bar.
+        (navFloats && MediaQuery.viewInsetsOf(context).bottom > 0);
     final bool isHomeTab = selectedIndex == MainTab.home.index;
     final bool isAtHomeRoute = GoRouterState.of(context).uri.path == '/home';
     final bool routerCanPop = GoRouter.of(context).canPop();
@@ -198,7 +218,10 @@ class HomeShellScaffold extends ConsumerWidget {
         !isAndroid || (!hasRouteToPop && isHomeTab && isAtHomeRoute);
 
     final scaffold = Scaffold(
-      body: VerseHomeWidgetSync(child: child),
+      extendBody: navFloats,
+      body: VerseHomeWidgetSync(
+        child: navFloats ? _ClearOfFloatingNav(child: child) : child,
+      ),
       bottomNavigationBar:
           hideBottomNav
               ? null
@@ -246,6 +269,25 @@ class HomeShellScaffold extends ConsumerWidget {
         // finishes the Activity.
       },
       child: scaffold,
+    );
+  }
+}
+
+/// Buttons and messages that float at the bottom of a page go by the view
+/// padding, which doesn't count the bar as the padding does.
+class _ClearOfFloatingNav extends StatelessWidget {
+  const _ClearOfFloatingNav({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    return MediaQuery(
+      data: media.copyWith(
+        viewPadding: media.viewPadding.copyWith(bottom: media.padding.bottom),
+      ),
+      child: child,
     );
   }
 }

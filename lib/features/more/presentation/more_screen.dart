@@ -12,6 +12,7 @@ import 'package:flutter_pecha/core/localization/app_language.dart';
 import 'package:flutter_pecha/core/localization/languages_providers.dart';
 import 'package:flutter_pecha/core/theme/app_colors.dart';
 import 'package:flutter_pecha/core/theme/theme_notifier.dart';
+import 'package:flutter_pecha/shared/widgets/appBottomNavBar/floating_bottom_nav_bar.dart';
 import 'package:flutter_pecha/shared/widgets/app_toggle_switch.dart';
 import 'package:flutter_pecha/features/auth/presentation/providers/state_providers.dart';
 import 'package:flutter_pecha/features/auth/presentation/widgets/login_drawer.dart';
@@ -65,8 +66,14 @@ class MoreScreen extends ConsumerWidget {
         centerTitle: true,
       ),
       body: SafeArea(
+        bottom: !Brand.featureFloatingNav,
         child: ListView(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          padding: EdgeInsets.fromLTRB(
+            24,
+            16,
+            24,
+            16 + floatingNavSpace(context),
+          ),
           children: [
             // Personalisation Section
             _buildSectionHeader(
