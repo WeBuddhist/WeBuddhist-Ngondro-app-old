@@ -120,6 +120,7 @@ class _RefugeScreenState extends ConsumerState<RefugeScreen>
         actHint: context.l10n.refuge_hands_free_act_hint,
         soundHint: context.l10n.refuge_hands_free_sound_hint,
       ),
+      settings: refugeHandsFreeProvider,
       text: PracticeTwoTexts(
         tibetan: refugePrayer.join('\n'),
         tibetanSize: 19,

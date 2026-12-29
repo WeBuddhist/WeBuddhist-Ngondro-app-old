@@ -11238,6 +11238,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You and all beings become Vajrasattva. Recite a few times:'**
   String get vajrasattva_recite_short;
+
+  /// Mandala offering: title of the card on Home and of the page for the first time
+  ///
+  /// In en, this message translates to:
+  /// **'Mandala offering'**
+  String get mandala_title;
+
+  /// Mandala offering: title at the top of its pages, short enough for one line beside the buttons
+  ///
+  /// In en, this message translates to:
+  /// **'Mandala'**
+  String get mandala_short_title;
+
+  /// Mandala offering: for screen readers, the drawing of the plate
+  ///
+  /// In en, this message translates to:
+  /// **'The offering plate from above, with seven numbered heaps'**
+  String get mandala_plate;
+
+  /// Mandala offering: what the numbered heaps on the plate stand for
+  ///
+  /// In en, this message translates to:
+  /// **'1 Mount Meru, 2 to 5 the four continents, 6 the sun, 7 the moon'**
+  String get mandala_heaps;
+
+  /// Mandala offering: button that goes from the plate and the verse to counting
+  ///
+  /// In en, this message translates to:
+  /// **'Begin offering'**
+  String get mandala_begin;
+
+  /// Mandala offering: on the large button that counts
+  ///
+  /// In en, this message translates to:
+  /// **'Tap after each offering'**
+  String get mandala_tap_after;
+
+  /// Mandala offering: for screen readers, the button that counts one offering
+  ///
+  /// In en, this message translates to:
+  /// **'Count one offering. {count} today'**
+  String mandala_count_one(String count);
+
+  /// Mandala offering: on the page for adding offerings by hand
+  ///
+  /// In en, this message translates to:
+  /// **'For offerings you counted on a mala or away from your phone.'**
+  String get mandala_add_subtitle;
+
+  /// Mandala offering: at the top of the hands-free page
+  ///
+  /// In en, this message translates to:
+  /// **'Each round counts by itself. Both hands stay free for the plate.'**
+  String get mandala_hands_free_intro;
+
+  /// Mandala offering: hands-free, the first part of a round: reciting while placing the heaps
+  ///
+  /// In en, this message translates to:
+  /// **'Offer'**
+  String get mandala_hands_free_offer;
+
+  /// Mandala offering: hands-free, below Offer
+  ///
+  /// In en, this message translates to:
+  /// **'Recite and place the heaps'**
+  String get mandala_hands_free_offer_hint;
+
+  /// Mandala offering: hands-free, the second part of a round: wiping the plate; beside its time
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get mandala_hands_free_clear;
+
+  /// Mandala offering: hands-free, below Clear
+  ///
+  /// In en, this message translates to:
+  /// **'Wipe the plate clean'**
+  String get mandala_hands_free_clear_hint;
+
+  /// Mandala offering: hands-free, shown while it is time for it, and before that as 'Clear the plate in 9'
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the plate'**
+  String get mandala_hands_free_clear_now;
+
+  /// Mandala offering: hands-free, what the sounds mean
+  ///
+  /// In en, this message translates to:
+  /// **'A bell starts each round, and a click tells you to clear the plate.'**
+  String get mandala_hands_free_sound_hint;
 }
 
 class _AppLocalizationsDelegate

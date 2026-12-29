@@ -4180,5 +4180,70 @@
   "vajrasattva_recite_short": "You and all beings become Vajrasattva. Recite a few times:",
   "@vajrasattva_recite_short": {
     "description": "Vajrasattva practice: above the short mantra"
+  },
+  "mandala_title": "Mandala offering",
+  "@mandala_title": {
+    "description": "Mandala offering: title of the card on Home and of the page for the first time"
+  },
+  "mandala_short_title": "Mandala",
+  "@mandala_short_title": {
+    "description": "Mandala offering: title at the top of its pages, short enough for one line beside the buttons"
+  },
+  "mandala_plate": "The offering plate from above, with seven numbered heaps",
+  "@mandala_plate": {
+    "description": "Mandala offering: for screen readers, the drawing of the plate"
+  },
+  "mandala_heaps": "1 Mount Meru, 2 to 5 the four continents, 6 the sun, 7 the moon",
+  "@mandala_heaps": {
+    "description": "Mandala offering: what the numbered heaps on the plate stand for"
+  },
+  "mandala_begin": "Begin offering",
+  "@mandala_begin": {
+    "description": "Mandala offering: button that goes from the plate and the verse to counting"
+  },
+  "mandala_tap_after": "Tap after each offering",
+  "@mandala_tap_after": {
+    "description": "Mandala offering: on the large button that counts"
+  },
+  "mandala_count_one": "Count one offering. {count} today",
+  "@mandala_count_one": {
+    "description": "Mandala offering: for screen readers, the button that counts one offering",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "mandala_add_subtitle": "For offerings you counted on a mala or away from your phone.",
+  "@mandala_add_subtitle": {
+    "description": "Mandala offering: on the page for adding offerings by hand"
+  },
+  "mandala_hands_free_intro": "Each round counts by itself. Both hands stay free for the plate.",
+  "@mandala_hands_free_intro": {
+    "description": "Mandala offering: at the top of the hands-free page"
+  },
+  "mandala_hands_free_offer": "Offer",
+  "@mandala_hands_free_offer": {
+    "description": "Mandala offering: hands-free, the first part of a round: reciting while placing the heaps"
+  },
+  "mandala_hands_free_offer_hint": "Recite and place the heaps",
+  "@mandala_hands_free_offer_hint": {
+    "description": "Mandala offering: hands-free, below Offer"
+  },
+  "mandala_hands_free_clear": "Clear",
+  "@mandala_hands_free_clear": {
+    "description": "Mandala offering: hands-free, the second part of a round: wiping the plate; beside its time"
+  },
+  "mandala_hands_free_clear_hint": "Wipe the plate clean",
+  "@mandala_hands_free_clear_hint": {
+    "description": "Mandala offering: hands-free, below Clear"
+  },
+  "mandala_hands_free_clear_now": "Clear the plate",
+  "@mandala_hands_free_clear_now": {
+    "description": "Mandala offering: hands-free, shown while it is time for it, and before that as 'Clear the plate in 9'"
+  },
+  "mandala_hands_free_sound_hint": "A bell starts each round, and a click tells you to clear the plate.",
+  "@mandala_hands_free_sound_hint": {
+    "description": "Mandala offering: hands-free, what the sounds mean"
   }
 }

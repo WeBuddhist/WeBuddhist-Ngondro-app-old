@@ -7,19 +7,22 @@ import 'package:equatable/equatable.dart';
 class HandsFreeSettings extends Equatable {
   const HandsFreeSettings({this.recite = 20, this.act = 10, this.target = 108});
 
-  /// Falls back to the usual ones for anything it can't read.
-  factory HandsFreeSettings.decode(String? stored) {
-    if (stored == null) return const HandsFreeSettings();
+  /// Falls back to [usual] for anything it can't read.
+  factory HandsFreeSettings.decode(
+    String? stored, {
+    HandsFreeSettings usual = const HandsFreeSettings(),
+  }) {
+    if (stored == null) return usual;
     try {
       final json = jsonDecode(stored) as Map<String, dynamic>;
       final target = json['target'] as int;
       return HandsFreeSettings(
         recite: _within(json['recite'] as int),
         act: _within(json['act'] as int),
-        target: targets.contains(target) ? target : 108,
+        target: targets.contains(target) ? target : usual.target,
       );
     } catch (_) {
-      return const HandsFreeSettings();
+      return usual;
     }
   }
 
@@ -33,7 +36,7 @@ class HandsFreeSettings extends Equatable {
   /// Seconds for what is recited.
   final int recite;
 
-  /// Seconds for what is done after it: a prostration, for refuge.
+  /// Seconds for what is done after it: a prostration, or clearing the plate.
   final int act;
   final int target;
 

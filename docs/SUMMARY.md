@@ -34,7 +34,8 @@ Index and LLM usage guide: [lib/features/doc/README.md](../lib/features/doc/READ
 | [four_thoughts](../lib/features/four_thoughts/doc/README.md) | The four thoughts: Home card + timed practice (Ngondro) |
 | [refuge](../lib/features/refuge/doc/README.md) | Refuge and prostrations: Home section + counter (Ngondro) |
 | [vajrasattva](../lib/features/vajrasattva/doc/README.md) | Vajrasattva: Home section + guided mantra practice with a counter (Ngondro) |
-| [practice_count](../lib/features/practice_count/doc/README.md) | What refuge and Vajrasattva share: the count kept on the phone, its pages and Home section |
+| [mandala](../lib/features/mandala/doc/README.md) | Mandala offering: Home section + the plate, and a counter that can be hands-free (Ngondro) |
+| [practice_count](../lib/features/practice_count/doc/README.md) | What refuge, Vajrasattva and the mandala offering share: the count kept on the phone, its pages and Home section |
 | [home](../lib/features/home/doc/README.md) | Home dashboard + main navigation shell |
 | [learn](../lib/features/learn/doc/README.md) | Placeholder tab (not in navigation) |
 | [library](../lib/features/library/doc/README.md) | WeBuddhist Library API client: texts, TOC, editions, alignments, chants |

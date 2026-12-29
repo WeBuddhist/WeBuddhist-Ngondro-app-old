@@ -254,6 +254,11 @@ abstract final class Brand {
     'BRAND_FEATURE_VAJRASATTVA',
   );
 
+  /// The mandala offering and its counter. Built for Ngondro too.
+  static const bool featureMandala = bool.fromEnvironment(
+    'BRAND_FEATURE_MANDALA',
+  );
+
   /// The shortcuts row and My practices on Home. Off, both stay in the
   /// Practice tab.
   static const bool featureHomePractices = bool.fromEnvironment(
@@ -295,6 +300,7 @@ abstract final class Brand {
     BrandFeature.fourThoughts => featureFourThoughts,
     BrandFeature.refuge => featureRefuge,
     BrandFeature.vajrasattva => featureVajrasattva,
+    BrandFeature.mandala => featureMandala,
     BrandFeature.homePractices => featureHomePractices,
     BrandFeature.homeVerse => featureHomeVerse,
     BrandFeature.homeShare => featureHomeShare,
@@ -350,6 +356,7 @@ abstract final class Brand {
     'BRAND_FEATURE_FOUR_THOUGHTS': featureFourThoughts,
     'BRAND_FEATURE_REFUGE': featureRefuge,
     'BRAND_FEATURE_VAJRASATTVA': featureVajrasattva,
+    'BRAND_FEATURE_MANDALA': featureMandala,
     'BRAND_FEATURE_HOME_PRACTICES': featureHomePractices,
     'BRAND_FEATURE_HOME_VERSE': featureHomeVerse,
     'BRAND_FEATURE_HOME_SHARE': featureHomeShare,
@@ -376,6 +383,7 @@ enum BrandFeature {
   fourThoughts,
   refuge,
   vajrasattva,
+  mandala,
   homePractices,
   homeVerse,
   homeShare,

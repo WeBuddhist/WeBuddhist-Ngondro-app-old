@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
+import 'package:flutter_pecha/core/theme/app_colors.dart';
+import 'package:flutter_pecha/features/four_thoughts/domain/four_thoughts.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
 import 'package:flutter_pecha/features/practice_count/domain/practice_count.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_card.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_numbers.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_section.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_page.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_two_texts.dart';
 
 /// At the end of a session: what was done today, and how far it has come.
 class PracticeCountSummary extends StatelessWidget {
@@ -82,6 +85,27 @@ class PracticeCountSummary extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The dedication for a practice that has none in its own text. On maroon.
+class PracticeDedication extends StatelessWidget {
+  const PracticeDedication({super.key});
+
+  @override
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.only(top: 14, bottom: 24),
+    child: Column(
+      spacing: 24,
+      children: [
+        FourThoughtsHands(width: 96),
+        PracticeEnglish(
+          fourThoughtsDedication,
+          size: 22,
+          color: AppColors.surfaceWhite,
+        ),
+      ],
+    ),
+  );
 }
 
 /// The end of a session: [dedication], and below it the numbers. They are kept

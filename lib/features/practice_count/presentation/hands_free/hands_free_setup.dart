@@ -10,16 +10,28 @@ import 'package:flutter_pecha/features/practice_count/presentation/widgets/pract
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// What a practice calls the second part of its rounds, after reciting.
+/// What a practice calls the two parts of its rounds.
 class HandsFreeWords {
   const HandsFreeWords({
+    this.intro,
+    this.recite,
+    this.reciteHint,
     required this.act,
     required this.actHint,
+    this.actNow,
     required this.soundHint,
   });
 
+  /// Those for reciting a prayer, when null.
+  final String? intro;
+  final String? recite;
+  final String? reciteHint;
+
   final String act;
   final String actHint;
+
+  /// While it is time for it; [act], when null.
+  final String? actNow;
 
   /// What the bell and the click mean.
   final String soundHint;
@@ -31,19 +43,21 @@ class HandsFreeSetup extends ConsumerWidget {
   const HandsFreeSetup({
     super.key,
     required this.words,
+    required this.settings,
     required this.onStart,
     required this.onBack,
   });
 
   final HandsFreeWords words;
+  final HandsFreeSettingsProvider settings;
   final VoidCallback onStart;
   final VoidCallback onBack;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final settings = ref.watch(handsFreeSettingsProvider);
-    final notifier = ref.read(handsFreeSettingsProvider.notifier);
+    final settings = ref.watch(this.settings);
+    final notifier = ref.read(this.settings.notifier);
     final softer = Theme.of(
       context,
     ).colorScheme.onSurface.withValues(alpha: 0.7);
@@ -75,7 +89,7 @@ class HandsFreeSetup extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
             child: Text(
-              l10n.hands_free_intro,
+              words.intro ?? l10n.hands_free_intro,
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 15, color: softer),
             ),
@@ -105,8 +119,8 @@ class HandsFreeSetup extends ConsumerWidget {
               spacing: 14,
               children: [
                 HandsFreeTimeRow(
-                  title: l10n.hands_free_recite,
-                  hint: l10n.hands_free_recite_hint,
+                  title: words.recite ?? l10n.hands_free_recite,
+                  hint: words.reciteHint ?? l10n.hands_free_recite_hint,
                   seconds: settings.recite,
                   onChanged:
                       (seconds) =>

@@ -5,6 +5,7 @@ import 'package:flutter_pecha/features/home/presentation/screens/main_navigation
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_card.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_practice_section.dart';
+import 'package:flutter_pecha/features/mandala/presentation/widgets/mandala_section.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_card.dart';
 import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_section.dart';
 import 'package:flutter_pecha/features/vajrasattva/presentation/widgets/vajrasattva_section.dart';
@@ -450,6 +451,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                         const RefugeSection(),
                                       if (Brand.featureVajrasattva)
                                         const VajrasattvaSection(),
+                                      if (Brand.featureMandala)
+                                        const MandalaSection(),
                                     ],
                                   ),
                                 )

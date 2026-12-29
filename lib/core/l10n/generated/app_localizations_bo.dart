@@ -6596,4 +6596,56 @@ class AppLocalizationsBo extends AppLocalizations {
   @override
   String get vajrasattva_recite_short =>
       'You and all beings become Vajrasattva. Recite a few times:';
+
+  @override
+  String get mandala_title => 'Mandala offering';
+
+  @override
+  String get mandala_short_title => 'Mandala';
+
+  @override
+  String get mandala_plate =>
+      'The offering plate from above, with seven numbered heaps';
+
+  @override
+  String get mandala_heaps =>
+      '1 Mount Meru, 2 to 5 the four continents, 6 the sun, 7 the moon';
+
+  @override
+  String get mandala_begin => 'Begin offering';
+
+  @override
+  String get mandala_tap_after => 'Tap after each offering';
+
+  @override
+  String mandala_count_one(String count) {
+    return 'Count one offering. $count today';
+  }
+
+  @override
+  String get mandala_add_subtitle =>
+      'For offerings you counted on a mala or away from your phone.';
+
+  @override
+  String get mandala_hands_free_intro =>
+      'Each round counts by itself. Both hands stay free for the plate.';
+
+  @override
+  String get mandala_hands_free_offer => 'Offer';
+
+  @override
+  String get mandala_hands_free_offer_hint => 'Recite and place the heaps';
+
+  @override
+  String get mandala_hands_free_clear => 'Clear';
+
+  @override
+  String get mandala_hands_free_clear_hint => 'Wipe the plate clean';
+
+  @override
+  String get mandala_hands_free_clear_now => 'Clear the plate';
+
+  @override
+  String get mandala_hands_free_sound_hint =>
+      'A bell starts each round, and a click tells you to clear the plate.';
 }
