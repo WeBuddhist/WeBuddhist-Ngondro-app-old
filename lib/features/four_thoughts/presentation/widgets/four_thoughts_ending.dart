@@ -10,10 +10,11 @@ import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_t
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 /// After the last thought: the good of the practice is given to everyone, and
 /// below it the streak with today in it. Guests, and people offline, see no
-/// numbers.
+/// numbers. While they load, grey shapes of the same size hold their place.
 class FourThoughtsEnding extends ConsumerWidget {
   const FourThoughtsEnding({super.key, required this.onDone});
 
@@ -24,17 +25,18 @@ class FourThoughtsEnding extends ConsumerWidget {
     final l10n = context.l10n;
     final colors = FourThoughtsColors.of(context);
     final isGuest = ref.watch(authProvider.select((auth) => auth.isGuest));
-    final stats = ref.watch(fourThoughtsStreakProvider).valueOrNull;
+    final streak = ref.watch(fourThoughtsStreakProvider);
+    final stats = streak.valueOrNull;
+    final loading = streak.isLoading && !isGuest;
+    final still = MediaQuery.disableAnimationsOf(context);
 
     return FourThoughtsPage(
       color: colors.ground,
-      // From the top, so that nothing moves when the numbers arrive.
       alignment: Alignment.topCenter,
-      footer: FourThoughtsButton(label: l10n.done, onPressed: onDone),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SizedBox(height: 12),
+          const SizedBox(height: 24),
           const Center(child: FourThoughtsHands(width: 96)),
           const SizedBox(height: 24),
           Text(
@@ -51,44 +53,63 @@ class FourThoughtsEnding extends ConsumerWidget {
           const SizedBox(height: 32),
           PracticeCard(
             padding: const EdgeInsets.fromLTRB(16, 20, 16, 20),
-            child: Column(
-              children: [
-                Semantics(
-                  header: true,
-                  child: Text(
-                    l10n.four_thoughts_practice_done_title,
-                    textAlign: TextAlign.center,
-                    style: fourThoughtsTitleStyle(
-                      context,
-                      size: 24,
-                      color: colors.text,
+            // Without an answer the card grows smaller, not all at once.
+            child: AnimatedSize(
+              duration:
+                  still ? Duration.zero : const Duration(milliseconds: 250),
+              alignment: Alignment.topCenter,
+              child: Column(
+                children: [
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.four_thoughts_practice_done_title,
+                      textAlign: TextAlign.center,
+                      style: fourThoughtsTitleStyle(
+                        context,
+                        size: 24,
+                        color: colors.text,
+                      ),
                     ),
                   ),
-                ),
-                if (stats != null) ...[
-                  const SizedBox(height: 12),
-                  _Streak(stats.streak.current),
-                  const SizedBox(height: 18),
-                  _Week(
-                    practised: stats.streak.week.toSet(),
-                    today: ref.watch(fourThoughtsClockProvider)(),
-                  ),
-                ] else if (isGuest) ...[
-                  const SizedBox(height: 18),
-                  FourThoughtsButton.outlined(
-                    label: l10n.four_thoughts_sign_in_to_keep,
-                    compact: true,
-                    onPressed:
-                        () => LoginDrawer.show(
-                          context,
-                          ref,
-                          feature: 'four_thoughts',
+                  if (loading || stats != null) ...[
+                    const SizedBox(height: 12),
+                    ExcludeSemantics(
+                      excluding: loading,
+                      child: Skeletonizer(
+                        enabled: loading,
+                        effect: still ? const SolidColorEffect() : null,
+                        child: Column(
+                          spacing: 18,
+                          children: [
+                            _Streak(stats?.streak.current ?? 10),
+                            _Week(
+                              practised: {...?stats?.streak.week},
+                              today: ref.watch(fourThoughtsClockProvider)(),
+                            ),
+                          ],
                         ),
-                  ),
+                      ),
+                    ),
+                  ] else if (isGuest) ...[
+                    const SizedBox(height: 18),
+                    FourThoughtsButton.outlined(
+                      label: l10n.four_thoughts_sign_in_to_keep,
+                      compact: true,
+                      onPressed:
+                          () => LoginDrawer.show(
+                            context,
+                            ref,
+                            feature: 'four_thoughts',
+                          ),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
+          const SizedBox(height: 28),
+          FourThoughtsButton(label: l10n.done, onPressed: onDone),
         ],
       ),
     );
@@ -170,7 +191,8 @@ class _Week extends StatelessWidget {
                       style: TextStyle(fontSize: 12, color: colors.softText),
                     ),
                   ),
-                  _date(day, colors),
+                  // One round shape while it loads.
+                  Skeleton.leaf(child: _date(day, colors)),
                 ],
               ),
             ),

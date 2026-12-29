@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -12,6 +13,7 @@ import 'package:flutter_pecha/features/mala/presentation/widgets/mantra_marquee.
 import 'package:flutter_pecha/features/more/data/models/user_stats_model.dart';
 import 'package:flutter_pecha/features/more/domain/entities/user_stats.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import 'four_thoughts_harness.dart';
 
@@ -310,6 +312,35 @@ void main() {
     await harness.pump(tester);
     expect(find.text('You practised today'), findsOneWidget);
     expect(button('Reflect again'), findsOneWidget);
+  });
+
+  testWidgets('while the streak loads, its place is held', (tester) async {
+    for (final stats in [_stats, null]) {
+      await FourThoughtsHarness.reset();
+      harness = FourThoughtsHarness();
+      final answer = Completer<void>();
+      harness.streak
+        ..stats = stats
+        ..wait = answer.future;
+      await harness.pump(tester);
+      await begin(tester);
+      for (var i = 0; i < 4; i++) {
+        await tapAndWait(tester, find.text('Skip'));
+      }
+      Skeletonizer skeleton() => tester.widget(find.bySubtype<Skeletonizer>());
+      expect(skeleton().enabled, isTrue);
+      final done = tester.getRect(button('Done'));
+
+      answer.complete();
+      await tester.pumpAndSettle();
+      if (stats != null) {
+        expect(skeleton().enabled, isFalse);
+        expect(find.text('12'), findsOneWidget);
+        expect(tester.getRect(button('Done')), done);
+      } else {
+        expect(find.bySubtype<Skeletonizer>(), findsNothing);
+      }
+    }
   });
 
   testWidgets('without an answer there are no numbers', (tester) async {

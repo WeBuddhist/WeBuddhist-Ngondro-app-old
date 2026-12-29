@@ -105,10 +105,14 @@ class _Auth extends StateNotifier<AuthState> implements AuthNotifier {
 class FakeStreak implements UserStatsRepositoryInterface {
   UserStats? stats;
   int asked = 0;
+
+  /// Holds the answer back.
+  Future<void>? wait;
   late final StreakRepositoryInterface home = _FakeHomeStreak(this);
 
   @override
   Future<Either<Failure, UserStats>> refreshUserStats() async {
+    await wait;
     final stats = this.stats;
     return stats == null ? const Left(NetworkFailure('off')) : Right(stats);
   }
