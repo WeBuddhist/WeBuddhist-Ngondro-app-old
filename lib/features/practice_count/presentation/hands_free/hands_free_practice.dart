@@ -32,7 +32,9 @@ class HandsFreePractice extends ConsumerStatefulWidget {
     required this.count,
     required this.counter,
     required this.words,
+    required this.settings,
     required this.text,
+    this.picture,
     required this.onClose,
     required this.onFinish,
   });
@@ -42,9 +44,13 @@ class HandsFreePractice extends ConsumerStatefulWidget {
   final PracticeCountNotifier counter;
 
   final HandsFreeWords words;
+  final HandsFreeSettingsProvider settings;
 
   /// What is recited, on a dark ground.
   final Widget text;
+
+  /// In the ring, with the number below it. Without one the number is there.
+  final Widget Function(HandsFreeRun run)? picture;
   final VoidCallback onClose;
 
   /// To the dedication.
@@ -68,7 +74,7 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
   }
 
   void _start() {
-    final settings = ref.read(handsFreeSettingsProvider);
+    final settings = ref.read(widget.settings);
     final bell = ref.read(fourThoughtsBellProvider);
     final click = ref.read(malaSoundPlayerProvider);
     _run?.dispose();
@@ -107,9 +113,9 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
 
   void _setSeconds(HandsFreeRun run, {int? recite, int? act}) {
     final settings = ref
-        .read(handsFreeSettingsProvider)
+        .read(widget.settings)
         .copyWith(recite: recite, act: act);
-    ref.read(handsFreeSettingsProvider.notifier).set(settings);
+    ref.read(widget.settings.notifier).set(settings);
     run.setSeconds(recite: settings.recite, act: settings.act);
   }
 
@@ -129,12 +135,16 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
     if (run == null) {
       return HandsFreeSetup(
         words: widget.words,
+        settings: widget.settings,
         onStart: _start,
         onBack: widget.onClose,
       );
     }
     final l10n = context.l10n;
     final stage = run.stage;
+    final recite = widget.words.recite ?? l10n.hands_free_recite;
+    final actNow = widget.words.actNow ?? widget.words.act;
+    final picture = widget.picture;
     return DefaultTextStyle.merge(
       style: const TextStyle(color: AppColors.surfaceWhite),
       child: FourThoughtsPage(
@@ -161,7 +171,13 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
         footer: _buildFooter(context, run),
         child: Column(
           children: [
-            Expanded(child: _Circle(run)),
+            Expanded(
+              child: _Circle(
+                run,
+                picture: picture?.call(run),
+                child: picture == null ? _Number(run) : null,
+              ),
+            ),
             const SizedBox(height: 14),
             // Always as high, so that the circle never moves.
             _Line(
@@ -169,8 +185,7 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
               child: Text(
                 switch (stage) {
                   HandsFreeStage.ready => l10n.hands_free_ready,
-                  HandsFreeStage.running =>
-                    run.isReciting ? l10n.hands_free_recite : widget.words.act,
+                  HandsFreeStage.running => run.isReciting ? recite : actNow,
                   HandsFreeStage.paused => l10n.four_thoughts_paused,
                   HandsFreeStage.done => l10n.hands_free_rest,
                 },
@@ -192,10 +207,7 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
                   HandsFreeStage.ready => l10n.hands_free_ready_hint,
                   HandsFreeStage.running =>
                     run.isReciting
-                        ? l10n.hands_free_next_part(
-                          widget.words.act,
-                          run.secondsLeft,
-                        )
+                        ? l10n.hands_free_next_part(actNow, run.secondsLeft)
                         : l10n.hands_free_next_round(run.secondsLeft),
                   HandsFreeStage.paused => l10n.hands_free_paused_hint,
                   HandsFreeStage.done => '\u00a0',
@@ -206,6 +218,10 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
                 ),
               ),
             ),
+            if (picture != null) ...[
+              const SizedBox(height: 10),
+              _Line(height: 46, child: _Number.line(run)),
+            ],
             const SizedBox(height: 18),
             // As high as the highest, so that the circle never moves.
             IndexedStack(
@@ -250,7 +266,7 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
             onMore: canAdd ? () => _correct(run, 1) : null,
           ),
           HandsFreeTimeRow(
-            title: l10n.hands_free_recite,
+            title: widget.words.recite ?? l10n.hands_free_recite,
             seconds: run.reciteSeconds,
             onChanged: (seconds) => _setSeconds(run, recite: seconds),
           ),
@@ -322,14 +338,69 @@ class _Line extends StatelessWidget {
   );
 }
 
-/// The number, in a ring that fills with every round, part by part.
+/// A ring that fills with every round, part by part, around [picture] or
+/// [child]. Paused, the picture fades with the ring.
 class _Circle extends StatelessWidget {
-  const _Circle(this.run);
+  const _Circle(this.run, {this.picture, this.child});
 
   final HandsFreeRun run;
+  final Widget? picture;
+  final Widget? child;
 
   static const _minSize = 170.0;
   static const _maxSize = 290.0;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: _minSize),
+    // Positioned, it doesn't count when the page measures its height.
+    child: Stack(
+      children: [
+        Positioned.fill(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: _maxSize),
+              child: AspectRatio(
+                aspectRatio: 1,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Opacity(
+                      opacity: run.stage == HandsFreeStage.paused ? 0.5 : 1,
+                      child: RepaintBoundary(
+                        child: CustomPaint(
+                          painter: HandsFreeRingPainter(
+                            run.progress,
+                            split: run.split,
+                          ),
+                          child: Padding(
+                            // The ring, and some space inside it.
+                            padding: const EdgeInsets.all(21),
+                            child: picture,
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (child case final child?) child,
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// The rounds, or the seconds left to get ready: large in the ring, or on one
+/// [line] below a picture.
+class _Number extends StatelessWidget {
+  const _Number(this.run) : isLine = false;
+  const _Number.line(this.run) : isLine = true;
+
+  final HandsFreeRun run;
+  final bool isLine;
 
   @override
   Widget build(BuildContext context) {
@@ -343,64 +414,30 @@ class _Circle extends StatelessWidget {
         l10n.hands_free_of(practiceNumber(context, run.target)),
       ),
     };
-    return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: _minSize),
-      // Positioned, it doesn't count when the page measures its height.
-      child: Stack(
-        children: [
-          Positioned.fill(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: _maxSize),
-                child: AspectRatio(
-                  aspectRatio: 1,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      Opacity(
-                        opacity: run.stage == HandsFreeStage.paused ? 0.5 : 1,
-                        child: RepaintBoundary(
-                          child: CustomPaint(
-                            painter: HandsFreeRingPainter(
-                              run.progress,
-                              split: run.split,
-                            ),
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(36),
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Column(
-                            children: [
-                              Text(
-                                practiceNumber(context, number),
-                                style: fourThoughtsTitleStyle(
-                                  context,
-                                  size: 104,
-                                ),
-                              ),
-                              Text(
-                                unit,
-                                style: const TextStyle(
-                                  fontSize: 17,
-                                  color: fourThoughtsSecondaryText,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
+    final texts = [
+      Text(
+        practiceNumber(context, number),
+        style: fourThoughtsTitleStyle(context, size: isLine ? 38 : 104),
       ),
-    );
+      Text(
+        unit,
+        style: const TextStyle(fontSize: 17, color: fourThoughtsSecondaryText),
+      ),
+    ];
+    return isLine
+        ? Row(
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
+          spacing: 6,
+          children: texts,
+        )
+        : Padding(
+          padding: const EdgeInsets.all(36),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Column(children: texts),
+          ),
+        );
   }
 }
 

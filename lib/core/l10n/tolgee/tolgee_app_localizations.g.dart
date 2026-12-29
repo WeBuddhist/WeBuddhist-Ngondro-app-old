@@ -12957,4 +12957,110 @@ class TolgeeAppLocalizations extends AppLocalizations {
     'vajrasattva_recite_short',
     () => _fallback.vajrasattva_recite_short,
   );
+
+  @override
+  String get mandala_title => TolgeeBridge.get(
+    localeName,
+    'mandala_title',
+    () => _fallback.mandala_title,
+  );
+
+  @override
+  String get mandala_short_title => TolgeeBridge.get(
+    localeName,
+    'mandala_short_title',
+    () => _fallback.mandala_short_title,
+  );
+
+  @override
+  String get mandala_plate => TolgeeBridge.get(
+    localeName,
+    'mandala_plate',
+    () => _fallback.mandala_plate,
+  );
+
+  @override
+  String get mandala_heaps => TolgeeBridge.get(
+    localeName,
+    'mandala_heaps',
+    () => _fallback.mandala_heaps,
+  );
+
+  @override
+  String get mandala_begin => TolgeeBridge.get(
+    localeName,
+    'mandala_begin',
+    () => _fallback.mandala_begin,
+  );
+
+  @override
+  String get mandala_tap_after => TolgeeBridge.get(
+    localeName,
+    'mandala_tap_after',
+    () => _fallback.mandala_tap_after,
+  );
+
+  @override
+  String mandala_count_one(String count) => TolgeeBridge.format(
+    localeName,
+    'mandala_count_one',
+    <String, Object>{'count': count},
+    () => _fallback.mandala_count_one(count),
+  );
+
+  @override
+  String get mandala_add_subtitle => TolgeeBridge.get(
+    localeName,
+    'mandala_add_subtitle',
+    () => _fallback.mandala_add_subtitle,
+  );
+
+  @override
+  String get mandala_hands_free_intro => TolgeeBridge.get(
+    localeName,
+    'mandala_hands_free_intro',
+    () => _fallback.mandala_hands_free_intro,
+  );
+
+  @override
+  String get mandala_hands_free_offer => TolgeeBridge.get(
+    localeName,
+    'mandala_hands_free_offer',
+    () => _fallback.mandala_hands_free_offer,
+  );
+
+  @override
+  String get mandala_hands_free_offer_hint => TolgeeBridge.get(
+    localeName,
+    'mandala_hands_free_offer_hint',
+    () => _fallback.mandala_hands_free_offer_hint,
+  );
+
+  @override
+  String get mandala_hands_free_clear => TolgeeBridge.get(
+    localeName,
+    'mandala_hands_free_clear',
+    () => _fallback.mandala_hands_free_clear,
+  );
+
+  @override
+  String get mandala_hands_free_clear_hint => TolgeeBridge.get(
+    localeName,
+    'mandala_hands_free_clear_hint',
+    () => _fallback.mandala_hands_free_clear_hint,
+  );
+
+  @override
+  String get mandala_hands_free_clear_now => TolgeeBridge.get(
+    localeName,
+    'mandala_hands_free_clear_now',
+    () => _fallback.mandala_hands_free_clear_now,
+  );
+
+  @override
+  String get mandala_hands_free_sound_hint => TolgeeBridge.get(
+    localeName,
+    'mandala_hands_free_sound_hint',
+    () => _fallback.mandala_hands_free_sound_hint,
+  );
 }

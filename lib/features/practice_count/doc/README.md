@@ -1,13 +1,13 @@
 # Practice count
 
-What the counted parts of the ngöndro share. [Refuge](../../refuge/doc/README.md) and [Vajrasattva](../../vajrasattva/doc/README.md) are built on it.
+What the counted parts of the ngöndro share. [Refuge](../../refuge/doc/README.md), [Vajrasattva](../../vajrasattva/doc/README.md) and the [mandala offering](../../mandala/doc/README.md) are built on it.
 
 - **Count** (`PracticeCount`): the total, today's number, the goal and the latest additions, to take back. A mala is 108.
 - **Kept** on the phone only (`practiceCountProvider`, one storage key for each practice), after every tap. The same for every account on the phone, and gone when the app is removed. Saving to the backend comes later; it needs counters set up there.
 - **Look**: cards (`PracticeCard`) on the app's own ground, in light and dark. Every page is a `PracticePage`. Those with a text in two languages have the four thoughts' language button at the top right.
 - **Home** (`PracticeCountSection`), a card: a picture in a ring for how far the practice has come, the total, today's number, "Begin" or "Continue", "Add manually" and "Edit".
 - **Pages**: first time (`PracticeSetup`), counting (`PracticeCountingPage`, `PracticeTapAnywherePage`), add by hand (`PracticeAddByHand`), correct the numbers (`PracticeEdit`, from Home), and the end (`PracticeEndingPage`).
-- **Hands-free** (`presentation/hands_free/`): rounds that count by themselves (`HandsFreePractice`). Each has two parts with a time of their own: reciting, which starts with a bell, and what follows it (`HandsFreeWords`), which starts with a click. The ring shows them in gold and white. A round counts when its time is over; one left in the middle doesn't. It stops after 21 or 108, with three bells, or when the person stops it. Paused, the number and the times can be put right. The times and the end are kept on the phone (`handsFreeSettingsProvider`).
+- **Hands-free** (`presentation/hands_free/`): rounds that count by themselves (`HandsFreePractice`). Each has two parts with a time of their own: reciting, which starts with a bell, and what follows it, which starts with a click. A practice can name both (`HandsFreeWords`) and put a picture in the ring, with the number below it. The ring shows them in gold and white. A round counts when its time is over; one left in the middle doesn't. It stops after 21 or 108, with three bells, or when the person stops it. Paused, the number and the times can be put right. The times and the end are kept on the phone (`handsFreeSettingsProvider`, one storage key for each practice).
   - *Screen off*: on Android the app's audio service plays silence (`HandsFreeAudioBackground`), with a notification; pausing there pauses the practice. On iOS it holds the audio session as the timer does. Time during which the phone holds the app back isn't counted.
   - *Chanting* is shown but can't be chosen: it waits for a recording of the prayer, which will come with the app at first and from the backend later.
 - **Screen** (`PracticeCounting`, a mixin): counting one with a small vibration and a bell on every 108th, adding by hand with Undo, and closing.
