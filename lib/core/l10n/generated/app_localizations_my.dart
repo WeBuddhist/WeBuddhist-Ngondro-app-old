@@ -6396,6 +6396,9 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
+  String get refuge_bell_at_mala => 'A bell sounds at 108.';
+
+  @override
   String get refuge_finish => 'Finish';
 
   @override
@@ -6436,4 +6439,41 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get refuge_keep_counting => 'Keep counting';
+
+  @override
+  String get vajrasattva_title => 'Vajrasattva';
+
+  @override
+  String get vajrasattva_so_far => 'How many long mantras so far?';
+
+  @override
+  String get vajrasattva_begin_mantra => 'Begin the mantra';
+
+  @override
+  String get vajrasattva_tap_after => 'Tap after each mantra';
+
+  @override
+  String vajrasattva_count_one(String count) {
+    return 'Count one mantra. $count today';
+  }
+
+  @override
+  String get vajrasattva_show_pronunciation => 'Show pronunciation';
+
+  @override
+  String get vajrasattva_larger_text => 'Larger text';
+
+  @override
+  String get vajrasattva_add_subtitle =>
+      'For mantras counted on a mala, 108 a round.';
+
+  @override
+  String get vajrasattva_confess => 'Confess';
+
+  @override
+  String get vajrasattva_purified => 'Purified';
+
+  @override
+  String get vajrasattva_recite_short =>
+      'You and all beings become Vajrasattva. Recite a few times:';
 }

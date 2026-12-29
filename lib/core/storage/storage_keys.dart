@@ -271,6 +271,9 @@ class StorageKeys {
   /// will be in all.
   static const String refugeCount = 'refuge_count';
 
+  /// The same for the long mantras of Vajrasattva.
+  static const String vajrasattvaCount = 'vajrasattva_count';
+
   /// Space the Connect tab last showed, by group id.
   static const String connectLastSpaceId = 'connect_last_space_id';
 

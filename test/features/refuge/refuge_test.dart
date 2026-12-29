@@ -7,14 +7,14 @@ import 'package:flutter_pecha/core/storage/preferences_service.dart';
 import 'package:flutter_pecha/core/storage/storage_keys.dart';
 import 'package:flutter_pecha/core/theme/font_config.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/providers/four_thoughts_practice_provider.dart';
-import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_image.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
-import 'package:flutter_pecha/features/refuge/domain/refuge_count.dart';
+import 'package:flutter_pecha/features/practice_count/domain/practice_count.dart';
+import 'package:flutter_pecha/features/refuge/domain/refuge_prayer.dart';
 import 'package:flutter_pecha/features/refuge/presentation/screens/refuge_screen.dart';
 import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_counting.dart';
 import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_ending.dart';
-import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_forms.dart';
-import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_numbers.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_forms.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_numbers.dart';
 import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_section.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -37,10 +37,10 @@ void main() {
   Future<void> store({int total = 1200, int today = 0}) =>
       SharedPreferencesService.instance.set(
         StorageKeys.refugeCount,
-        RefugeCount(goal: 100000, total: total).at(now).add(today).encode(),
+        PracticeCount(goal: 100000, total: total).at(now).add(today).encode(),
       );
 
-  RefugeCount stored() => RefugeCount.decode(
+  PracticeCount stored() => PracticeCount.decode(
     SharedPreferencesService.instance.getSync<String>(StorageKeys.refugeCount),
   );
 
@@ -110,8 +110,8 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  group('RefugeCount', () {
-    final start = RefugeCount(
+  group('PracticeCount', () {
+    final start = PracticeCount(
       goal: 100000,
       total: 1200,
     ).at(DateTime(2026, 12, 28));
@@ -150,21 +150,21 @@ void main() {
     test('progress stops at the goal', () {
       final count = start.add(200000);
       expect((count.progress, count.left), (1, 0));
-      expect(const RefugeCount().progress, 0);
+      expect(const PracticeCount().progress, 0);
     });
 
     test('comes back as it was stored, and starts anew from nonsense', () {
       final count = start.add(27);
-      expect(RefugeCount.decode(count.encode()), count);
+      expect(PracticeCount.decode(count.encode()), count);
       for (final broken in [null, '', '{}', '[]', '{"goal":"3"}']) {
-        expect(RefugeCount.decode(broken), const RefugeCount());
+        expect(PracticeCount.decode(broken), const PracticeCount());
       }
     });
   });
 
   test('numbers get their commas while they are typed', () {
     TextEditingValue type(String before, String text, int cursor) =>
-        const RefugeNumberFormatter().formatEditUpdate(
+        const PracticeNumberFormatter().formatEditUpdate(
           TextEditingValue(text: before),
           TextEditingValue(
             text: text,
@@ -188,7 +188,7 @@ void main() {
     expect(find.text('Add by hand'), findsNothing);
     await tap(tester, button('Begin'));
 
-    expect(find.byType(RefugeSetup), findsOneWidget);
+    expect(find.byType(PracticeSetup), findsOneWidget);
     await tester.enterText(find.byType(TextField).first, '30000');
     expect(find.text('30,000'), findsOneWidget);
     await tester.enterText(find.byType(TextField).last, '111111');
@@ -292,10 +292,10 @@ void main() {
     await store();
     await pump(tester);
     await tap(tester, find.text('Add by hand'));
-    expect(find.byType(RefugeAddByHand), findsOneWidget);
+    expect(find.byType(PracticeAddByHand), findsOneWidget);
     // Nothing to add yet.
     await tap(tester, button('Enter a number'));
-    expect(find.byType(RefugeAddByHand), findsOneWidget);
+    expect(find.byType(PracticeAddByHand), findsOneWidget);
 
     await tap(tester, find.text('+108'));
     await tap(tester, find.text('+1,000'));
@@ -339,7 +339,7 @@ void main() {
     await tap(tester, find.text('Keep counting'));
     expect(counter, findsOneWidget);
     await tap(tester, button('Finish'));
-    await tap(tester, button('Dedicate and finish'));
+    await tap(tester, button('Finish'));
     expect(find.byType(RefugeScreen), findsNothing);
   });
 
@@ -360,6 +360,7 @@ void main() {
       for (final family in [
         'WBTibetanUchen',
         AppFontConfig.getFontFamily('en', FontType.content),
+        'Roboto',
       ]) {
         await (FontLoader(family)
           ..addFont(font.then(ByteData.sublistView))).load();
@@ -377,7 +378,7 @@ void main() {
             .maxScrollExtent,
         0,
       );
-      final places = [find.byType(FourThoughtsImage), counter];
+      final places = [find.byTooltip('Show thangka'), counter];
       final before = places.map(tester.getRect).toList();
       await tap(tester, find.text('Show English'));
       expect(find.text(refugePrayerMeaning), findsOneWidget);
@@ -404,7 +405,7 @@ void main() {
       await tap(tester, find.byTooltip('Back'));
       await tap(tester, button('Finish'));
       expect(find.text('Complete'), findsOneWidget);
-      await tap(tester, button('Dedicate and finish'));
+      await tap(tester, button('Finish'));
       expect(find.text('1 today'), findsOneWidget);
       semantics.dispose();
     });

@@ -19,6 +19,7 @@ import 'package:flutter_pecha/features/connect/presentation/screens/connect_post
 import 'package:flutter_pecha/features/connect/domain/entities/connect_post.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/screens/four_thoughts_screen.dart';
 import 'package:flutter_pecha/features/refuge/presentation/screens/refuge_screen.dart';
+import 'package:flutter_pecha/features/vajrasattva/presentation/screens/vajrasattva_screen.dart';
 import 'package:flutter_pecha/features/group_profile/domain/entities/group_accumulator.dart';
 import 'package:flutter_pecha/features/group_profile/domain/entities/group_practice.dart';
 import 'package:flutter_pecha/features/group_profile/domain/entities/group_profile.dart';
@@ -536,6 +537,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     (_, __) => Brand.featureRefuge ? null : AppRoutes.home,
                 builder:
                     (_, state) => RefugeScreen(
+                      addsByHand: state.uri.queryParameters['add'] == '1',
+                    ),
+              ),
+              GoRoute(
+                path: "vajrasattva",
+                name: "home-vajrasattva",
+                parentNavigatorKey: rootNavigatorKey,
+                redirect:
+                    (_, __) => Brand.featureVajrasattva ? null : AppRoutes.home,
+                builder:
+                    (_, state) => VajrasattvaScreen(
                       addsByHand: state.uri.queryParameters['add'] == '1',
                     ),
               ),

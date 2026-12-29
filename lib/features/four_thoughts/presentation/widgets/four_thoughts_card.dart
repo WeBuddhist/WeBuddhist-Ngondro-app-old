@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/brand/brand.dart';
@@ -129,12 +130,12 @@ class _FourThoughtsCardState extends ConsumerState<FourThoughtsCard> {
                   ),
                 ),
               ),
-              const Positioned(
+              Positioned(
                 left: 0,
                 right: 0,
                 bottom: 0,
-                height: 220,
-                child: _BottomFade(),
+                height: min(220, widget.height * 0.7),
+                child: const _BottomFade(),
               ),
               Positioned.fill(
                 child: NotificationListener<ScrollNotification>(
@@ -155,7 +156,7 @@ class _FourThoughtsCardState extends ConsumerState<FourThoughtsCard> {
               Positioned(
                 left: 0,
                 right: 0,
-                bottom: 16,
+                bottom: 12,
                 child: FourThoughtsDots(current: _thought),
               ),
               const Positioned(
@@ -187,7 +188,7 @@ class _ThoughtPage extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 40),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
           // Very large text on a small phone shrinks to fit the card.
           child: LayoutBuilder(
             builder:
@@ -196,11 +197,27 @@ class _ThoughtPage extends StatelessWidget {
                   alignment: Alignment.bottomCenter,
                   child: SizedBox(
                     width: constraints.maxWidth,
-                    child: Text(
-                      withTibetanLineBreakOpportunities(thought.heading),
-                      locale: const Locale('bo'),
-                      textAlign: TextAlign.center,
-                      style: fourThoughtsTibetanStyle.copyWith(fontSize: 28),
+                    child: Column(
+                      children: [
+                        Text(
+                          withTibetanLineBreakOpportunities(thought.heading),
+                          locale: const Locale('bo'),
+                          textAlign: TextAlign.center,
+                          style: fourThoughtsTibetanStyle.copyWith(
+                            fontSize: 24,
+                            height: 1.6,
+                          ),
+                        ),
+                        Text(
+                          thought.name,
+                          locale: const Locale('en'),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: fourThoughtsSecondaryText,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),

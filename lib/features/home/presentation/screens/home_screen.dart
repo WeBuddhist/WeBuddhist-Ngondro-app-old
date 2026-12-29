@@ -5,7 +5,9 @@ import 'package:flutter_pecha/features/home/presentation/screens/main_navigation
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_card.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_practice_section.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_card.dart';
 import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_section.dart';
+import 'package:flutter_pecha/features/vajrasattva/presentation/widgets/vajrasattva_section.dart';
 import 'package:flutter_pecha/features/home/presentation/providers/use_case_providers.dart';
 import 'package:flutter_pecha/core/config/locale/locale_notifier.dart';
 import 'package:flutter_pecha/core/services/service_providers.dart';
@@ -413,21 +415,39 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       // and go.
                       child: HomeLeadSections(
                         fourThoughts:
-                            Brand.featureFourThoughts || Brand.featureRefuge
-                                ? Column(
-                                  children: [
-                                    if (Brand.featureFourThoughts) ...[
-                                      FourThoughtsCard(
-                                        height:
-                                            constraints.maxHeight *
-                                            HomeScreenConstants
-                                                .fourThoughtsHeightShare,
-                                      ),
-                                      const FourThoughtsPracticeSection(),
+                            Brand.featureFourThoughts ||
+                                    Brand.featureRefuge ||
+                                    Brand.featureVajrasattva
+                                ? Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    16,
+                                    4,
+                                    16,
+                                    0,
+                                  ),
+                                  child: Column(
+                                    spacing: 12,
+                                    children: [
+                                      if (Brand.featureFourThoughts)
+                                        PracticeCard(
+                                          child: Column(
+                                            children: [
+                                              FourThoughtsCard(
+                                                height:
+                                                    constraints.maxHeight *
+                                                    HomeScreenConstants
+                                                        .fourThoughtsHeightShare,
+                                              ),
+                                              const FourThoughtsPracticeSection(),
+                                            ],
+                                          ),
+                                        ),
+                                      if (Brand.featureRefuge)
+                                        const RefugeSection(),
+                                      if (Brand.featureVajrasattva)
+                                        const VajrasattvaSection(),
                                     ],
-                                    if (Brand.featureRefuge)
-                                      const RefugeSection(),
-                                  ],
+                                  ),
                                 )
                                 : null,
                         verseOfDay:

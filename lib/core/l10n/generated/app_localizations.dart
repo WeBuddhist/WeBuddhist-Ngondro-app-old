@@ -10885,6 +10885,12 @@ abstract class AppLocalizations {
   /// **'Count one round. {count} today'**
   String refuge_count_one(String count);
 
+  /// Counted practices: under how far the current mala of 108 has come
+  ///
+  /// In en, this message translates to:
+  /// **'A bell sounds at 108.'**
+  String get refuge_bell_at_mala;
+
   /// Refuge counter: button that ends the session
   ///
   /// In en, this message translates to:
@@ -10950,6 +10956,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep counting'**
   String get refuge_keep_counting;
+
+  /// Vajrasattva practice: name of the practice, on Home and on its pages
+  ///
+  /// In en, this message translates to:
+  /// **'Vajrasattva'**
+  String get vajrasattva_title;
+
+  /// Vajrasattva practice: question before starting, for people who began before using the app. The long mantra is the one of a hundred syllables
+  ///
+  /// In en, this message translates to:
+  /// **'How many long mantras so far?'**
+  String get vajrasattva_so_far;
+
+  /// Vajrasattva practice: button on the first page, below the visualisation
+  ///
+  /// In en, this message translates to:
+  /// **'Begin the mantra'**
+  String get vajrasattva_begin_mantra;
+
+  /// Vajrasattva practice: on the large button that counts one mantra
+  ///
+  /// In en, this message translates to:
+  /// **'Tap after each mantra'**
+  String get vajrasattva_tap_after;
+
+  /// Vajrasattva practice: for screen readers, the button that counts one mantra
+  ///
+  /// In en, this message translates to:
+  /// **'Count one mantra. {count} today'**
+  String vajrasattva_count_one(String count);
+
+  /// Vajrasattva practice: link that shows the mantra in Latin letters instead of Tibetan
+  ///
+  /// In en, this message translates to:
+  /// **'Show pronunciation'**
+  String get vajrasattva_show_pronunciation;
+
+  /// Vajrasattva practice: link that shows the mantra over the whole screen
+  ///
+  /// In en, this message translates to:
+  /// **'Larger text'**
+  String get vajrasattva_larger_text;
+
+  /// Vajrasattva practice: on the page for adding mantras by hand
+  ///
+  /// In en, this message translates to:
+  /// **'For mantras counted on a mala, 108 a round.'**
+  String get vajrasattva_add_subtitle;
+
+  /// Vajrasattva practice: title of the page with the confession, after the mantras
+  ///
+  /// In en, this message translates to:
+  /// **'Confess'**
+  String get vajrasattva_confess;
+
+  /// Vajrasattva practice: title of the page after the confession
+  ///
+  /// In en, this message translates to:
+  /// **'Purified'**
+  String get vajrasattva_purified;
+
+  /// Vajrasattva practice: above the short mantra
+  ///
+  /// In en, this message translates to:
+  /// **'You and all beings become Vajrasattva. Recite a few times:'**
+  String get vajrasattva_recite_short;
 }
 
 class _AppLocalizationsDelegate

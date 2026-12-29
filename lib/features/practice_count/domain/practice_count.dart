@@ -4,28 +4,15 @@ import 'dart:math';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_pecha/features/four_thoughts/domain/four_thoughts_practice.dart';
 
-/// PLACEHOLDER TEXT, like the four thoughts': a practitioner has to approve or
-/// replace it before release. Not in the ARB files, so nobody translates it.
-const refugePrayer = [
-  'ནམ་མཁའི་གནས་སུ་ནམ་མཁའ་གང་བ་ཡི། །',
-  'བླ་མ་ཡིད་དམ་མཁའ་འགྲོའི་ཚོགས་རྣམས་དང་། །',
-  'སངས་རྒྱས་ཆོས་དང་འཕགས་པའི་དགེ་འདུན་ལ། །',
-  'བདག་དང་འགྲོ་དྲུག་གུས་པས་སྐྱབས་སུ་མཆི། །',
-];
-
-const refugePrayerMeaning =
-    'With all beings, I respectfully take refuge in the gurus, yidams and '
-    'dakinis who fill the sky, and in the Buddha, Dharma and noble Sangha.';
-
 /// The usual number of rounds, unless a teacher gives another.
-const refugeDefaultGoal = 100000;
+const practiceDefaultGoal = 100000;
 
 /// Digits people can type, and so the most one number can hold.
-const refugeMaxDigits = 7;
+const practiceMaxDigits = 7;
 
-/// Rounds of the refuge prayer, each said with one prostration.
-class RefugeCount extends Equatable {
-  const RefugeCount({
+/// How often a counted practice was done: rounds of refuge, or mantras.
+class PracticeCount extends Equatable {
+  const PracticeCount({
     this.goal = 0,
     this.total = 0,
     this.day = '',
@@ -34,11 +21,11 @@ class RefugeCount extends Equatable {
   });
 
   /// Falls back to a count not started for anything it can't read.
-  factory RefugeCount.decode(String? stored) {
-    if (stored == null) return const RefugeCount();
+  factory PracticeCount.decode(String? stored) {
+    if (stored == null) return const PracticeCount();
     try {
       final json = jsonDecode(stored) as Map<String, dynamic>;
-      return RefugeCount(
+      return PracticeCount(
         goal: json['goal'] as int,
         total: json['total'] as int,
         day: json['day'] as String,
@@ -46,7 +33,7 @@ class RefugeCount extends Equatable {
         additions: (json['additions'] as List).cast<int>().toList(),
       );
     } catch (_) {
-      return const RefugeCount();
+      return const PracticeCount();
     }
   }
 
@@ -80,14 +67,14 @@ class RefugeCount extends Equatable {
   double get malaProgress => isMalaFull ? 1 : today % mala / mala;
 
   /// As it stands at [now]: a new day starts at 0 and keeps the total.
-  RefugeCount at(DateTime now) {
+  PracticeCount at(DateTime now) {
     final day = FourThoughtsPractice.dayOf(now);
     return day == this.day
         ? this
-        : RefugeCount(goal: goal, total: total, day: day);
+        : PracticeCount(goal: goal, total: total, day: day);
   }
 
-  RefugeCount add(int rounds) => RefugeCount(
+  PracticeCount add(int rounds) => PracticeCount(
     goal: goal,
     total: total + rounds,
     day: day,
@@ -99,10 +86,10 @@ class RefugeCount extends Equatable {
   );
 
   /// Without the latest addition of the day.
-  RefugeCount undo() =>
+  PracticeCount undo() =>
       additions.isEmpty
           ? this
-          : RefugeCount(
+          : PracticeCount(
             goal: goal,
             total: total - additions.last,
             day: day,

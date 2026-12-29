@@ -3860,6 +3860,10 @@
       }
     }
   },
+  "refuge_bell_at_mala": "A bell sounds at 108.",
+  "@refuge_bell_at_mala": {
+    "description": "Counted practices: under how far the current mala of 108 has come"
+  },
   "refuge_finish": "Finish",
   "@refuge_finish": {
     "description": "Refuge counter: button that ends the session"
@@ -3926,5 +3930,54 @@
   "refuge_keep_counting": "Keep counting",
   "@refuge_keep_counting": {
     "description": "Refuge counter: button at the end that goes back to counting"
+  },
+  "vajrasattva_title": "Vajrasattva",
+  "@vajrasattva_title": {
+    "description": "Vajrasattva practice: name of the practice, on Home and on its pages"
+  },
+  "vajrasattva_so_far": "How many long mantras so far?",
+  "@vajrasattva_so_far": {
+    "description": "Vajrasattva practice: question before starting, for people who began before using the app. The long mantra is the one of a hundred syllables"
+  },
+  "vajrasattva_begin_mantra": "Begin the mantra",
+  "@vajrasattva_begin_mantra": {
+    "description": "Vajrasattva practice: button on the first page, below the visualisation"
+  },
+  "vajrasattva_tap_after": "Tap after each mantra",
+  "@vajrasattva_tap_after": {
+    "description": "Vajrasattva practice: on the large button that counts one mantra"
+  },
+  "vajrasattva_count_one": "Count one mantra. {count} today",
+  "@vajrasattva_count_one": {
+    "description": "Vajrasattva practice: for screen readers, the button that counts one mantra",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "vajrasattva_show_pronunciation": "Show pronunciation",
+  "@vajrasattva_show_pronunciation": {
+    "description": "Vajrasattva practice: link that shows the mantra in Latin letters instead of Tibetan"
+  },
+  "vajrasattva_larger_text": "Larger text",
+  "@vajrasattva_larger_text": {
+    "description": "Vajrasattva practice: link that shows the mantra over the whole screen"
+  },
+  "vajrasattva_add_subtitle": "For mantras counted on a mala, 108 a round.",
+  "@vajrasattva_add_subtitle": {
+    "description": "Vajrasattva practice: on the page for adding mantras by hand"
+  },
+  "vajrasattva_confess": "Confess",
+  "@vajrasattva_confess": {
+    "description": "Vajrasattva practice: title of the page with the confession, after the mantras"
+  },
+  "vajrasattva_purified": "Purified",
+  "@vajrasattva_purified": {
+    "description": "Vajrasattva practice: title of the page after the confession"
+  },
+  "vajrasattva_recite_short": "You and all beings become Vajrasattva. Recite a few times:",
+  "@vajrasattva_recite_short": {
+    "description": "Vajrasattva practice: above the short mantra"
   }
 }

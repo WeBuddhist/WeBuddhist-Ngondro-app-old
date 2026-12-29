@@ -4,7 +4,7 @@ The first, uncounted part of the ngöndro: precious human life, impermanence, ka
 
 - **On** with `BRAND_FEATURE_FOUR_THOUGHTS`; the image is `BRAND_FOUR_THOUGHTS_IMAGE` (`brand/README.md`).
 - **Card** (`FourThoughtsCard`): always leads Home. The image stays still while the Tibetan headings move on every 10 seconds, or by a swipe, round and round; it starts on a new thought each day (`fourThoughtOfDay`). It holds still while a finger is on it, while another screen covers it, and for people who use a screen reader or have animations off. A tap opens the practice.
-- **Practise today** (`FourThoughtsPracticeSection`), below the card: how far today's practice has come, with the button beside it that begins it, goes on with it, or starts another round.
+- **Practise today** (`FourThoughtsPracticeSection`), below the image on the same card: how far today's practice has come, with the button beside it that begins it, goes on with it, or starts another round.
 - **Practice** (`FourThoughtsScreen`, `/home/four-thoughts`), open to guests:
   1. *Time* (`FourThoughtsTime`): 1, 3 or 5 minutes for each thought. The choice is remembered.
   2. *Reflection* (`FourThoughtsReflection`): one thought at a time, in Tibetan or in English. It fits a phone without scrolling: the image takes the room the words leave. A ring around it fills; when the time is up a bell sounds (also with the music off), the folded hands rise and "Next thought" appears. Nobody is moved on by themselves. The time stops with Pause and while the app is out of view, and the screen stays on while it runs.
