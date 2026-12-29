@@ -10612,14 +10612,8 @@ abstract class AppLocalizations {
   /// Four thoughts practice: title of the practice section under the card, before today's practice is done
   ///
   /// In en, this message translates to:
-  /// **'Practise today'**
+  /// **'Reflect today 🙏'**
   String get four_thoughts_practice_title;
-
-  /// Four thoughts practice: line under the title; minutes is the time for all four thoughts together
-  ///
-  /// In en, this message translates to:
-  /// **'Reflect on the four thoughts, about {minutes, plural, =1{1 minute} other{{minutes} minutes}}.'**
-  String four_thoughts_practice_subtitle(int minutes);
 
   /// Four thoughts practice: title of the practice section when some of the four thoughts are done today
   ///
@@ -10705,18 +10699,6 @@ abstract class AppLocalizations {
   /// **'Thought {number} of 4'**
   String four_thoughts_position(int number);
 
-  /// Four thoughts practice: button that shows the meaning in English in place of the Tibetan verse
-  ///
-  /// In en, this message translates to:
-  /// **'Show English'**
-  String get four_thoughts_show_english;
-
-  /// Four thoughts practice: button that shows the Tibetan verse in place of the English
-  ///
-  /// In en, this message translates to:
-  /// **'Show Tibetan'**
-  String get four_thoughts_show_tibetan;
-
   /// Four thoughts practice: line above the Resume button while the time is stopped
   ///
   /// In en, this message translates to:
@@ -10795,10 +10777,10 @@ abstract class AppLocalizations {
   /// **'Not started yet'**
   String get refuge_not_started;
 
-  /// Refuge counter: rounds done of all the rounds to do, e.g. 1,227 of 100,000
+  /// Refuge counter: rounds done of all the rounds to do, e.g. 1,227 / 100,000
   ///
   /// In en, this message translates to:
-  /// **'{total} of {goal}'**
+  /// **'{total} / {goal}'**
   String refuge_total(String total, String goal);
 
   /// Refuge counter: on Home, rounds done today
@@ -10816,8 +10798,32 @@ abstract class AppLocalizations {
   /// Refuge counter: button, and title of the page it opens, for adding rounds counted elsewhere
   ///
   /// In en, this message translates to:
-  /// **'Add by hand'**
+  /// **'Add manually'**
   String get refuge_add_by_hand;
+
+  /// Counted practices: title of the page for correcting the numbers
+  ///
+  /// In en, this message translates to:
+  /// **'Edit count'**
+  String get refuge_edit_title;
+
+  /// Counted practices, edit page: label of the field for today's number
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get refuge_edit_today;
+
+  /// Counted practices, edit page: under the label of today's number
+  ///
+  /// In en, this message translates to:
+  /// **'The total changes with it.'**
+  String get refuge_edit_today_hint;
+
+  /// Counted practices, edit page: label of the field for the total of all days
+  ///
+  /// In en, this message translates to:
+  /// **'Total so far'**
+  String get refuge_edit_total;
 
   /// Refuge counter: question before starting, for people who began before using the app
   ///
@@ -10858,7 +10864,7 @@ abstract class AppLocalizations {
   /// Refuge counter: under the large number of rounds done today, which is not in the text
   ///
   /// In en, this message translates to:
-  /// **'today, {total} of {goal} in all'**
+  /// **'today, {total} / {goal} in all'**
   String refuge_count_line(String total, String goal);
 
   /// Refuge counter: on the large button that counts one round
@@ -10885,6 +10891,12 @@ abstract class AppLocalizations {
   /// **'Count one round. {count} today'**
   String refuge_count_one(String count);
 
+  /// Counted practices: under how far the current mala of 108 has come
+  ///
+  /// In en, this message translates to:
+  /// **'A bell sounds at 108.'**
+  String get refuge_bell_at_mala;
+
   /// Refuge counter: button that ends the session
   ///
   /// In en, this message translates to:
@@ -10906,7 +10918,7 @@ abstract class AppLocalizations {
   /// Refuge counter: what the total will be with the rounds added by hand
   ///
   /// In en, this message translates to:
-  /// **'New total: {total} of {goal}'**
+  /// **'New total: {total} / {goal}'**
   String refuge_new_total(String total, String goal);
 
   /// Refuge counter: button that adds this many rounds
@@ -10950,6 +10962,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep counting'**
   String get refuge_keep_counting;
+
+  /// Vajrasattva practice: name of the practice, on Home and on its pages
+  ///
+  /// In en, this message translates to:
+  /// **'Vajrasattva'**
+  String get vajrasattva_title;
+
+  /// Vajrasattva practice: question before starting, for people who began before using the app. The long mantra is the one of a hundred syllables
+  ///
+  /// In en, this message translates to:
+  /// **'How many long mantras so far?'**
+  String get vajrasattva_so_far;
+
+  /// Vajrasattva practice: button on the first page, below the visualisation
+  ///
+  /// In en, this message translates to:
+  /// **'Begin the mantra'**
+  String get vajrasattva_begin_mantra;
+
+  /// Vajrasattva practice: on the large button that counts one mantra
+  ///
+  /// In en, this message translates to:
+  /// **'Tap after each mantra'**
+  String get vajrasattva_tap_after;
+
+  /// Vajrasattva practice: for screen readers, the button that counts one mantra
+  ///
+  /// In en, this message translates to:
+  /// **'Count one mantra. {count} today'**
+  String vajrasattva_count_one(String count);
+
+  /// Vajrasattva practice: link that shows the mantra over the whole screen
+  ///
+  /// In en, this message translates to:
+  /// **'Larger text'**
+  String get vajrasattva_larger_text;
+
+  /// Vajrasattva practice: on the page for adding mantras by hand
+  ///
+  /// In en, this message translates to:
+  /// **'For mantras counted on a mala, 108 a round.'**
+  String get vajrasattva_add_subtitle;
+
+  /// Vajrasattva practice: title of the page with the confession, after the mantras
+  ///
+  /// In en, this message translates to:
+  /// **'Confess'**
+  String get vajrasattva_confess;
+
+  /// Vajrasattva practice: title of the page after the confession
+  ///
+  /// In en, this message translates to:
+  /// **'Purified'**
+  String get vajrasattva_purified;
+
+  /// Vajrasattva practice: above the short mantra
+  ///
+  /// In en, this message translates to:
+  /// **'You and all beings become Vajrasattva. Recite a few times:'**
+  String get vajrasattva_recite_short;
 }
 
 class _AppLocalizationsDelegate

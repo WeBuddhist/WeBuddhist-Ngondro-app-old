@@ -32,7 +32,8 @@ TextStyle fourThoughtsTitleStyle(
   color: color,
 );
 
-/// The practice's button: gold, or an outline for the quieter one.
+/// The practice's button: gold, or an outline for the quieter one. On a card,
+/// in the colours of the theme, maroon and smaller.
 class FourThoughtsButton extends StatelessWidget {
   const FourThoughtsButton({
     super.key,
@@ -41,7 +42,9 @@ class FourThoughtsButton extends StatelessWidget {
     this.color = fourThoughtsGold,
     this.textColor = fourThoughtsInk,
     this.compact = false,
-  }) : _lineColor = null;
+  }) : _lineColor = null,
+       _onCard = false,
+       _isQuiet = false;
 
   const FourThoughtsButton.outlined({
     super.key,
@@ -50,7 +53,22 @@ class FourThoughtsButton extends StatelessWidget {
     this.compact = false,
   }) : color = Colors.transparent,
        textColor = AppColors.surfaceWhite,
-       _lineColor = fourThoughtsLine;
+       _lineColor = fourThoughtsLine,
+       _onCard = false,
+       _isQuiet = true;
+
+  /// On a card, or on the light ground around it. [quiet] is the outline.
+  const FourThoughtsButton.card({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.compact = false,
+    bool quiet = false,
+  }) : color = fourThoughtsDeepMaroon,
+       textColor = AppColors.surfaceWhite,
+       _lineColor = quiet ? fourThoughtsLine : null,
+       _onCard = true,
+       _isQuiet = quiet;
 
   final String label;
   final VoidCallback? onPressed;
@@ -60,21 +78,31 @@ class FourThoughtsButton extends StatelessWidget {
   /// Lower, and only as wide as its parent makes it.
   final bool compact;
   final Color? _lineColor;
+  final bool _onCard;
+  final bool _isQuiet;
 
   @override
   Widget build(BuildContext context) {
     final lineColor = _lineColor;
+    final colors = Theme.of(context).colorScheme;
+    final color = _onCard && _isQuiet ? colors.surfaceContainer : this.color;
+    final textColor = _onCard && _isQuiet ? colors.onSurface : this.textColor;
+    final height = _onCard ? (compact ? 36.0 : 46.0) : (compact ? 44.0 : 56.0);
     return TextButton(
       onPressed: onPressed,
       style: TextButton.styleFrom(
         backgroundColor: color,
         foregroundColor: textColor,
-        disabledForegroundColor: textColor,
-        minimumSize: compact ? const Size(0, 44) : const Size.fromHeight(56),
+        disabledBackgroundColor:
+            _onCard ? colors.onSurface.withValues(alpha: 0.1) : null,
+        disabledForegroundColor:
+            _onCard ? colors.onSurface.withValues(alpha: 0.7) : textColor,
+        minimumSize: compact ? Size(0, height) : Size.fromHeight(height),
         padding: EdgeInsets.symmetric(
-          horizontal: 16,
+          horizontal: _onCard && compact ? 14 : 16,
           vertical: compact ? 8 : 12,
         ),
+        tapTargetSize: _onCard ? MaterialTapTargetSize.shrinkWrap : null,
         side: lineColor == null ? null : BorderSide(color: lineColor),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(Brand.radiusButton * 1.0),
@@ -84,7 +112,7 @@ class FourThoughtsButton extends StatelessWidget {
         label,
         textAlign: TextAlign.center,
         style: TextStyle(
-          fontSize: compact ? 15 : 17,
+          fontSize: _onCard ? (compact ? 14 : 15) : (compact ? 15 : 17),
           fontWeight: FontWeight.w600,
         ),
       ),

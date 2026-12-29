@@ -267,9 +267,15 @@ class StorageKeys {
   /// how far today's practice has come.
   static const String fourThoughtsPractice = 'four_thoughts_practice';
 
+  /// The practice texts are shown in English, not in Tibetan.
+  static const String practiceInEnglish = 'practice_in_english';
+
   /// JSON of the refuge count: the rounds so far, today's, and how many there
   /// will be in all.
   static const String refugeCount = 'refuge_count';
+
+  /// The same for the long mantras of Vajrasattva.
+  static const String vajrasattvaCount = 'vajrasattva_count';
 
   /// Space the Connect tab last showed, by group id.
   static const String connectLastSpaceId = 'connect_last_space_id';

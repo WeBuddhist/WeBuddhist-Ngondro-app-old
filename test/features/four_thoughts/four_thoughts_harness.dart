@@ -196,3 +196,9 @@ Future<void> tapAndWait(WidgetTester tester, Finder finder) async {
   await tester.pump();
   await tester.pump(const Duration(seconds: 1));
 }
+
+/// Picks the language of the practice at the top of the page.
+Future<void> chooseLanguage(WidgetTester tester, String language) async {
+  await tapAndWait(tester, find.byTooltip('Language'));
+  await tapAndWait(tester, find.text(language));
+}

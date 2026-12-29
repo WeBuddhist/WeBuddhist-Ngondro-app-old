@@ -123,7 +123,8 @@ above the shell:
 | `/home/group-events` | home-group-events | `GroupEventsScreen` — root |
 | `/home/events/:eventId` | home-group-event | `GroupEventDetailScreen` (`?prayers=1`, extra `HomeLiveEventEntry?`) — root |
 | `/home/four-thoughts` | home-four-thoughts | `FourThoughtsScreen`; opens Home when `BRAND_FEATURE_FOUR_THOUGHTS` is off — root |
-| `/home/refuge` | home-refuge | `RefugeScreen`; `?add=1` opens adding by hand; opens Home when `BRAND_FEATURE_REFUGE` is off — root |
+| `/home/refuge` | home-refuge | `RefugeScreen`; `?add=1` opens adding by hand, `?edit=1` correcting the count; opens Home when `BRAND_FEATURE_REFUGE` is off — root |
+| `/home/vajrasattva` | home-vajrasattva | `VajrasattvaScreen`; `?add=1` opens adding by hand, `?edit=1` correcting the count; opens Home when `BRAND_FEATURE_VAJRASATTVA` is off — root |
 | `/home/poems` | home-poems | `PoemsViewerScreen` (`?poemId=` or extra `initialPoemId`) — root |
 | `/home/posts/:postId` | home-connect-post | `ConnectPostDetailScreen` — root |
 | `/home/timers` | home-timers | `PresetTimersScreen` |
