@@ -10612,14 +10612,8 @@ abstract class AppLocalizations {
   /// Four thoughts practice: title of the practice section under the card, before today's practice is done
   ///
   /// In en, this message translates to:
-  /// **'Practise today'**
+  /// **'Reflect today 🙏'**
   String get four_thoughts_practice_title;
-
-  /// Four thoughts practice: line under the title; minutes is the time for all four thoughts together
-  ///
-  /// In en, this message translates to:
-  /// **'Reflect on the four thoughts, about {minutes, plural, =1{1 minute} other{{minutes} minutes}}.'**
-  String four_thoughts_practice_subtitle(int minutes);
 
   /// Four thoughts practice: title of the practice section when some of the four thoughts are done today
   ///
@@ -10705,18 +10699,6 @@ abstract class AppLocalizations {
   /// **'Thought {number} of 4'**
   String four_thoughts_position(int number);
 
-  /// Four thoughts practice: button that shows the meaning in English in place of the Tibetan verse
-  ///
-  /// In en, this message translates to:
-  /// **'Show English'**
-  String get four_thoughts_show_english;
-
-  /// Four thoughts practice: button that shows the Tibetan verse in place of the English
-  ///
-  /// In en, this message translates to:
-  /// **'Show Tibetan'**
-  String get four_thoughts_show_tibetan;
-
   /// Four thoughts practice: line above the Resume button while the time is stopped
   ///
   /// In en, this message translates to:
@@ -10776,6 +10758,486 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign in to keep your practice days'**
   String get four_thoughts_sign_in_to_keep;
+
+  /// Refuge counter: name of the practice, on Home and where it is first set up
+  ///
+  /// In en, this message translates to:
+  /// **'Refuge and prostrations'**
+  String get refuge_title;
+
+  /// Refuge counter: title of the page where rounds are counted
+  ///
+  /// In en, this message translates to:
+  /// **'Refuge'**
+  String get refuge_short_title;
+
+  /// Refuge counter: on Home, before the first round
+  ///
+  /// In en, this message translates to:
+  /// **'Not started yet'**
+  String get refuge_not_started;
+
+  /// Refuge counter: rounds done of all the rounds to do, e.g. 1,227 / 100,000
+  ///
+  /// In en, this message translates to:
+  /// **'{total} / {goal}'**
+  String refuge_total(String total, String goal);
+
+  /// Refuge counter: on Home, rounds done today
+  ///
+  /// In en, this message translates to:
+  /// **'{count} today'**
+  String refuge_today(String count);
+
+  /// Refuge counter: on Home, when no round was done today
+  ///
+  /// In en, this message translates to:
+  /// **'None yet today'**
+  String get refuge_none_today;
+
+  /// Refuge counter: button, and title of the page it opens, for adding rounds counted elsewhere
+  ///
+  /// In en, this message translates to:
+  /// **'Add manually'**
+  String get refuge_add_by_hand;
+
+  /// Counted practices: title of the page for correcting the numbers
+  ///
+  /// In en, this message translates to:
+  /// **'Edit count'**
+  String get refuge_edit_title;
+
+  /// Counted practices, edit page: label of the field for today's number
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get refuge_edit_today;
+
+  /// Counted practices, edit page: under the label of today's number
+  ///
+  /// In en, this message translates to:
+  /// **'The total changes with it.'**
+  String get refuge_edit_today_hint;
+
+  /// Counted practices, edit page: label of the field for the total of all days
+  ///
+  /// In en, this message translates to:
+  /// **'Total so far'**
+  String get refuge_edit_total;
+
+  /// Refuge counter: question before starting, for people who began before using the app
+  ///
+  /// In en, this message translates to:
+  /// **'How many have you done so far?'**
+  String get refuge_so_far;
+
+  /// Refuge counter: under the question how many rounds were done so far
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it at 0 if you are starting now.'**
+  String get refuge_so_far_hint;
+
+  /// Refuge counter: question before starting
+  ///
+  /// In en, this message translates to:
+  /// **'How many will you do in all?'**
+  String get refuge_goal;
+
+  /// Refuge counter: under the question how many rounds there will be in all
+  ///
+  /// In en, this message translates to:
+  /// **'Use the number your teacher gave you.'**
+  String get refuge_goal_hint;
+
+  /// Refuge counter: before starting: the counts are private, and lost with the phone
+  ///
+  /// In en, this message translates to:
+  /// **'Your counts stay on this phone.'**
+  String get refuge_kept_on_phone;
+
+  /// Refuge counter: button after the questions
+  ///
+  /// In en, this message translates to:
+  /// **'Start counting'**
+  String get refuge_start;
+
+  /// Refuge counter: under the large number of rounds done today, which is not in the text
+  ///
+  /// In en, this message translates to:
+  /// **'today, {total} / {goal} in all'**
+  String refuge_count_line(String total, String goal);
+
+  /// Refuge counter: on the large button that counts one round
+  ///
+  /// In en, this message translates to:
+  /// **'Tap after each round'**
+  String get refuge_tap_after_round;
+
+  /// Refuge counter: below the whole image; a tap anywhere counts one round
+  ///
+  /// In en, this message translates to:
+  /// **'Tap anywhere to count'**
+  String get refuge_tap_anywhere;
+
+  /// Refuge counter: after every 108 rounds of the day
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 mala done} other{{count} malas done}}'**
+  String refuge_malas_done(int count);
+
+  /// Refuge counter: for screen readers, the button that counts one round
+  ///
+  /// In en, this message translates to:
+  /// **'Count one round. {count} today'**
+  String refuge_count_one(String count);
+
+  /// Counted practices: under how far the current mala of 108 has come
+  ///
+  /// In en, this message translates to:
+  /// **'Bell at 108'**
+  String get refuge_bell_at_mala;
+
+  /// Counted practices, rounds that count by themselves: title of the page, and the button that opens it
+  ///
+  /// In en, this message translates to:
+  /// **'Hands-free'**
+  String get hands_free;
+
+  /// Counted practices, rounds that count by themselves: at the top of the page where it is set up
+  ///
+  /// In en, this message translates to:
+  /// **'Each round counts by itself. You don\'t need to touch the phone.'**
+  String get hands_free_intro;
+
+  /// Counted practices, rounds that count by themselves: title above the choice of sound
+  ///
+  /// In en, this message translates to:
+  /// **'What you hear'**
+  String get hands_free_sound;
+
+  /// Counted practices, rounds that count by themselves: choice of sound: a recording of the prayer
+  ///
+  /// In en, this message translates to:
+  /// **'Chanting'**
+  String get hands_free_chanting;
+
+  /// Counted practices, rounds that count by themselves: choice of sound: a bell at the start of each round
+  ///
+  /// In en, this message translates to:
+  /// **'Bell only'**
+  String get hands_free_bell;
+
+  /// Counted practices, rounds that count by themselves: below the choice of sound, while chanting cannot be chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Chanting comes when the recording is ready.'**
+  String get hands_free_chanting_soon;
+
+  /// Counted practices, rounds that count by themselves: the first part of a round, beside its time and while it runs
+  ///
+  /// In en, this message translates to:
+  /// **'Recite'**
+  String get hands_free_recite;
+
+  /// Counted practices, rounds that count by themselves: below "Recite", where the time is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Time for the prayer'**
+  String get hands_free_recite_hint;
+
+  /// Counted practices, rounds that count by themselves: a number of seconds, short
+  ///
+  /// In en, this message translates to:
+  /// **'{count} s'**
+  String hands_free_seconds(int count);
+
+  /// Counted practices, rounds that count by themselves: screen reader label of the minus button; part is e.g. "Recite"
+  ///
+  /// In en, this message translates to:
+  /// **'{part}: less time'**
+  String hands_free_less_time(String part);
+
+  /// Counted practices, rounds that count by themselves: screen reader label of the plus button; part is e.g. "Recite"
+  ///
+  /// In en, this message translates to:
+  /// **'{part}: more time'**
+  String hands_free_more_time(String part);
+
+  /// Counted practices, rounds that count by themselves: title above the choice of 21 rounds, 108, or no end
+  ///
+  /// In en, this message translates to:
+  /// **'Stop after'**
+  String get hands_free_stop_after;
+
+  /// Counted practices, rounds that count by themselves: choice: it goes on until the person stops it
+  ///
+  /// In en, this message translates to:
+  /// **'I stop it'**
+  String get hands_free_no_end;
+
+  /// Counted practices, rounds that count by themselves: how long it will take; count is minutes
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{rounds} rounds take about 1 minute} other{{rounds} rounds take about {count} minutes}}'**
+  String hands_free_all_take(String rounds, int count);
+
+  /// Counted practices, rounds that count by themselves: shown when there is no end
+  ///
+  /// In en, this message translates to:
+  /// **'One round takes {count} seconds'**
+  String hands_free_one_takes(int count);
+
+  /// Counted practices, rounds that count by themselves: button
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get hands_free_start;
+
+  /// Counted practices, rounds that count by themselves: button that skips the seconds to get ready
+  ///
+  /// In en, this message translates to:
+  /// **'Start now'**
+  String get hands_free_start_now;
+
+  /// Counted practices, rounds that count by themselves: while the seconds before the first round run
+  ///
+  /// In en, this message translates to:
+  /// **'Get ready'**
+  String get hands_free_ready;
+
+  /// Counted practices, rounds that count by themselves: below "Get ready"
+  ///
+  /// In en, this message translates to:
+  /// **'Put the phone where you can hear it'**
+  String get hands_free_ready_hint;
+
+  /// Counted practices, rounds that count by themselves: below a large number that counts down
+  ///
+  /// In en, this message translates to:
+  /// **'seconds'**
+  String get hands_free_seconds_unit;
+
+  /// Counted practices, rounds that count by themselves: seconds until the second part of a round, e.g. "Prostrate in 12"
+  ///
+  /// In en, this message translates to:
+  /// **'{part} in {count}'**
+  String hands_free_next_part(String part, int count);
+
+  /// Counted practices, rounds that count by themselves: seconds until the next round
+  ///
+  /// In en, this message translates to:
+  /// **'Next round in {count}'**
+  String hands_free_next_round(int count);
+
+  /// Counted practices, rounds that count by themselves: below the rounds done: how many there will be
+  ///
+  /// In en, this message translates to:
+  /// **'/ {count}'**
+  String hands_free_of(String count);
+
+  /// Counted practices, rounds that count by themselves: below the rounds done, when there is no end
+  ///
+  /// In en, this message translates to:
+  /// **'rounds'**
+  String get hands_free_rounds_unit;
+
+  /// Counted practices, rounds that count by themselves: below the number when all are done
+  ///
+  /// In en, this message translates to:
+  /// **'rounds done'**
+  String get hands_free_rounds_done;
+
+  /// Counted practices, rounds that count by themselves: below "Paused"
+  ///
+  /// In en, this message translates to:
+  /// **'The round goes on from here'**
+  String get hands_free_paused_hint;
+
+  /// Counted practices, rounds that count by themselves: title beside the number of rounds, to correct it
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds'**
+  String get hands_free_rounds_title;
+
+  /// Counted practices, rounds that count by themselves: screen reader label of the minus button
+  ///
+  /// In en, this message translates to:
+  /// **'One round less'**
+  String get hands_free_fewer_rounds;
+
+  /// Counted practices, rounds that count by themselves: screen reader label of the plus button
+  ///
+  /// In en, this message translates to:
+  /// **'One round more'**
+  String get hands_free_more_rounds;
+
+  /// Counted practices, rounds that count by themselves: the count, at the foot of the page
+  ///
+  /// In en, this message translates to:
+  /// **'{today} today, {total} / {goal} in all'**
+  String hands_free_total(String today, String total, String goal);
+
+  /// Counted practices, rounds that count by themselves: when all rounds are done
+  ///
+  /// In en, this message translates to:
+  /// **'Rest for a moment'**
+  String get hands_free_rest;
+
+  /// Counted practices, rounds that count by themselves: button that starts the same number again
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more'**
+  String hands_free_again(String count);
+
+  /// Counted practices, rounds that count by themselves: button that goes on to the dedication
+  ///
+  /// In en, this message translates to:
+  /// **'Dedicate'**
+  String get hands_free_dedicate;
+
+  /// Counted practices, rounds that count by themselves: refuge: the second part of a round, beside its time and while it runs
+  ///
+  /// In en, this message translates to:
+  /// **'Prostrate'**
+  String get refuge_hands_free_act;
+
+  /// Counted practices, rounds that count by themselves: refuge: below "Prostrate", where the time is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Time to bow down and stand up'**
+  String get refuge_hands_free_act_hint;
+
+  /// Counted practices, rounds that count by themselves: refuge: below the choice of sound
+  ///
+  /// In en, this message translates to:
+  /// **'A bell starts each round, and a click tells you to prostrate.'**
+  String get refuge_hands_free_sound_hint;
+
+  /// Refuge counter: button that ends the session
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get refuge_finish;
+
+  /// Refuge counter: on the page for adding rounds by hand
+  ///
+  /// In en, this message translates to:
+  /// **'For rounds you counted on a mala or away from your phone.'**
+  String get refuge_add_subtitle;
+
+  /// Refuge counter: above the number of rounds to add by hand
+  ///
+  /// In en, this message translates to:
+  /// **'How many?'**
+  String get refuge_add_question;
+
+  /// Refuge counter: what the total will be with the rounds added by hand
+  ///
+  /// In en, this message translates to:
+  /// **'New total: {total} / {goal}'**
+  String refuge_new_total(String total, String goal);
+
+  /// Refuge counter: button that adds this many rounds
+  ///
+  /// In en, this message translates to:
+  /// **'Add {count}'**
+  String refuge_add_amount(String count);
+
+  /// Refuge counter: the button for adding rounds, before a number is typed
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number'**
+  String get refuge_enter_number;
+
+  /// Refuge counter: message after adding rounds by hand, with an Undo button
+  ///
+  /// In en, this message translates to:
+  /// **'{count} added'**
+  String refuge_added(String count);
+
+  /// Refuge counter: at the end, beside the large number of rounds done today, which is not in the text
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get refuge_today_label;
+
+  /// Refuge counter: at the end, rounds left to do
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to go'**
+  String refuge_to_go(String count);
+
+  /// Refuge counter: at the end, when all the rounds are done
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get refuge_complete;
+
+  /// Refuge counter: button at the end that goes back to counting
+  ///
+  /// In en, this message translates to:
+  /// **'Keep counting'**
+  String get refuge_keep_counting;
+
+  /// Vajrasattva practice: name of the practice, on Home and on its pages
+  ///
+  /// In en, this message translates to:
+  /// **'Vajrasattva'**
+  String get vajrasattva_title;
+
+  /// Vajrasattva practice: question before starting, for people who began before using the app. The long mantra is the one of a hundred syllables
+  ///
+  /// In en, this message translates to:
+  /// **'How many long mantras so far?'**
+  String get vajrasattva_so_far;
+
+  /// Vajrasattva practice: button on the first page, below the visualisation
+  ///
+  /// In en, this message translates to:
+  /// **'Begin the mantra'**
+  String get vajrasattva_begin_mantra;
+
+  /// Vajrasattva practice: on the large button that counts one mantra
+  ///
+  /// In en, this message translates to:
+  /// **'Tap after each mantra'**
+  String get vajrasattva_tap_after;
+
+  /// Vajrasattva practice: for screen readers, the button that counts one mantra
+  ///
+  /// In en, this message translates to:
+  /// **'Count one mantra. {count} today'**
+  String vajrasattva_count_one(String count);
+
+  /// Vajrasattva practice: link that shows the mantra over the whole screen
+  ///
+  /// In en, this message translates to:
+  /// **'Larger text'**
+  String get vajrasattva_larger_text;
+
+  /// Vajrasattva practice: on the page for adding mantras by hand
+  ///
+  /// In en, this message translates to:
+  /// **'For mantras counted on a mala, 108 a round.'**
+  String get vajrasattva_add_subtitle;
+
+  /// Vajrasattva practice: title of the page with the confession, after the mantras
+  ///
+  /// In en, this message translates to:
+  /// **'Confess'**
+  String get vajrasattva_confess;
+
+  /// Vajrasattva practice: title of the page after the confession
+  ///
+  /// In en, this message translates to:
+  /// **'Purified'**
+  String get vajrasattva_purified;
+
+  /// Vajrasattva practice: above the short mantra
+  ///
+  /// In en, this message translates to:
+  /// **'You and all beings become Vajrasattva. Recite a few times:'**
+  String get vajrasattva_recite_short;
 }
 
 class _AppLocalizationsDelegate

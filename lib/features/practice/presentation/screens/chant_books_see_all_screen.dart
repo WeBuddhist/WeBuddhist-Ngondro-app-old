@@ -11,6 +11,7 @@ import 'package:flutter_pecha/features/practice/presentation/widgets/chants/chan
 import 'package:flutter_pecha/features/practice/presentation/widgets/chants/chant_filter_pills.dart';
 import 'package:flutter_pecha/features/practice/presentation/widgets/chants/chant_load_notice.dart';
 import 'package:flutter_pecha/features/practice/presentation/widgets/chants/chant_section_header.dart';
+import 'package:flutter_pecha/shared/widgets/appBottomNavBar/floating_bottom_nav_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Which chant books a See-all grid lists.
@@ -369,7 +370,10 @@ class _ChantBookGrid extends StatelessWidget {
             SliverToBoxAdapter(
               child: Padding(
                 // Room under the last row for the Chant book button.
-                padding: const EdgeInsets.only(top: 16, bottom: 96),
+                padding: EdgeInsets.only(
+                  top: 16,
+                  bottom: 96 + floatingNavSpace(context),
+                ),
                 child:
                     isLoadingMore
                         ? const Center(child: CircularProgressIndicator())

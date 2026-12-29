@@ -2,15 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_buttons.dart';
 
-/// One page of the practice: the speaker button at the top right, [child],
+/// One page of a practice: [trailing] at the top right, [child],
 /// which scrolls when it doesn't fit, and [footer], always in view.
 class FourThoughtsPage extends StatelessWidget {
   const FourThoughtsPage({
     super.key,
     required this.color,
     required this.child,
+    this.header,
+    this.sidePadding = 20,
     this.leading,
     this.middle,
+    this.trailing = const FourThoughtsSoundButton.screen(),
     this.footer,
     this.alignment = Alignment.center,
     this.scrolls = true,
@@ -20,8 +23,15 @@ class FourThoughtsPage extends StatelessWidget {
 
   final Color color;
   final Widget child;
+
+  /// In place of [leading], [middle] and [trailing].
+  final Widget? header;
+  final double sidePadding;
   final Widget? leading;
   final Widget? middle;
+
+  /// The speaker button, unless another takes its place.
+  final Widget trailing;
   final Widget? footer;
   final Alignment alignment;
 
@@ -34,8 +44,6 @@ class FourThoughtsPage extends StatelessWidget {
 
   /// A new one starts [child] at the top again.
   final Key? scrollKey;
-
-  static const _sidePadding = 20.0;
 
   @override
   Widget build(BuildContext context) {
@@ -53,14 +61,16 @@ class FourThoughtsPage extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: SizedBox(
                   height: 48,
-                  child: Row(
-                    spacing: 8,
-                    children: [
-                      if (leading case final leading?) leading,
-                      Expanded(child: middle ?? const SizedBox.shrink()),
-                      const FourThoughtsSoundButton.screen(),
-                    ],
-                  ),
+                  child:
+                      header ??
+                      Row(
+                        spacing: 8,
+                        children: [
+                          if (leading case final leading?) leading,
+                          Expanded(child: middle ?? const SizedBox.shrink()),
+                          trailing,
+                        ],
+                      ),
                 ),
               ),
               Expanded(
@@ -68,7 +78,7 @@ class FourThoughtsPage extends StatelessWidget {
                   builder: (context, space) {
                     if (!scrolls) return child;
                     final padding = EdgeInsets.symmetric(
-                      horizontal: _sidePadding,
+                      horizontal: sidePadding,
                       vertical: fills ? 6 : 16,
                     );
                     return Align(
@@ -93,12 +103,7 @@ class FourThoughtsPage extends StatelessWidget {
               ),
               if (footer case final footer?)
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    _sidePadding,
-                    8,
-                    _sidePadding,
-                    0,
-                  ),
+                  padding: EdgeInsets.fromLTRB(sidePadding, 8, sidePadding, 0),
                   child: footer,
                 ),
             ],

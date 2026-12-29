@@ -1,0 +1,19 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_pecha/core/brand/brand.dart';
+import 'package:flutter_pecha/core/extensions/context_ext.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_section.dart';
+import 'package:flutter_pecha/features/refuge/presentation/providers/refuge_count_provider.dart';
+import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_picture.dart';
+
+/// Refuge on Home.
+class RefugeSection extends StatelessWidget {
+  const RefugeSection({super.key});
+
+  @override
+  Widget build(BuildContext context) => PracticeCountSection(
+    title: context.l10n.refuge_title,
+    picture: (_) => const RefugePicture(asset: Brand.fourThoughtsImage),
+    provider: refugeCountProvider,
+    routeName: 'home-refuge',
+  );
+}

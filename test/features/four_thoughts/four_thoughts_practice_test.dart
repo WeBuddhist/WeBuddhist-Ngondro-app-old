@@ -96,7 +96,7 @@ void main() {
   testWidgets('from Begin to the streak', (tester) async {
     harness.streak.stats = _stats;
     await harness.pump(tester);
-    expect(find.text('Practise today'), findsOneWidget);
+    expect(find.text('Reflect today 🙏'), findsOneWidget);
     await begin(tester);
 
     for (var i = 0; i < 4; i++) {
@@ -150,10 +150,12 @@ void main() {
     expect(button('Continue'), findsOneWidget);
     harness.now = DateTime(2026, 12, 25);
     await harness.pump(tester);
-    expect(
-      find.text('Reflect on the four thoughts, about 12 minutes.'),
-      findsOneWidget,
-    );
+    harness.bell.rung = 0;
+    await begin(tester);
+    await tester.pump(const Duration(seconds: 170));
+    expect(harness.bell.rung, 0);
+    await tester.pump(const Duration(seconds: 10));
+    expect(harness.bell.rung, 1);
   });
 
   testWidgets('Pause stops the time and Resume lets it go on', (tester) async {
@@ -224,14 +226,14 @@ void main() {
   ) async {
     await harness.pump(tester);
     await begin(tester);
-    await tapAndWait(tester, find.text('Show English'));
+    await chooseLanguage(tester, 'English');
     expect(find.text(fourThoughts[0].name), findsOneWidget);
     expect(find.text(fourThoughts[0].meaning), findsOneWidget);
     expect(heading(fourThoughts[0]), findsNothing);
     await letTimePass(tester);
     await tapAndWait(tester, button('Next thought'));
     expect(find.text(fourThoughts[1].meaning), findsOneWidget);
-    await tapAndWait(tester, find.text('Show Tibetan'));
+    await chooseLanguage(tester, 'Tibetan');
     expect(heading(fourThoughts[1]), findsOneWidget);
   });
 
@@ -344,11 +346,9 @@ void main() {
         expect(circle.height, greaterThanOrEqualTo(180));
         // In English it stays where it is, and so do the buttons.
         final place = tester.getRect(find.byTooltip('Show thangka'));
-        final link = tester.getCenter(find.text('Show English'));
-        await tapAndWait(tester, find.text('Show English'));
+        await chooseLanguage(tester, 'English');
         expect(tester.getRect(find.byTooltip('Show thangka')), place);
-        expect(tester.getCenter(find.text('Show Tibetan')).dy, link.dy);
-        await tapAndWait(tester, find.text('Show Tibetan'));
+        await chooseLanguage(tester, 'Tibetan');
         expect(place, places.putIfAbsent(size, () => place));
         await letTimePass(tester);
         await tapAndWait(
@@ -364,7 +364,7 @@ void main() {
     harness.streak.stats = _stats;
     await harness.pump(tester, textScale: 1.6, size: const Size(320, 568));
     await begin(tester);
-    await tapAndWait(tester, find.text('Show English'));
+    await chooseLanguage(tester, 'English');
     await tapAndWait(tester, find.byTooltip('Show thangka'));
     await tapAndWait(tester, find.byTooltip('Show verse'));
     await reflectOnAll(tester);

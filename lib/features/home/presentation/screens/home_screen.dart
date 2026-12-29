@@ -5,6 +5,9 @@ import 'package:flutter_pecha/features/home/presentation/screens/main_navigation
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_card.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_practice_section.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_card.dart';
+import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_section.dart';
+import 'package:flutter_pecha/features/vajrasattva/presentation/widgets/vajrasattva_section.dart';
 import 'package:flutter_pecha/features/home/presentation/providers/use_case_providers.dart';
 import 'package:flutter_pecha/core/config/locale/locale_notifier.dart';
 import 'package:flutter_pecha/core/services/service_providers.dart';
@@ -39,6 +42,7 @@ import 'package:flutter_pecha/features/onboarding/presentation/providers/user_tr
 import 'package:flutter_pecha/features/plans/data/utils/plan_utils.dart';
 import 'package:flutter_pecha/features/plans/presentation/providers/user_plans_provider.dart';
 import 'package:flutter_pecha/features/practice/presentation/providers/routine_provider.dart';
+import 'package:flutter_pecha/shared/widgets/appBottomNavBar/floating_bottom_nav_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:logging/logging.dart';
@@ -412,20 +416,48 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       // and go.
                       child: HomeLeadSections(
                         fourThoughts:
-                            Brand.featureFourThoughts
-                                ? Column(
-                                  children: [
-                                    FourThoughtsCard(
-                                      height:
-                                          constraints.maxHeight *
-                                          HomeScreenConstants
-                                              .fourThoughtsHeightShare,
-                                    ),
-                                    const FourThoughtsPracticeSection(),
-                                  ],
+                            Brand.featureFourThoughts ||
+                                    Brand.featureRefuge ||
+                                    Brand.featureVajrasattva
+                                ? Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    16,
+                                    4,
+                                    16,
+                                    0,
+                                  ),
+                                  child: Column(
+                                    spacing: 12,
+                                    children: [
+                                      if (Brand.featureFourThoughts)
+                                        PracticeCard(
+                                          child: Column(
+                                            children: [
+                                              FourThoughtsCard(
+                                                height:
+                                                    (constraints.maxHeight -
+                                                        floatingNavSpace(
+                                                          context,
+                                                        )) *
+                                                    HomeScreenConstants
+                                                        .fourThoughtsHeightShare,
+                                              ),
+                                              const FourThoughtsPracticeSection(),
+                                            ],
+                                          ),
+                                        ),
+                                      if (Brand.featureRefuge)
+                                        const RefugeSection(),
+                                      if (Brand.featureVajrasattva)
+                                        const VajrasattvaSection(),
+                                    ],
+                                  ),
                                 )
                                 : null,
-                        verseOfDay: _buildVerseOfDaySection(),
+                        verseOfDay:
+                            Brand.featureHomeVerse
+                                ? _buildVerseOfDaySection()
+                                : null,
                         shortcuts:
                             Brand.featureHomePractices &&
                                     HomeShortcutsRow.hasShortcuts
@@ -455,8 +487,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                     const HomeFeedSliver(),
                     // Room below the last row, clear of the bottom navigation.
-                    const SliverToBoxAdapter(
-                      child: SizedBox(height: HomeScreenConstants.cardSpacing),
+                    SliverToBoxAdapter(
+                      child: SizedBox(
+                        height:
+                            HomeScreenConstants.cardSpacing +
+                            floatingNavSpace(context),
+                      ),
                     ),
                   ],
                 ),

@@ -25,6 +25,7 @@ import 'package:flutter_pecha/features/practice/presentation/widgets/chants/chan
 import 'package:flutter_pecha/features/practice/presentation/widgets/chants/space_chant_rows.dart';
 import 'package:flutter_pecha/features/recitation/data/models/recitation_model.dart';
 import 'package:flutter_pecha/features/recitation/presentation/widgets/recitation_list_skeleton.dart';
+import 'package:flutter_pecha/shared/widgets/appBottomNavBar/floating_bottom_nav_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:fpdart/fpdart.dart';
@@ -377,7 +378,10 @@ class _AllRecitationsScreenState extends ConsumerState<AllRecitationsScreen> {
         controller: _scrollController,
         physics: const AlwaysScrollableScrollPhysics(),
         // Room under the last row for the Chant book button.
-        padding: const EdgeInsets.only(top: 4, bottom: 96),
+        padding: EdgeInsets.only(
+          top: 4,
+          bottom: 96 + floatingNavSpace(context),
+        ),
         itemCount: items.length,
         itemBuilder: (context, index) => items[index],
       ),

@@ -10,6 +10,7 @@ import 'package:flutter_pecha/features/group_profile/domain/entities/group_pract
 import 'package:flutter_pecha/features/practice/data/datasource/space_chant_books_remote_datasource.dart';
 import 'package:flutter_pecha/features/practice/presentation/widgets/practice_space_cards.dart';
 import 'package:flutter_pecha/features/practice/presentation/widgets/space_filter_pills.dart';
+import 'package:flutter_pecha/shared/widgets/appBottomNavBar/floating_bottom_nav_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final _logger = AppLogger('SpaceAccumulationsSeeAll');
@@ -221,7 +222,12 @@ class _SpaceAccumulationsSeeAllScreenState
         return ListView.separated(
           controller: _scrollController,
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+          padding: EdgeInsets.fromLTRB(
+            16,
+            8,
+            16,
+            32 + floatingNavSpace(context),
+          ),
           itemCount: _practices.length + (showFooter ? 1 : 0),
           separatorBuilder: (_, _) => const SizedBox(height: 16),
           itemBuilder: (context, index) {

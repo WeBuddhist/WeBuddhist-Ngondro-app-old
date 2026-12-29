@@ -1,0 +1,18 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_pecha/core/extensions/context_ext.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_section.dart';
+import 'package:flutter_pecha/features/vajrasattva/presentation/providers/vajrasattva_count_provider.dart';
+import 'package:flutter_pecha/features/vajrasattva/presentation/widgets/vajrasattva_moon.dart';
+
+/// Vajrasattva on Home.
+class VajrasattvaSection extends StatelessWidget {
+  const VajrasattvaSection({super.key});
+
+  @override
+  Widget build(BuildContext context) => PracticeCountSection(
+    title: context.l10n.vajrasattva_title,
+    picture: (size) => VajrasattvaMoon(size: size),
+    provider: vajrasattvaCountProvider,
+    routeName: 'home-vajrasattva',
+  );
+}

@@ -12,6 +12,7 @@ import 'package:flutter_pecha/features/group_profile/domain/entities/group_profi
 import 'package:flutter_pecha/features/group_profile/presentation/utils/group_analytics.dart';
 import 'package:flutter_pecha/features/group_profile/presentation/widgets/group_profile_tab_skeleton.dart';
 import 'package:flutter_pecha/shared/utils/helper_functions.dart';
+import 'package:flutter_pecha/shared/widgets/appBottomNavBar/floating_bottom_nav_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -53,7 +54,7 @@ class MyGroupsScreen extends ConsumerWidget {
               avatarSize: 48,
             );
           }
-          return _buildGroupsList(groups, isDark);
+          return _buildGroupsList(context, groups, isDark);
         },
         // Groups joined a moment ago still show; with none, say why the
         // list could not be loaded, by the cause, and offer a retry.
@@ -64,15 +65,19 @@ class MyGroupsScreen extends ConsumerWidget {
                       error: error,
                       onRetry: () => ref.invalidate(myGroupsProvider),
                     )
-                    : _buildGroupsList(groups, isDark),
-        data: (_) => _buildGroupsList(groups, isDark),
+                    : _buildGroupsList(context, groups, isDark),
+        data: (_) => _buildGroupsList(context, groups, isDark),
       ),
     );
   }
 
-  Widget _buildGroupsList(List<GroupProfile> groups, bool isDark) {
+  Widget _buildGroupsList(
+    BuildContext context,
+    List<GroupProfile> groups,
+    bool isDark,
+  ) {
     return ListView.separated(
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + floatingNavSpace(context)),
       itemCount: groups.length,
       separatorBuilder: (_, __) => const SizedBox(height: 12),
       itemBuilder: (context, index) {

@@ -6178,18 +6178,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get four_thoughts_sound_off => 'Turn sound off';
 
   @override
-  String get four_thoughts_practice_title => 'Practise today';
-
-  @override
-  String four_thoughts_practice_subtitle(int minutes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      minutes,
-      locale: localeName,
-      other: '$minutes minutes',
-      one: '1 minute',
-    );
-    return 'Reflect on the four thoughts, about $_temp0.';
-  }
+  String get four_thoughts_practice_title => 'Reflect today 🙏';
 
   @override
   String get four_thoughts_practice_partway_title => 'Carry on when you can';
@@ -6258,12 +6247,6 @@ class AppLocalizationsNe extends AppLocalizations {
   }
 
   @override
-  String get four_thoughts_show_english => 'Show English';
-
-  @override
-  String get four_thoughts_show_tibetan => 'Show Tibetan';
-
-  @override
   String get four_thoughts_paused => 'Paused';
 
   @override
@@ -6309,4 +6292,302 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get four_thoughts_sign_in_to_keep =>
       'Sign in to keep your practice days';
+
+  @override
+  String get refuge_title => 'Refuge and prostrations';
+
+  @override
+  String get refuge_short_title => 'Refuge';
+
+  @override
+  String get refuge_not_started => 'Not started yet';
+
+  @override
+  String refuge_total(String total, String goal) {
+    return '$total / $goal';
+  }
+
+  @override
+  String refuge_today(String count) {
+    return '$count today';
+  }
+
+  @override
+  String get refuge_none_today => 'None yet today';
+
+  @override
+  String get refuge_add_by_hand => 'Add manually';
+
+  @override
+  String get refuge_edit_title => 'Edit count';
+
+  @override
+  String get refuge_edit_today => 'Today';
+
+  @override
+  String get refuge_edit_today_hint => 'The total changes with it.';
+
+  @override
+  String get refuge_edit_total => 'Total so far';
+
+  @override
+  String get refuge_so_far => 'How many have you done so far?';
+
+  @override
+  String get refuge_so_far_hint => 'Leave it at 0 if you are starting now.';
+
+  @override
+  String get refuge_goal => 'How many will you do in all?';
+
+  @override
+  String get refuge_goal_hint => 'Use the number your teacher gave you.';
+
+  @override
+  String get refuge_kept_on_phone => 'Your counts stay on this phone.';
+
+  @override
+  String get refuge_start => 'Start counting';
+
+  @override
+  String refuge_count_line(String total, String goal) {
+    return 'today, $total / $goal in all';
+  }
+
+  @override
+  String get refuge_tap_after_round => 'Tap after each round';
+
+  @override
+  String get refuge_tap_anywhere => 'Tap anywhere to count';
+
+  @override
+  String refuge_malas_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count malas done',
+      one: '1 mala done',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String refuge_count_one(String count) {
+    return 'Count one round. $count today';
+  }
+
+  @override
+  String get refuge_bell_at_mala => 'Bell at 108';
+
+  @override
+  String get hands_free => 'Hands-free';
+
+  @override
+  String get hands_free_intro =>
+      'Each round counts by itself. You don\'t need to touch the phone.';
+
+  @override
+  String get hands_free_sound => 'What you hear';
+
+  @override
+  String get hands_free_chanting => 'Chanting';
+
+  @override
+  String get hands_free_bell => 'Bell only';
+
+  @override
+  String get hands_free_chanting_soon =>
+      'Chanting comes when the recording is ready.';
+
+  @override
+  String get hands_free_recite => 'Recite';
+
+  @override
+  String get hands_free_recite_hint => 'Time for the prayer';
+
+  @override
+  String hands_free_seconds(int count) {
+    return '$count s';
+  }
+
+  @override
+  String hands_free_less_time(String part) {
+    return '$part: less time';
+  }
+
+  @override
+  String hands_free_more_time(String part) {
+    return '$part: more time';
+  }
+
+  @override
+  String get hands_free_stop_after => 'Stop after';
+
+  @override
+  String get hands_free_no_end => 'I stop it';
+
+  @override
+  String hands_free_all_take(String rounds, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$rounds rounds take about $count minutes',
+      one: '$rounds rounds take about 1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hands_free_one_takes(int count) {
+    return 'One round takes $count seconds';
+  }
+
+  @override
+  String get hands_free_start => 'Start';
+
+  @override
+  String get hands_free_start_now => 'Start now';
+
+  @override
+  String get hands_free_ready => 'Get ready';
+
+  @override
+  String get hands_free_ready_hint => 'Put the phone where you can hear it';
+
+  @override
+  String get hands_free_seconds_unit => 'seconds';
+
+  @override
+  String hands_free_next_part(String part, int count) {
+    return '$part in $count';
+  }
+
+  @override
+  String hands_free_next_round(int count) {
+    return 'Next round in $count';
+  }
+
+  @override
+  String hands_free_of(String count) {
+    return '/ $count';
+  }
+
+  @override
+  String get hands_free_rounds_unit => 'rounds';
+
+  @override
+  String get hands_free_rounds_done => 'rounds done';
+
+  @override
+  String get hands_free_paused_hint => 'The round goes on from here';
+
+  @override
+  String get hands_free_rounds_title => 'Rounds';
+
+  @override
+  String get hands_free_fewer_rounds => 'One round less';
+
+  @override
+  String get hands_free_more_rounds => 'One round more';
+
+  @override
+  String hands_free_total(String today, String total, String goal) {
+    return '$today today, $total / $goal in all';
+  }
+
+  @override
+  String get hands_free_rest => 'Rest for a moment';
+
+  @override
+  String hands_free_again(String count) {
+    return '$count more';
+  }
+
+  @override
+  String get hands_free_dedicate => 'Dedicate';
+
+  @override
+  String get refuge_hands_free_act => 'Prostrate';
+
+  @override
+  String get refuge_hands_free_act_hint => 'Time to bow down and stand up';
+
+  @override
+  String get refuge_hands_free_sound_hint =>
+      'A bell starts each round, and a click tells you to prostrate.';
+
+  @override
+  String get refuge_finish => 'Finish';
+
+  @override
+  String get refuge_add_subtitle =>
+      'For rounds you counted on a mala or away from your phone.';
+
+  @override
+  String get refuge_add_question => 'How many?';
+
+  @override
+  String refuge_new_total(String total, String goal) {
+    return 'New total: $total / $goal';
+  }
+
+  @override
+  String refuge_add_amount(String count) {
+    return 'Add $count';
+  }
+
+  @override
+  String get refuge_enter_number => 'Enter a number';
+
+  @override
+  String refuge_added(String count) {
+    return '$count added';
+  }
+
+  @override
+  String get refuge_today_label => 'today';
+
+  @override
+  String refuge_to_go(String count) {
+    return '$count to go';
+  }
+
+  @override
+  String get refuge_complete => 'Complete';
+
+  @override
+  String get refuge_keep_counting => 'Keep counting';
+
+  @override
+  String get vajrasattva_title => 'Vajrasattva';
+
+  @override
+  String get vajrasattva_so_far => 'How many long mantras so far?';
+
+  @override
+  String get vajrasattva_begin_mantra => 'Begin the mantra';
+
+  @override
+  String get vajrasattva_tap_after => 'Tap after each mantra';
+
+  @override
+  String vajrasattva_count_one(String count) {
+    return 'Count one mantra. $count today';
+  }
+
+  @override
+  String get vajrasattva_larger_text => 'Larger text';
+
+  @override
+  String get vajrasattva_add_subtitle =>
+      'For mantras counted on a mala, 108 a round.';
+
+  @override
+  String get vajrasattva_confess => 'Confess';
+
+  @override
+  String get vajrasattva_purified => 'Purified';
+
+  @override
+  String get vajrasattva_recite_short =>
+      'You and all beings become Vajrasattva. Recite a few times:';
 }

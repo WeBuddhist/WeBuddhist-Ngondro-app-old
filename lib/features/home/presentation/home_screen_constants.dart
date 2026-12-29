@@ -1,3 +1,4 @@
+import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter/material.dart';
 
 /// Constants used in the HomeScreen
@@ -23,8 +24,14 @@ class HomeScreenConstants {
   static const double cardSpacing = 16.0;
 
   /// The four thoughts card's share of the space between the app bar and the
-  /// tabs. What's left holds today's practice with its button.
-  static const double fourThoughtsHeightShare = 0.7;
+  /// tabs. What's left holds today's practice with its button, and the counts
+  /// of refuge and Vajrasattva.
+  static const double fourThoughtsHeightShare =
+      Brand.featureVajrasattva
+          ? 0.44
+          : Brand.featureRefuge
+          ? 0.62
+          : 0.68;
   static const double emptyStatePadding = 32.0;
   static const double errorIconSize = 48.0;
   static const double errorSpacing = 16.0;

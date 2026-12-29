@@ -35,6 +35,7 @@ void main() {
     WidgetTester tester, {
     bool settled = true,
     Widget? fourThoughts,
+    Widget? verseOfDay = const _VersePager(),
   }) async {
     container = ProviderContainer(
       overrides: [
@@ -54,7 +55,7 @@ void main() {
             body: SingleChildScrollView(
               child: HomeLeadSections(
                 fourThoughts: fourThoughts,
-                verseOfDay: const _VersePager(),
+                verseOfDay: verseOfDay,
                 shortcuts: const Text('Shortcuts'),
                 myPractices: const Text('My practices'),
                 myEvents: const Text('Events'),
@@ -211,6 +212,27 @@ void main() {
 
     await setLive(tester, _live);
     expect(order(tester, labels), expected);
+    expect(order(tester, ['Shortcuts', 'Live Events', 'Four thoughts']), [
+      'Four thoughts',
+      'Live Events',
+      'Shortcuts',
+    ]);
+  });
+
+  testWidgets('without the verse, nothing holds its place', (tester) async {
+    await pump(tester, settled: false, verseOfDay: null);
+    expect(find.byType(VerseOfDaySkeleton), findsNothing);
+    expect(tester.getTopLeft(find.text('Shortcuts')).dy, 0);
+  });
+
+  testWidgets('without the verse, the rest keeps its order', (tester) async {
+    await pump(
+      tester,
+      verseOfDay: null,
+      fourThoughts: const Text('Four thoughts'),
+    );
+    await setLive(tester, _live);
+    expect(find.byType(_VersePager), findsNothing);
     expect(order(tester, ['Shortcuts', 'Live Events', 'Four thoughts']), [
       'Four thoughts',
       'Live Events',

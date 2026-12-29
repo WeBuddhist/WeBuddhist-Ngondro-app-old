@@ -37,13 +37,15 @@ const int homeFeedShareAfter = 8;
 /// (no more pages, or nothing left to wait for). Until then they are held
 /// back, so they don't show at the end and then jump down as cards load.
 ///
-/// Without [showPoems] (a brand with poems off) there is no poems row.
+/// Without [showPoems] or [showShare] (a brand with them off) there is no such
+/// row.
 List<HomeFeedRow> buildHomeFeedRows(
   List<ConnectFeedItem> items, {
   required bool feedEnded,
   int poemsAfter = homeFeedPoemsAfter,
   int shareAfter = homeFeedShareAfter,
   bool showPoems = Brand.featurePoems,
+  bool showShare = Brand.featureHomeShare,
 }) {
   final rows = <HomeFeedRow>[];
   var poemsShown = false;
@@ -56,7 +58,7 @@ List<HomeFeedRow> buildHomeFeedRows(
       rows.add(const HomeFeedPoemsRow());
       poemsShown = true;
     }
-    if (count == shareAfter) {
+    if (showShare && count == shareAfter) {
       rows.add(const HomeFeedShareRow());
       shareShown = true;
     }
@@ -64,7 +66,7 @@ List<HomeFeedRow> buildHomeFeedRows(
 
   if (feedEnded) {
     if (showPoems && !poemsShown) rows.add(const HomeFeedPoemsRow());
-    if (!shareShown) rows.add(const HomeFeedShareRow());
+    if (showShare && !shareShown) rows.add(const HomeFeedShareRow());
   }
   return rows;
 }
