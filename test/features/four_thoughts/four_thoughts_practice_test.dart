@@ -110,17 +110,13 @@ void main() {
         button(i < 3 ? 'Next thought' : 'Dedicate your practice'),
       );
     }
-    expect(find.text(fourThoughtsDedication), findsOneWidget);
     expect(harness.recording.started, hasLength(4));
-    expect(harness.streak.asked, 0);
-
-    await tester.tap(button('Dedicate and finish'));
     await tester.pumpAndSettle();
+    expect(find.text(fourThoughtsShortDedication), findsOneWidget);
     expect(harness.streak.asked, 1);
     expect(find.text('You practised today'), findsOneWidget);
     expect(find.text('12'), findsOneWidget);
     expect(find.text('days in a row'), findsOneWidget);
-    expect(find.text('71'), findsOneWidget);
     // Monday to Sunday of this week.
     for (var day = 21; day <= 27; day++) {
       expect(find.text('$day'), findsOneWidget);
@@ -166,7 +162,7 @@ void main() {
     expect(button('Pause'), findsOneWidget);
     await tapAndWait(tester, find.text('Skip'));
     await tapAndWait(tester, find.text('Skip'));
-    expect(button('Dedicate and finish'), findsOneWidget);
+    expect(button('Done'), findsOneWidget);
     expect(harness.recording.status.value, RecordingStatus.stopped);
     expect(harness.bell.rung, 0);
   });
@@ -198,7 +194,7 @@ void main() {
         button(i < 3 ? 'Next thought' : 'Dedicate your practice'),
       );
     }
-    expect(button('Dedicate and finish'), findsOneWidget);
+    expect(button('Done'), findsOneWidget);
     expect(harness.recording.started, isEmpty);
     expect(harness.bell.rung, 0);
   });
@@ -295,22 +291,31 @@ void main() {
     expect(button('Begin'), findsOneWidget);
   });
 
-  testWidgets('left before the dedication, it goes on there', (tester) async {
+  testWidgets('left before the end, it ends there and counts', (tester) async {
+    harness.streak.stats = _stats;
     await harness.pump(tester);
     await begin(tester);
-    await reflectOnAll(tester);
-    await tester.binding.handlePopRoute();
+    for (var i = 0; i < 3; i++) {
+      await tapAndWait(tester, find.text('Skip'));
+    }
+    await letTimePass(tester);
+    await tester.tap(find.byTooltip('Leave'));
     await tester.pumpAndSettle();
     expect(find.text('You practised today'), findsNothing);
+
     await tapAndWait(tester, button('Continue'));
-    expect(button('Dedicate and finish'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.text(fourThoughtsShortDedication), findsOneWidget);
+    // Finished already: closing the app here loses nothing.
+    await harness.pump(tester);
+    expect(find.text('You practised today'), findsOneWidget);
+    expect(button('Reflect again'), findsOneWidget);
   });
 
   testWidgets('without an answer there are no numbers', (tester) async {
     await harness.pump(tester);
     await begin(tester);
     await reflectOnAll(tester);
-    await tester.tap(button('Dedicate and finish'));
     await tester.pumpAndSettle();
     expect(find.text('You practised today'), findsOneWidget);
     expect(find.text('days in a row'), findsNothing);
@@ -325,7 +330,6 @@ void main() {
     await harness.pump(tester, isGuest: true);
     await begin(tester);
     await reflectOnAll(tester);
-    await tester.tap(button('Dedicate and finish'));
     await tester.pumpAndSettle();
     expect(harness.streak.asked, 0);
     expect(find.text('days in a row'), findsNothing);
@@ -390,7 +394,6 @@ void main() {
     await tapAndWait(tester, find.byTooltip('Show thangka'));
     await tapAndWait(tester, find.byTooltip('Show verse'));
     await reflectOnAll(tester);
-    await tester.tap(button('Dedicate and finish'));
     await tester.pumpAndSettle();
     expect(find.text('days in a row'), findsOneWidget);
   });

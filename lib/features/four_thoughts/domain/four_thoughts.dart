@@ -106,9 +106,12 @@ const fourThoughts = [
 
 /// PLACEHOLDER TEXT like [fourThoughts], and kept out of the ARB files for the
 /// same reason.
+const fourThoughtsShortDedication =
+    'May the good of this practice reach every being.';
+
+/// PLACEHOLDER TEXT as well, for the counted practices.
 const fourThoughtsDedication =
-    'May the good of this practice reach every being. '
-    'May all be free from suffering.';
+    '$fourThoughtsShortDedication May all be free from suffering.';
 
 /// The index in [fourThoughts] for [date]'s calendar day: the next thought each
 /// day, the same one all day.

@@ -8,10 +8,8 @@ import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_t
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-enum _Stage { reflection, dedication, counted }
-
 /// The four thoughts as a guided practice: a recording for each thought,
-/// then dedicate it, and see the day counted. Opened again on the same day, it
+/// then the dedication with the day counted. Opened again on the same day, it
 /// goes on after the last thought done.
 class FourThoughtsScreen extends ConsumerStatefulWidget {
   const FourThoughtsScreen({
@@ -28,7 +26,7 @@ class FourThoughtsScreen extends ConsumerStatefulWidget {
 class _FourThoughtsScreenState extends ConsumerState<FourThoughtsScreen> {
   /// Thoughts done before the screen opened.
   late final int _done;
-  late _Stage _stage;
+  late bool _ended = _done >= fourThoughts.length;
 
   FourThoughtsPracticeNotifier get _practice =>
       ref.read(fourThoughtsPracticeProvider.notifier);
@@ -41,11 +39,19 @@ class _FourThoughtsScreenState extends ConsumerState<FourThoughtsScreen> {
             .read(fourThoughtsPracticeProvider)
             .at(ref.read(fourThoughtsClockProvider)())
             .done;
-    _stage =
-        _done < fourThoughts.length ? _Stage.reflection : _Stage.dedication;
+    // Left between the last thought and the end. After this frame: a provider
+    // can't change while the screen is being built.
+    if (_ended) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _practice.finish();
+      });
+    }
   }
 
-  void _show(_Stage stage) => setState(() => _stage = stage);
+  void _end() {
+    _practice.finish();
+    setState(() => _ended = true);
+  }
 
   /// Opened by a link, there is no page below to go back to.
   void _close() =>
@@ -57,25 +63,19 @@ class _FourThoughtsScreenState extends ConsumerState<FourThoughtsScreen> {
     final bell = ref.watch(fourThoughtsBellProvider);
 
     return Scaffold(
-      body: switch (_stage) {
-        _Stage.reflection => FourThoughtsReflection(
-          firstThought: _done,
-          recording: ref.watch(fourThoughtsRecordingProvider),
-          audio: ref.watch(fourThoughtsAudioProvider),
-          imageAsset: widget.imageAsset,
-          bell: bell,
-          onThoughtDone: _practice.setDone,
-          onFinished: () => _show(_Stage.dedication),
-          onLeave: _close,
-        ),
-        _Stage.dedication => FourThoughtsDedication(
-          onFinish: () {
-            _practice.finish();
-            _show(_Stage.counted);
-          },
-        ),
-        _Stage.counted => FourThoughtsCounted(onDone: _close),
-      },
+      body:
+          _ended
+              ? FourThoughtsEnding(onDone: _close)
+              : FourThoughtsReflection(
+                firstThought: _done,
+                recording: ref.watch(fourThoughtsRecordingProvider),
+                audio: ref.watch(fourThoughtsAudioProvider),
+                imageAsset: widget.imageAsset,
+                bell: bell,
+                onThoughtDone: _practice.setDone,
+                onFinished: _end,
+                onLeave: _close,
+              ),
     );
   }
 }

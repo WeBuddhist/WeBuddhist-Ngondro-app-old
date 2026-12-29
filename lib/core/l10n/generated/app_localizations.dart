@@ -10705,23 +10705,11 @@ abstract class AppLocalizations {
   /// **'Dedicate your practice'**
   String get four_thoughts_dedicate;
 
-  /// Four thoughts practice: button on the dedication page that ends the practice
-  ///
-  /// In en, this message translates to:
-  /// **'Dedicate and finish'**
-  String get four_thoughts_dedicate_finish;
-
   /// Four thoughts practice: beside the large number of days practised in a row, which is not in the text
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{day in a row} other{days in a row}}'**
   String four_thoughts_days_in_a_row(int count);
-
-  /// Four thoughts practice: beside the number of days practised in total, which is not in the text
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{day practised in total} other{days practised in total}}. This number never goes down.'**
-  String four_thoughts_days_total(int count);
 
   /// Four thoughts practice: button for guests at the end of the practice
   ///

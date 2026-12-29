@@ -3684,22 +3684,9 @@
   "@four_thoughts_dedicate": {
     "description": "Four thoughts practice: button after the last thought, and title of the dedication page"
   },
-  "four_thoughts_dedicate_finish": "Dedicate and finish",
-  "@four_thoughts_dedicate_finish": {
-    "description": "Four thoughts practice: button on the dedication page that ends the practice"
-  },
   "four_thoughts_days_in_a_row": "{count, plural, =1{day in a row} other{days in a row}}",
   "@four_thoughts_days_in_a_row": {
     "description": "Four thoughts practice: beside the large number of days practised in a row, which is not in the text",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "four_thoughts_days_total": "{count, plural, =1{day practised in total} other{days practised in total}}. This number never goes down.",
-  "@four_thoughts_days_total": {
-    "description": "Four thoughts practice: beside the number of days practised in total, which is not in the text",
     "placeholders": {
       "count": {
         "type": "int"

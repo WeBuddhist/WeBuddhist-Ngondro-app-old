@@ -12318,26 +12318,11 @@ class TolgeeAppLocalizations extends AppLocalizations {
   );
 
   @override
-  String get four_thoughts_dedicate_finish => TolgeeBridge.get(
-    localeName,
-    'four_thoughts_dedicate_finish',
-    () => _fallback.four_thoughts_dedicate_finish,
-  );
-
-  @override
   String four_thoughts_days_in_a_row(int count) => TolgeeBridge.format(
     localeName,
     'four_thoughts_days_in_a_row',
     <String, Object>{'count': count},
     () => _fallback.four_thoughts_days_in_a_row(count),
-  );
-
-  @override
-  String four_thoughts_days_total(int count) => TolgeeBridge.format(
-    localeName,
-    'four_thoughts_days_total',
-    <String, Object>{'count': count},
-    () => _fallback.four_thoughts_days_total(count),
   );
 
   @override

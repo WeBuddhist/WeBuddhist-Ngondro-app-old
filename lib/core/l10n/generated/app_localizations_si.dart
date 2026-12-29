@@ -6233,9 +6233,6 @@ class AppLocalizationsSi extends AppLocalizations {
   String get four_thoughts_dedicate => 'Dedicate your practice';
 
   @override
-  String get four_thoughts_dedicate_finish => 'Dedicate and finish';
-
-  @override
   String four_thoughts_days_in_a_row(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -6244,17 +6241,6 @@ class AppLocalizationsSi extends AppLocalizations {
       one: 'day in a row',
     );
     return '$_temp0';
-  }
-
-  @override
-  String four_thoughts_days_total(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'days practised in total',
-      one: 'day practised in total',
-    );
-    return '$_temp0. This number never goes down.';
   }
 
   @override
