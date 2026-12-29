@@ -27,6 +27,9 @@ final _audioHandlerStateProvider = FutureProvider<AudioHandler?>((ref) async {
       config: const AudioServiceConfig(
         androidNotificationChannelId: 'org.pecha.app.channel.audio',
         androidNotificationChannelName: 'Audio Playback',
+        // The plugin's default, ic_launcher, isn't in this app. Android closes an
+        // app that shows a notification without an icon.
+        androidNotificationIcon: 'drawable/ic_notification',
         androidStopForegroundOnPause: false,
       ),
     ).timeout(
@@ -49,8 +52,9 @@ final _audioHandlerStateProvider = FutureProvider<AudioHandler?>((ref) async {
 });
 
 /// Internal state provider for NotificationService initialization
-final _notificationServiceStateProvider =
-    FutureProvider<NotificationService?>((ref) async {
+final _notificationServiceStateProvider = FutureProvider<NotificationService?>((
+  ref,
+) async {
   try {
     _log.info('Initializing NotificationService...');
     final service = NotificationService();

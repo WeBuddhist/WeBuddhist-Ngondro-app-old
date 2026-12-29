@@ -1,17 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
+import 'package:flutter_pecha/core/theme/app_colors.dart';
 import 'package:flutter_pecha/features/practice_count/domain/practice_count.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/hands_free/hands_free_practice.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/hands_free/hands_free_setup.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/practice_counting.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/practice_entry.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/providers/practice_count_notifier.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_forms.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_two_texts.dart';
+import 'package:flutter_pecha/features/refuge/domain/refuge_prayer.dart';
 import 'package:flutter_pecha/features/refuge/presentation/providers/refuge_count_provider.dart';
 import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_counting.dart';
 import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_ending.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-enum _Stage { counting, wholeImage, addByHand, edit, ending }
+enum _Stage { counting, wholeImage, handsFree, addByHand, edit, ending }
 
 /// Refuge and prostrations: one tap for each round of the prayer said with a
 /// prostration. The first time, it asks where to begin.
@@ -102,8 +107,28 @@ class _RefugeScreenState extends ConsumerState<RefugeScreen>
       onRound: countOne,
       onUndo: counter.undo,
       onAddByHand: () => _show(_Stage.addByHand),
+      onHandsFree: () => _show(_Stage.handsFree),
       onFinish: () => _finish(count),
       onLeave: close,
+    ),
+    _Stage.handsFree => HandsFreePractice(
+      title: context.l10n.refuge_short_title,
+      count: count,
+      counter: counter,
+      words: HandsFreeWords(
+        act: context.l10n.refuge_hands_free_act,
+        actHint: context.l10n.refuge_hands_free_act_hint,
+        soundHint: context.l10n.refuge_hands_free_sound_hint,
+      ),
+      text: PracticeTwoTexts(
+        tibetan: refugePrayer.join('\n'),
+        tibetanSize: 19,
+        other: refugePrayerMeaning,
+        otherSize: 16,
+        color: AppColors.surfaceWhite,
+      ),
+      onClose: () => _show(_Stage.counting),
+      onFinish: () => _finish(count),
     ),
     _Stage.addByHand => PracticeAddByHand(
       count: count,

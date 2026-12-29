@@ -18,6 +18,7 @@ import 'package:flutter_pecha/features/auth/presentation/widgets/apple_button_co
 import 'package:flutter_pecha/features/auth/presentation/widgets/login_form_widgets.dart';
 import 'package:flutter_pecha/features/more/domain/entities/user_stats.dart';
 import 'package:flutter_pecha/shared/utils/helper_functions.dart';
+import 'package:flutter_pecha/shared/widgets/appBottomNavBar/floating_bottom_nav_bar.dart';
 import 'package:flutter_pecha/shared/widgets/main_tab_app_bar.dart';
 import 'package:flutter_pecha/features/more/presentation/providers/use_case_providers.dart';
 import 'package:flutter_pecha/features/more/presentation/providers/user_stats_provider.dart';
@@ -167,7 +168,7 @@ class _LoggedInProfileState extends ConsumerState<_LoggedInProfile>
                         context.push(AppRoutes.myPrayerRequests);
                       },
                     ),
-                  const SizedBox(height: 32),
+                  SizedBox(height: 32 + floatingNavSpace(context)),
                 ],
               ),
             ),
@@ -201,15 +202,18 @@ class _GuestView extends ConsumerWidget {
 
     final localizations = AppLocalizations.of(context)!;
 
+    final navSpace = floatingNavSpace(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         return SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
+          padding: EdgeInsets.fromLTRB(32, 24, 32, 24 + navSpace),
           child: ConstrainedBox(
             // Keeps the column vertically centred when it fits, and lets it
             // scroll instead of overflowing on short screens or at large text
             // scales, where three sign-in buttons no longer fit.
-            constraints: BoxConstraints(minHeight: constraints.maxHeight - 48),
+            constraints: BoxConstraints(
+              minHeight: constraints.maxHeight - 48 - navSpace,
+            ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

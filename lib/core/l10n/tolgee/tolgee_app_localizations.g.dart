@@ -12548,6 +12548,265 @@ class TolgeeAppLocalizations extends AppLocalizations {
   );
 
   @override
+  String get hands_free =>
+      TolgeeBridge.get(localeName, 'hands_free', () => _fallback.hands_free);
+
+  @override
+  String get hands_free_intro => TolgeeBridge.get(
+    localeName,
+    'hands_free_intro',
+    () => _fallback.hands_free_intro,
+  );
+
+  @override
+  String get hands_free_sound => TolgeeBridge.get(
+    localeName,
+    'hands_free_sound',
+    () => _fallback.hands_free_sound,
+  );
+
+  @override
+  String get hands_free_chanting => TolgeeBridge.get(
+    localeName,
+    'hands_free_chanting',
+    () => _fallback.hands_free_chanting,
+  );
+
+  @override
+  String get hands_free_bell => TolgeeBridge.get(
+    localeName,
+    'hands_free_bell',
+    () => _fallback.hands_free_bell,
+  );
+
+  @override
+  String get hands_free_chanting_soon => TolgeeBridge.get(
+    localeName,
+    'hands_free_chanting_soon',
+    () => _fallback.hands_free_chanting_soon,
+  );
+
+  @override
+  String get hands_free_recite => TolgeeBridge.get(
+    localeName,
+    'hands_free_recite',
+    () => _fallback.hands_free_recite,
+  );
+
+  @override
+  String get hands_free_recite_hint => TolgeeBridge.get(
+    localeName,
+    'hands_free_recite_hint',
+    () => _fallback.hands_free_recite_hint,
+  );
+
+  @override
+  String hands_free_seconds(int count) => TolgeeBridge.format(
+    localeName,
+    'hands_free_seconds',
+    <String, Object>{'count': count},
+    () => _fallback.hands_free_seconds(count),
+  );
+
+  @override
+  String hands_free_less_time(String part) => TolgeeBridge.format(
+    localeName,
+    'hands_free_less_time',
+    <String, Object>{'part': part},
+    () => _fallback.hands_free_less_time(part),
+  );
+
+  @override
+  String hands_free_more_time(String part) => TolgeeBridge.format(
+    localeName,
+    'hands_free_more_time',
+    <String, Object>{'part': part},
+    () => _fallback.hands_free_more_time(part),
+  );
+
+  @override
+  String get hands_free_stop_after => TolgeeBridge.get(
+    localeName,
+    'hands_free_stop_after',
+    () => _fallback.hands_free_stop_after,
+  );
+
+  @override
+  String get hands_free_no_end => TolgeeBridge.get(
+    localeName,
+    'hands_free_no_end',
+    () => _fallback.hands_free_no_end,
+  );
+
+  @override
+  String hands_free_all_take(String rounds, int count) => TolgeeBridge.format(
+    localeName,
+    'hands_free_all_take',
+    <String, Object>{'rounds': rounds, 'count': count},
+    () => _fallback.hands_free_all_take(rounds, count),
+  );
+
+  @override
+  String hands_free_one_takes(int count) => TolgeeBridge.format(
+    localeName,
+    'hands_free_one_takes',
+    <String, Object>{'count': count},
+    () => _fallback.hands_free_one_takes(count),
+  );
+
+  @override
+  String get hands_free_start => TolgeeBridge.get(
+    localeName,
+    'hands_free_start',
+    () => _fallback.hands_free_start,
+  );
+
+  @override
+  String get hands_free_start_now => TolgeeBridge.get(
+    localeName,
+    'hands_free_start_now',
+    () => _fallback.hands_free_start_now,
+  );
+
+  @override
+  String get hands_free_ready => TolgeeBridge.get(
+    localeName,
+    'hands_free_ready',
+    () => _fallback.hands_free_ready,
+  );
+
+  @override
+  String get hands_free_ready_hint => TolgeeBridge.get(
+    localeName,
+    'hands_free_ready_hint',
+    () => _fallback.hands_free_ready_hint,
+  );
+
+  @override
+  String get hands_free_seconds_unit => TolgeeBridge.get(
+    localeName,
+    'hands_free_seconds_unit',
+    () => _fallback.hands_free_seconds_unit,
+  );
+
+  @override
+  String hands_free_next_part(String part, int count) => TolgeeBridge.format(
+    localeName,
+    'hands_free_next_part',
+    <String, Object>{'part': part, 'count': count},
+    () => _fallback.hands_free_next_part(part, count),
+  );
+
+  @override
+  String hands_free_next_round(int count) => TolgeeBridge.format(
+    localeName,
+    'hands_free_next_round',
+    <String, Object>{'count': count},
+    () => _fallback.hands_free_next_round(count),
+  );
+
+  @override
+  String hands_free_of(String count) => TolgeeBridge.format(
+    localeName,
+    'hands_free_of',
+    <String, Object>{'count': count},
+    () => _fallback.hands_free_of(count),
+  );
+
+  @override
+  String get hands_free_rounds_unit => TolgeeBridge.get(
+    localeName,
+    'hands_free_rounds_unit',
+    () => _fallback.hands_free_rounds_unit,
+  );
+
+  @override
+  String get hands_free_rounds_done => TolgeeBridge.get(
+    localeName,
+    'hands_free_rounds_done',
+    () => _fallback.hands_free_rounds_done,
+  );
+
+  @override
+  String get hands_free_paused_hint => TolgeeBridge.get(
+    localeName,
+    'hands_free_paused_hint',
+    () => _fallback.hands_free_paused_hint,
+  );
+
+  @override
+  String get hands_free_rounds_title => TolgeeBridge.get(
+    localeName,
+    'hands_free_rounds_title',
+    () => _fallback.hands_free_rounds_title,
+  );
+
+  @override
+  String get hands_free_fewer_rounds => TolgeeBridge.get(
+    localeName,
+    'hands_free_fewer_rounds',
+    () => _fallback.hands_free_fewer_rounds,
+  );
+
+  @override
+  String get hands_free_more_rounds => TolgeeBridge.get(
+    localeName,
+    'hands_free_more_rounds',
+    () => _fallback.hands_free_more_rounds,
+  );
+
+  @override
+  String hands_free_total(String today, String total, String goal) =>
+      TolgeeBridge.format(localeName, 'hands_free_total', <String, Object>{
+        'today': today,
+        'total': total,
+        'goal': goal,
+      }, () => _fallback.hands_free_total(today, total, goal));
+
+  @override
+  String get hands_free_rest => TolgeeBridge.get(
+    localeName,
+    'hands_free_rest',
+    () => _fallback.hands_free_rest,
+  );
+
+  @override
+  String hands_free_again(String count) => TolgeeBridge.format(
+    localeName,
+    'hands_free_again',
+    <String, Object>{'count': count},
+    () => _fallback.hands_free_again(count),
+  );
+
+  @override
+  String get hands_free_dedicate => TolgeeBridge.get(
+    localeName,
+    'hands_free_dedicate',
+    () => _fallback.hands_free_dedicate,
+  );
+
+  @override
+  String get refuge_hands_free_act => TolgeeBridge.get(
+    localeName,
+    'refuge_hands_free_act',
+    () => _fallback.refuge_hands_free_act,
+  );
+
+  @override
+  String get refuge_hands_free_act_hint => TolgeeBridge.get(
+    localeName,
+    'refuge_hands_free_act_hint',
+    () => _fallback.refuge_hands_free_act_hint,
+  );
+
+  @override
+  String get refuge_hands_free_sound_hint => TolgeeBridge.get(
+    localeName,
+    'refuge_hands_free_sound_hint',
+    () => _fallback.refuge_hands_free_sound_hint,
+  );
+
+  @override
   String get refuge_finish => TolgeeBridge.get(
     localeName,
     'refuge_finish',

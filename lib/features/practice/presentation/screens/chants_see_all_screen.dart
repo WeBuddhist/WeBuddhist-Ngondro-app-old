@@ -15,6 +15,7 @@ import 'package:flutter_pecha/features/practice/presentation/widgets/chants/chan
 import 'package:flutter_pecha/features/practice/presentation/widgets/chants/chant_section_header.dart';
 import 'package:flutter_pecha/features/practice/presentation/widgets/chants/space_chant_rows.dart';
 import 'package:flutter_pecha/features/recitation/presentation/widgets/recitation_list_skeleton.dart';
+import 'package:flutter_pecha/shared/widgets/appBottomNavBar/floating_bottom_nav_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// See all for single chants, with the Your spaces / Other spaces pills.
@@ -306,7 +307,7 @@ class _ChantsSeeAllScreenState extends ConsumerState<ChantsSeeAllScreen> {
   Widget _empty(String message, {Widget? notice}) {
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 96),
+      padding: EdgeInsets.fromLTRB(20, 8, 20, 96 + floatingNavSpace(context)),
       children: [
         if (notice != null) notice,
         const SizedBox(height: 120),
@@ -324,7 +325,7 @@ class _ChantsSeeAllScreenState extends ConsumerState<ChantsSeeAllScreen> {
     return ListView.builder(
       controller: _scrollController,
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 96),
+      padding: EdgeInsets.fromLTRB(20, 8, 20, 96 + floatingNavSpace(context)),
       itemCount: itemCount,
       itemBuilder:
           (context, index) => Padding(

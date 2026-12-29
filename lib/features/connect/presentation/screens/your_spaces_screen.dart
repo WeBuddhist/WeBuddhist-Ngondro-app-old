@@ -9,6 +9,7 @@ import 'package:flutter_pecha/features/connect/presentation/widgets/connect_unre
 import 'package:flutter_pecha/features/connect/presentation/widgets/group_search_result_card.dart';
 import 'package:flutter_pecha/features/space_create/presentation/screens/create_space_screen.dart';
 import 'package:flutter_pecha/features/space_create/presentation/utils/space_admin_analytics.dart';
+import 'package:flutter_pecha/shared/widgets/appBottomNavBar/floating_bottom_nav_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The member's spaces, most recently opened first, to switch which one the
@@ -162,6 +163,7 @@ class _YourSpacesScreenState extends ConsumerState<YourSpacesScreen> {
                 onTap: () => ConnectSpaceSearchField.openSearch(context),
               ),
             ],
+            SizedBox(height: floatingNavSpace(context)),
           ],
         ),
       ),

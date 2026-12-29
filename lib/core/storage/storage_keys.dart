@@ -277,6 +277,9 @@ class StorageKeys {
   /// The same for the long mantras of Vajrasattva.
   static const String vajrasattvaCount = 'vajrasattva_count';
 
+  /// JSON of how rounds count by themselves: the time for one, and when to stop.
+  static const String handsFree = 'hands_free';
+
   /// Space the Connect tab last showed, by group id.
   static const String connectLastSpaceId = 'connect_last_space_id';
 

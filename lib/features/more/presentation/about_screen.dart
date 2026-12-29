@@ -4,6 +4,7 @@ import 'package:flutter_pecha/core/brand/brand_logo.dart';
 import 'package:flutter_pecha/core/constants/app_assets.dart';
 import 'package:flutter_pecha/core/l10n/generated/app_localizations.dart';
 import 'package:flutter_pecha/core/theme/app_colors.dart';
+import 'package:flutter_pecha/shared/widgets/appBottomNavBar/floating_bottom_nav_bar.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:go_router/go_router.dart';
 
@@ -69,7 +70,9 @@ class AboutScreen extends StatelessWidget {
         centerTitle: true,
       ),
       body: SafeArea(
+        bottom: !Brand.featureFloatingNav,
         child: SingleChildScrollView(
+          padding: EdgeInsets.only(bottom: floatingNavSpace(context)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -106,9 +109,7 @@ class AboutScreen extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       child: Column(
         children: [
-          Center(
-            child: const BrandLogo(width: 96, height: 96),
-          ),
+          Center(child: const BrandLogo(width: 96, height: 96)),
           const SizedBox(height: 16),
           Center(
             child: Text(

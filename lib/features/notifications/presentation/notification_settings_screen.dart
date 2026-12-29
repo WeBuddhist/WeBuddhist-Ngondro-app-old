@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter_pecha/core/constants/app_assets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
 import 'package:flutter_pecha/core/theme/app_colors.dart';
 import 'package:flutter_pecha/shared/utils/helper_functions.dart';
+import 'package:flutter_pecha/shared/widgets/appBottomNavBar/floating_bottom_nav_bar.dart';
 import 'package:flutter_pecha/shared/widgets/app_toggle_switch.dart';
 import 'package:flutter_pecha/features/auth/presentation/providers/state_providers.dart';
 import 'package:flutter_pecha/features/notifications/data/channels/notification_channels.dart';
@@ -182,8 +184,9 @@ class _NotificationSettingsScreenState
           state.isLoading
               ? const Center(child: CircularProgressIndicator())
               : SafeArea(
+                bottom: !Brand.featureFloatingNav,
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                  padding: EdgeInsets.fromLTRB(16, 8, 16, 24 + floatingNavSpace(context)),
                   // Not a lazy ListView: the Connect section must stay mounted
                   // while scrolled away, or its preferences reload on return.
                   child: Column(

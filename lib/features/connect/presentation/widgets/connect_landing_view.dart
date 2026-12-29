@@ -11,6 +11,7 @@ import 'package:flutter_pecha/features/connect/presentation/screens/group_search
 import 'package:flutter_pecha/features/connect/presentation/widgets/connect_discover_spaces.dart';
 import 'package:flutter_pecha/features/space_create/presentation/screens/create_space_screen.dart';
 import 'package:flutter_pecha/features/space_create/presentation/utils/space_admin_analytics.dart';
+import 'package:flutter_pecha/shared/widgets/appBottomNavBar/floating_bottom_nav_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Connect for someone with no spaces: a hero with the space search, then
@@ -85,7 +86,9 @@ class _ConnectLandingViewState extends ConsumerState<ConnectLandingView> {
                   const SliverToBoxAdapter(child: ConnectLookingForHeader()),
                   ...buildDiscoverSpaceSlivers(context, state, notifier),
                 ],
-                const SliverToBoxAdapter(child: SizedBox(height: 24)),
+                SliverToBoxAdapter(
+                  child: SizedBox(height: 24 + floatingNavSpace(context)),
+                ),
               ],
             ),
           ),

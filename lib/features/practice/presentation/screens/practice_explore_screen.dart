@@ -21,6 +21,7 @@ import 'package:flutter_pecha/features/practice/presentation/widgets/practice_se
 import 'package:flutter_pecha/features/practice/presentation/widgets/practice_shortcut_buttons.dart';
 import 'package:flutter_pecha/features/practice/presentation/widgets/practice_spaces_section.dart';
 import 'package:flutter_pecha/features/practice/presentation/widgets/practice_start_routine_pill.dart';
+import 'package:flutter_pecha/shared/widgets/appBottomNavBar/floating_bottom_nav_bar.dart';
 import 'package:flutter_pecha/shared/widgets/main_tab_app_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -127,7 +128,9 @@ class _PracticeExploreScreenState extends ConsumerState<PracticeExploreScreen> {
           slivers: [
             for (final child in _sections(context))
               SliverToBoxAdapter(child: child),
-            const SliverToBoxAdapter(child: SizedBox(height: 32)),
+            SliverToBoxAdapter(
+              child: SizedBox(height: 32 + floatingNavSpace(context)),
+            ),
           ],
         ),
       ),

@@ -273,6 +273,12 @@ abstract final class Brand {
     defaultValue: true,
   );
 
+  /// The tabs float above the bottom edge in a frosted pill. Off, the bar is
+  /// attached to it. Made for Ngondro, so off unless a brand turns it on.
+  static const bool featureFloatingNav = bool.fromEnvironment(
+    'BRAND_FEATURE_FLOATING_NAV',
+  );
+
   static bool isEnabled(BrandFeature feature) => switch (feature) {
     BrandFeature.connect => featureConnect,
     BrandFeature.spaces => featureSpaces,
@@ -292,6 +298,7 @@ abstract final class Brand {
     BrandFeature.homePractices => featureHomePractices,
     BrandFeature.homeVerse => featureHomeVerse,
     BrandFeature.homeShare => featureHomeShare,
+    BrandFeature.floatingNav => featureFloatingNav,
   };
 
   /// Every setting by its key, as compiled into this build. Tests compare it
@@ -346,6 +353,7 @@ abstract final class Brand {
     'BRAND_FEATURE_HOME_PRACTICES': featureHomePractices,
     'BRAND_FEATURE_HOME_VERSE': featureHomeVerse,
     'BRAND_FEATURE_HOME_SHARE': featureHomeShare,
+    'BRAND_FEATURE_FLOATING_NAV': featureFloatingNav,
   };
 }
 
@@ -371,4 +379,5 @@ enum BrandFeature {
   homePractices,
   homeVerse,
   homeShare,
+  floatingNav,
 }

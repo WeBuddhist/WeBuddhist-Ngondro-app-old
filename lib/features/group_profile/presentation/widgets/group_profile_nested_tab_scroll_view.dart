@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_pecha/shared/widgets/appBottomNavBar/floating_bottom_nav_bar.dart';
 
 /// Scroll view body for a [NestedScrollView] tab, coordinating with the
 /// pinned header via overlap injection.
@@ -37,6 +38,9 @@ class GroupProfileNestedTabScrollView extends StatelessWidget {
               handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
             ),
             ...slivers,
+            SliverToBoxAdapter(
+              child: SizedBox(height: floatingNavSpace(context)),
+            ),
           ],
         );
       },

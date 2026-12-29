@@ -42,6 +42,7 @@ import 'package:flutter_pecha/features/onboarding/presentation/providers/user_tr
 import 'package:flutter_pecha/features/plans/data/utils/plan_utils.dart';
 import 'package:flutter_pecha/features/plans/presentation/providers/user_plans_provider.dart';
 import 'package:flutter_pecha/features/practice/presentation/providers/routine_provider.dart';
+import 'package:flutter_pecha/shared/widgets/appBottomNavBar/floating_bottom_nav_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:logging/logging.dart';
@@ -434,7 +435,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                             children: [
                                               FourThoughtsCard(
                                                 height:
-                                                    constraints.maxHeight *
+                                                    (constraints.maxHeight -
+                                                        floatingNavSpace(
+                                                          context,
+                                                        )) *
                                                     HomeScreenConstants
                                                         .fourThoughtsHeightShare,
                                               ),
@@ -483,8 +487,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                     const HomeFeedSliver(),
                     // Room below the last row, clear of the bottom navigation.
-                    const SliverToBoxAdapter(
-                      child: SizedBox(height: HomeScreenConstants.cardSpacing),
+                    SliverToBoxAdapter(
+                      child: SizedBox(
+                        height:
+                            HomeScreenConstants.cardSpacing +
+                            floatingNavSpace(context),
+                      ),
                     ),
                   ],
                 ),
