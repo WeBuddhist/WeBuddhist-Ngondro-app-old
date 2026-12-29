@@ -10597,18 +10597,6 @@ abstract class AppLocalizations {
   /// **'Thangka painting'**
   String get four_thoughts_image_label;
 
-  /// Four thoughts: name of the crossed-out speaker button that starts the quiet music
-  ///
-  /// In en, this message translates to:
-  /// **'Turn sound on'**
-  String get four_thoughts_sound_on;
-
-  /// Four thoughts: name of the speaker button that stops the quiet music
-  ///
-  /// In en, this message translates to:
-  /// **'Turn sound off'**
-  String get four_thoughts_sound_off;
-
   /// Four thoughts practice: title of the practice section under the card, before today's practice is done
   ///
   /// In en, this message translates to:
@@ -10657,31 +10645,7 @@ abstract class AppLocalizations {
   /// **'Reflect again'**
   String get four_thoughts_practice_again;
 
-  /// Four thoughts practice: title of the page where people choose the time
-  ///
-  /// In en, this message translates to:
-  /// **'How long for each thought?'**
-  String get four_thoughts_time_title;
-
-  /// Four thoughts practice: line under the title where people choose the time
-  ///
-  /// In en, this message translates to:
-  /// **'A bell sounds when the time is up, so you can close your eyes.'**
-  String get four_thoughts_time_subtitle;
-
-  /// Four thoughts practice: a choice of time for each thought
-  ///
-  /// In en, this message translates to:
-  /// **'{minutes, plural, =1{1 minute} other{{minutes} minutes}}'**
-  String four_thoughts_time_minutes(int minutes);
-
-  /// Four thoughts practice: beside a choice of time: how long the four thoughts take together
-  ///
-  /// In en, this message translates to:
-  /// **'{minutes, plural, =1{1 minute} other{{minutes} minutes}} in all'**
-  String four_thoughts_time_total(int minutes);
-
-  /// Four thoughts practice: button on Home that opens the practice, and the one that starts the first thought
+  /// Four thoughts practice: button on Home that opens the practice and starts the first thought
   ///
   /// In en, this message translates to:
   /// **'Begin'**
@@ -10699,31 +10663,37 @@ abstract class AppLocalizations {
   /// **'Thought {number} of 4'**
   String four_thoughts_position(int number);
 
-  /// Four thoughts practice: line above the Resume button while the time is stopped
+  /// Four thoughts practice: line above the Resume button while the recording is stopped
   ///
   /// In en, this message translates to:
   /// **'Paused'**
   String get four_thoughts_paused;
 
-  /// Four thoughts practice: line above the Next thought button once the time is up
+  /// Four thoughts practice: line above the Next thought button once the recording has ended
   ///
   /// In en, this message translates to:
   /// **'Stay as long as you like.'**
   String get four_thoughts_stay;
 
-  /// Four thoughts practice: button that stops the time
+  /// Four thoughts practice: button that stops the recording
   ///
   /// In en, this message translates to:
   /// **'Pause'**
   String get four_thoughts_pause;
 
-  /// Four thoughts practice: button that lets the time go on
+  /// Four thoughts practice: button that lets the recording go on
   ///
   /// In en, this message translates to:
   /// **'Resume'**
   String get four_thoughts_resume;
 
-  /// Four thoughts practice: button that goes to the next thought once the time is up
+  /// Four thoughts practice: button that goes on to the next thought before its recording has ended
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get four_thoughts_skip;
+
+  /// Four thoughts practice: button that goes to the next thought once the recording has ended
   ///
   /// In en, this message translates to:
   /// **'Next thought'**

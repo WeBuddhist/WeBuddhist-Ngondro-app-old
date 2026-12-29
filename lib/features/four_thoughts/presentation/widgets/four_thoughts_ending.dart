@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/constants/app_assets.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
-import 'package:flutter_pecha/core/theme/app_colors.dart';
 import 'package:flutter_pecha/core/theme/font_config.dart';
 import 'package:flutter_pecha/features/auth/presentation/providers/state_providers.dart';
 import 'package:flutter_pecha/features/auth/presentation/widgets/login_drawer.dart';
 import 'package:flutter_pecha/features/four_thoughts/domain/four_thoughts.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/providers/four_thoughts_practice_provider.dart';
-import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_image.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_page.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
 import 'package:flutter_pecha/features/more/domain/entities/user_stats.dart';
@@ -22,8 +20,9 @@ class FourThoughtsDedication extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final colors = FourThoughtsColors.of(context);
     return FourThoughtsPage(
-      color: fourThoughtsMaroon,
+      color: colors.ground,
       footer: FourThoughtsButton(
         label: l10n.four_thoughts_dedicate_finish,
         onPressed: onFinish,
@@ -37,10 +36,10 @@ class FourThoughtsDedication extends StatelessWidget {
             child: Text(
               l10n.four_thoughts_dedicate,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
-                color: fourThoughtsSecondaryText,
+                color: colors.softText,
               ),
             ),
           ),
@@ -53,7 +52,7 @@ class FourThoughtsDedication extends StatelessWidget {
               fontFamily: AppFontConfig.getFontFamily('en', FontType.content),
               fontSize: 28,
               height: 1.3,
-              color: AppColors.surfaceWhite,
+              color: colors.text,
             ),
           ),
         ],
@@ -72,11 +71,12 @@ class FourThoughtsCounted extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final colors = FourThoughtsColors.of(context);
     final isGuest = ref.watch(authProvider.select((auth) => auth.isGuest));
     final stats = ref.watch(fourThoughtsStreakProvider).valueOrNull;
 
     return FourThoughtsPage(
-      color: fourThoughtsMaroon,
+      color: colors.ground,
       alignment: Alignment.topCenter,
       footer: FourThoughtsButton(label: l10n.done, onPressed: onDone),
       child: Column(
@@ -86,16 +86,17 @@ class FourThoughtsCounted extends ConsumerWidget {
             header: true,
             child: Text(
               l10n.four_thoughts_practice_done_title,
-              style: fourThoughtsTitleStyle(context, size: 36),
+              style: fourThoughtsTitleStyle(
+                context,
+                size: 36,
+                color: colors.text,
+              ),
             ),
           ),
           const SizedBox(height: 8),
           Text(
             l10n.four_thoughts_practice_done_subtitle,
-            style: const TextStyle(
-              fontSize: 16,
-              color: fourThoughtsSecondaryText,
-            ),
+            style: TextStyle(fontSize: 16, color: colors.softText),
           ),
           const SizedBox(height: 48),
           if (stats != null)
@@ -124,12 +125,13 @@ class _Streak extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final colors = FourThoughtsColors.of(context);
     final days = stats.streak.current;
     final total = stats.activeDays;
-    const label = TextStyle(
+    final label = TextStyle(
       fontSize: 18,
       fontWeight: FontWeight.w600,
-      color: AppColors.surfaceWhite,
+      color: colors.text,
     );
 
     return Column(
@@ -145,7 +147,11 @@ class _Streak extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                   child: Text(
                     '$days',
-                    style: fourThoughtsTitleStyle(context, size: 96),
+                    style: fourThoughtsTitleStyle(
+                      context,
+                      size: 96,
+                      color: colors.text,
+                    ),
                   ),
                 ),
               ),
@@ -163,7 +169,7 @@ class _Streak extends StatelessWidget {
         // Older servers don't send it.
         if (total > 0) ...[
           const SizedBox(height: 28),
-          const Divider(height: 1, color: fourThoughtsTrack),
+          Divider(height: 1, color: colors.track),
           const SizedBox(height: 20),
           MergeSemantics(
             child: Row(
@@ -172,15 +178,16 @@ class _Streak extends StatelessWidget {
               children: [
                 Text(
                   '$total',
-                  style: fourThoughtsTitleStyle(context, size: 36),
+                  style: fourThoughtsTitleStyle(
+                    context,
+                    size: 36,
+                    color: colors.text,
+                  ),
                 ),
                 Expanded(
                   child: Text(
                     l10n.four_thoughts_days_total(total),
-                    style: const TextStyle(
-                      fontSize: 16,
-                      color: AppColors.surfaceWhite,
-                    ),
+                    style: TextStyle(fontSize: 16, color: colors.text),
                   ),
                 ),
               ],
@@ -192,8 +199,8 @@ class _Streak extends StatelessWidget {
   }
 }
 
-/// This week's days, Monday first: gold for each one practised, a white ring
-/// around today.
+/// This week's days, Monday first: gold for each one practised, a stronger
+/// ring around today.
 class _Week extends StatelessWidget {
   const _Week({required this.practised, required this.today});
 
@@ -204,6 +211,7 @@ class _Week extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final colors = FourThoughtsColors.of(context);
     final names = [
       l10n.weekday_monday,
       l10n.weekday_tuesday,
@@ -227,13 +235,10 @@ class _Week extends StatelessWidget {
                     fit: BoxFit.scaleDown,
                     child: Text(
                       names[day - 1],
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: fourThoughtsSecondaryText,
-                      ),
+                      style: TextStyle(fontSize: 12, color: colors.softText),
                     ),
                   ),
-                  _date(day),
+                  _date(day, colors),
                 ],
               ),
             ),
@@ -242,7 +247,7 @@ class _Week extends StatelessWidget {
     );
   }
 
-  Widget _date(int day) {
+  Widget _date(int day, FourThoughtsColors colors) {
     final done = practised.contains(day);
     final date = DateTime(
       today.year,
@@ -255,15 +260,15 @@ class _Week extends StatelessWidget {
       padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: done ? fourThoughtsGold : null,
+        color: done ? colors.gold : null,
         border: Border.all(
           width: day == today.weekday ? 2 : 1,
           color:
               day == today.weekday
-                  ? AppColors.surfaceWhite
+                  ? colors.strong
                   : done
-                  ? fourThoughtsGold
-                  : fourThoughtsLine,
+                  ? colors.gold
+                  : colors.line,
         ),
       ),
       child: FittedBox(
@@ -273,7 +278,7 @@ class _Week extends StatelessWidget {
           style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w600,
-            color: done ? fourThoughtsInk : AppColors.surfaceWhite,
+            color: done ? fourThoughtsInk : colors.text,
           ),
         ),
       ),

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
-import 'package:flutter_pecha/core/theme/app_colors.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
 import 'package:flutter_pecha/features/mandala/presentation/providers/mandala_providers.dart';
 import 'package:flutter_pecha/features/mandala/presentation/widgets/mandala_counting.dart';
@@ -125,11 +124,11 @@ class _MandalaScreenState extends ConsumerState<MandalaScreen>
         soundHint: context.l10n.mandala_hands_free_sound_hint,
       ),
       picture: MandalaPlate.live,
-      text: const MandalaVerse(
+      text: MandalaVerse(
         tibetanSize: 17,
         englishSize: 14,
-        color: AppColors.surfaceWhite,
-        mantraColor: fourThoughtsGold,
+        color: FourThoughtsColors.of(context).text,
+        mantraColor: FourThoughtsColors.of(context).goldText,
       ),
       onClose: () => _show(_Stage.counting),
       onFinish: () => _finish(count),

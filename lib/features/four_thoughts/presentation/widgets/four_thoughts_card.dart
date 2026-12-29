@@ -5,12 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
 import 'package:flutter_pecha/features/four_thoughts/domain/four_thoughts.dart';
-import 'package:flutter_pecha/features/four_thoughts/presentation/providers/four_thoughts_sound_provider.dart';
-import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_buttons.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_image.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_pager.dart';
 import 'package:flutter_pecha/shared/utils/helper_functions.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 /// How long the card stays on a thought before it moves on by itself.
@@ -19,7 +16,7 @@ const fourThoughtsInterval = Duration(seconds: 10);
 /// Leads Home: the four thoughts, one after the other, over the brand's image,
 /// which stays still. Starts on a new thought each day. A tap opens the
 /// practice, like the button below it.
-class FourThoughtsCard extends ConsumerStatefulWidget {
+class FourThoughtsCard extends StatefulWidget {
   const FourThoughtsCard({
     super.key,
     required this.height,
@@ -34,10 +31,10 @@ class FourThoughtsCard extends ConsumerStatefulWidget {
   final String imageAsset;
 
   @override
-  ConsumerState<FourThoughtsCard> createState() => _FourThoughtsCardState();
+  State<FourThoughtsCard> createState() => _FourThoughtsCardState();
 }
 
-class _FourThoughtsCardState extends ConsumerState<FourThoughtsCard> {
+class _FourThoughtsCardState extends State<FourThoughtsCard> {
   /// How far down the image its central figure sits, and how far down the card
   /// that point goes, as shares of their heights: clear of the text below.
   static const _imageFocus = 0.52;
@@ -50,11 +47,6 @@ class _FourThoughtsCardState extends ConsumerState<FourThoughtsCard> {
   late final PageController _controller = fourThoughtsController(_thought);
   Timer? _timer;
 
-  /// Kept for [dispose], where `ref` no longer works.
-  late final FourThoughtsSound _sound = ref.read(
-    fourThoughtsSoundProvider.notifier,
-  );
-
   /// Off while another screen covers Home, and for people who asked for less
   /// motion or use a screen reader, which would lose its place.
   bool _movesByItself = false;
@@ -62,11 +54,8 @@ class _FourThoughtsCardState extends ConsumerState<FourThoughtsCard> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // Off while another screen covers Home.
-    final inView = TickerMode.valuesOf(context).enabled;
-    _sound.setHomeVisible(inView);
     _movesByItself =
-        inView &&
+        TickerMode.valuesOf(context).enabled &&
         !MediaQuery.disableAnimationsOf(context) &&
         !MediaQuery.accessibleNavigationOf(context);
     _restartTimer();
@@ -74,7 +63,6 @@ class _FourThoughtsCardState extends ConsumerState<FourThoughtsCard> {
 
   @override
   void dispose() {
-    _sound.setHomeVisible(false);
     _timer?.cancel();
     _controller.dispose();
     super.dispose();
@@ -158,11 +146,6 @@ class _FourThoughtsCardState extends ConsumerState<FourThoughtsCard> {
                 right: 0,
                 bottom: 12,
                 child: FourThoughtsDots(current: _thought),
-              ),
-              const Positioned(
-                top: 6,
-                right: 6,
-                child: FourThoughtsSoundButton.home(),
               ),
             ],
           ),

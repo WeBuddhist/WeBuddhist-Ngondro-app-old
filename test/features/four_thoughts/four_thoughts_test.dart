@@ -4,17 +4,14 @@ import 'package:flutter_pecha/features/four_thoughts/presentation/screens/four_t
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_card.dart';
 import 'package:flutter_pecha/features/mala/presentation/widgets/mantra_marquee.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 
 import 'four_thoughts_harness.dart';
 
 void main() {
   late FourThoughtsHarness harness;
-  late FakeMusic music;
   setUp(() async {
     await FourThoughtsHarness.reset();
     harness = FourThoughtsHarness();
-    music = harness.music;
   });
 
   group('fourThoughtOfDay', () {
@@ -56,9 +53,9 @@ void main() {
     await tester.tapAt(const Offset(200, 60));
     await tester.pumpAndSettle();
     expect(find.byType(FourThoughtsScreen), findsOneWidget);
-    expect(find.text('How long for each thought?'), findsOneWidget);
+    expect(harness.recording.started, ['1.mp3']);
 
-    await tester.tap(find.byTooltip('Back'));
+    await tester.tap(find.byTooltip('Leave'));
     await tester.pumpAndSettle();
     expect(find.byType(FourThoughtsScreen), findsNothing);
     expect(heading(after(1)), findsOneWidget);
@@ -99,7 +96,7 @@ void main() {
     await tester.pump(const Duration(minutes: 1));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('Back'));
+    await tester.tap(find.byTooltip('Leave'));
     await tester.pumpAndSettle();
     expect(heading(after(0)), findsOneWidget);
     await tester.pump(fourThoughtsInterval);
@@ -146,7 +143,6 @@ void main() {
         imageAsset: asset,
         size: size,
       );
-      await tapAndWait(tester, find.text('Begin'));
       await tapAndWait(tester, find.byTooltip('Show thangka'));
     }
 
@@ -221,135 +217,13 @@ void main() {
     tester,
   ) async {
     await harness.pump(tester, location: '/thoughts', reduceMotion: true);
-    await tapAndWait(tester, find.text('Begin'));
     await tapAndWait(tester, find.byTooltip('Show thangka'));
     expect(find.byTooltip('Show verse'), findsOneWidget);
     expect(find.byType(MantraMarquee), findsNothing);
   });
 
-  group('music', () {
-    Future<void> tapSound(WidgetTester tester, {required bool on}) async {
-      await tester.tap(find.byTooltip(on ? 'Turn sound on' : 'Turn sound off'));
-      await tester.pumpAndSettle();
-    }
-
-    Future<void> openScreen(WidgetTester tester) async {
-      await tester.tapAt(const Offset(200, 60));
-      await tester.pumpAndSettle();
-      expect(find.byType(FourThoughtsScreen), findsOneWidget);
-    }
-
-    Future<void> close(WidgetTester tester) async {
-      await tester.tap(find.byTooltip('Back'));
-      await tester.pumpAndSettle();
-      expect(find.byType(FourThoughtsScreen), findsNothing);
-    }
-
-    testWidgets('is off on Home until its button is tapped', (tester) async {
-      await harness.pump(tester);
-      expect(music.playing, isFalse);
-      await tapSound(tester, on: true);
-      expect(music.playing, isTrue);
-      // The button doesn't open the screen under it.
-      expect(find.byType(FourThoughtsScreen), findsNothing);
-      await tapSound(tester, on: false);
-      expect(music.playing, isFalse);
-    });
-
-    testWidgets('its button looks small but is easy to tap', (tester) async {
-      await harness.pump(tester);
-      final button = find.byTooltip('Turn sound on');
-      expect(tester.getSize(find.byType(IconButton)), const Size.square(48));
-      await tester.tapAt(tester.getCenter(button) + const Offset(22, 0));
-      await tester.pumpAndSettle();
-      expect(music.playing, isTrue);
-    });
-
-    testWidgets('plays while the screen is open, then stops at Home', (
-      tester,
-    ) async {
-      await harness.pump(tester);
-      await openScreen(tester);
-      expect(music.playing, isTrue);
-      await close(tester);
-      expect(music.playing, isFalse);
-      expect(find.byTooltip('Turn sound on'), findsOneWidget);
-    });
-
-    testWidgets('turned on at Home, goes on through the screen and back', (
-      tester,
-    ) async {
-      await harness.pump(tester);
-      await tapSound(tester, on: true);
-      await openScreen(tester);
-      expect(music.playing, isTrue);
-      await close(tester);
-      expect(music.playing, isTrue);
-    });
-
-    testWidgets('turned off in the screen, stays off at Home and next time', (
-      tester,
-    ) async {
-      await harness.pump(tester);
-      await tapSound(tester, on: true);
-      await openScreen(tester);
-      await tapSound(tester, on: false);
-      expect(music.playing, isFalse);
-      await close(tester);
-      expect(music.playing, isFalse);
-      await openScreen(tester);
-      expect(music.playing, isFalse);
-      await tapSound(tester, on: true);
-      expect(music.playing, isTrue);
-    });
-
-    testWidgets('stops in the background and comes back', (tester) async {
-      await harness.pump(tester);
-      await openScreen(tester);
-      final binding = tester.binding;
-      binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-      expect(music.playing, isTrue);
-      binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
-      expect(music.playing, isFalse);
-      binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-      binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-      expect(music.playing, isTrue);
-    });
-
-    testWidgets('stopped by something else, the button shows it', (
-      tester,
-    ) async {
-      await harness.pump(tester);
-      await openScreen(tester);
-      music.changeElsewhere(false);
-      await tester.pumpAndSettle();
-      expect(find.byTooltip('Turn sound on'), findsOneWidget);
-      expect(music.playing, isFalse);
-    });
-
-    testWidgets('stops when Home goes away, as when changing tabs', (
-      tester,
-    ) async {
-      await harness.pump(tester);
-      await tapSound(tester, on: true);
-      GoRouter.of(tester.element(find.byType(FourThoughtsCard))).go('/other');
-      await tester.pumpAndSettle();
-      expect(find.byType(FourThoughtsCard), findsNothing);
-      expect(music.playing, isFalse);
-    });
-
-    testWidgets('a brand without music has no button', (tester) async {
-      await harness.pump(tester, audioAsset: '');
-      expect(find.byTooltip('Turn sound on'), findsNothing);
-      await openScreen(tester);
-      expect(find.byTooltip('Turn sound off'), findsNothing);
-      expect(music.playing, isFalse);
-    });
-  });
-
   testWidgets('a brand without an image has nothing to open', (tester) async {
     await harness.pump(tester, location: '/thoughts', imageAsset: '');
-    await tapAndWait(tester, find.text('Begin'));
     expect(find.byTooltip('Show thangka'), findsNothing);
     expect(heading(fourThoughts[0]), findsOneWidget);
   });

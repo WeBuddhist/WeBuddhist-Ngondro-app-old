@@ -3597,14 +3597,6 @@
   "@four_thoughts_image_label": {
     "description": "Four thoughts screen: read out by screen readers for the painting"
   },
-  "four_thoughts_sound_on": "Turn sound on",
-  "@four_thoughts_sound_on": {
-    "description": "Four thoughts: name of the crossed-out speaker button that starts the quiet music"
-  },
-  "four_thoughts_sound_off": "Turn sound off",
-  "@four_thoughts_sound_off": {
-    "description": "Four thoughts: name of the speaker button that stops the quiet music"
-  },
   "four_thoughts_practice_title": "Reflect today 🙏",
   "@four_thoughts_practice_title": {
     "description": "Four thoughts practice: title of the practice section under the card, before today's practice is done"
@@ -3647,35 +3639,9 @@
   "@four_thoughts_practice_again": {
     "description": "Four thoughts practice: button that starts another round after today's practice is done"
   },
-  "four_thoughts_time_title": "How long for each thought?",
-  "@four_thoughts_time_title": {
-    "description": "Four thoughts practice: title of the page where people choose the time"
-  },
-  "four_thoughts_time_subtitle": "A bell sounds when the time is up, so you can close your eyes.",
-  "@four_thoughts_time_subtitle": {
-    "description": "Four thoughts practice: line under the title where people choose the time"
-  },
-  "four_thoughts_time_minutes": "{minutes, plural, =1{1 minute} other{{minutes} minutes}}",
-  "@four_thoughts_time_minutes": {
-    "description": "Four thoughts practice: a choice of time for each thought",
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
-  "four_thoughts_time_total": "{minutes, plural, =1{1 minute} other{{minutes} minutes}} in all",
-  "@four_thoughts_time_total": {
-    "description": "Four thoughts practice: beside a choice of time: how long the four thoughts take together",
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
   "four_thoughts_time_begin": "Begin",
   "@four_thoughts_time_begin": {
-    "description": "Four thoughts practice: button on Home that opens the practice, and the one that starts the first thought"
+    "description": "Four thoughts practice: button on Home that opens the practice and starts the first thought"
   },
   "four_thoughts_leave": "Leave",
   "@four_thoughts_leave": {
@@ -3692,23 +3658,27 @@
   },
   "four_thoughts_paused": "Paused",
   "@four_thoughts_paused": {
-    "description": "Four thoughts practice: line above the Resume button while the time is stopped"
+    "description": "Four thoughts practice: line above the Resume button while the recording is stopped"
   },
   "four_thoughts_stay": "Stay as long as you like.",
   "@four_thoughts_stay": {
-    "description": "Four thoughts practice: line above the Next thought button once the time is up"
+    "description": "Four thoughts practice: line above the Next thought button once the recording has ended"
   },
   "four_thoughts_pause": "Pause",
   "@four_thoughts_pause": {
-    "description": "Four thoughts practice: button that stops the time"
+    "description": "Four thoughts practice: button that stops the recording"
   },
   "four_thoughts_resume": "Resume",
   "@four_thoughts_resume": {
-    "description": "Four thoughts practice: button that lets the time go on"
+    "description": "Four thoughts practice: button that lets the recording go on"
+  },
+  "four_thoughts_skip": "Skip",
+  "@four_thoughts_skip": {
+    "description": "Four thoughts practice: button that goes on to the next thought before its recording has ended"
   },
   "four_thoughts_next": "Next thought",
   "@four_thoughts_next": {
-    "description": "Four thoughts practice: button that goes to the next thought once the time is up"
+    "description": "Four thoughts practice: button that goes to the next thought once the recording has ended"
   },
   "four_thoughts_dedicate": "Dedicate your practice",
   "@four_thoughts_dedicate": {

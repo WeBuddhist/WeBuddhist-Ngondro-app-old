@@ -38,10 +38,16 @@ abstract final class Brand {
     'BRAND_FOUR_THOUGHTS_IMAGE',
   );
 
-  /// The music behind the four thoughts. Empty: no music and no sound button.
-  static const String fourThoughtsAudio = String.fromEnvironment(
+  /// A recording for each of the four thoughts, comma-separated, in their
+  /// order. Empty: the thoughts are only read.
+  static const String fourThoughtsAudioSetting = String.fromEnvironment(
     'BRAND_FOUR_THOUGHTS_AUDIO',
   );
+
+  static List<String> get fourThoughtsAudio => [
+    for (final asset in fourThoughtsAudioSetting.split(','))
+      if (asset.trim().isNotEmpty) asset.trim(),
+  ];
 
   /// Interface languages, comma-separated language tags.
   static const String languagesSetting = String.fromEnvironment(
@@ -317,7 +323,7 @@ abstract final class Brand {
     'BRAND_WORDMARK_SECOND': wordmarkSecond,
     'BRAND_LOGO_ASSET': logoAsset,
     'BRAND_FOUR_THOUGHTS_IMAGE': fourThoughtsImage,
-    'BRAND_FOUR_THOUGHTS_AUDIO': fourThoughtsAudio,
+    'BRAND_FOUR_THOUGHTS_AUDIO': fourThoughtsAudioSetting,
     'BRAND_LANGUAGES': languagesSetting,
     'BRAND_COLOR_PRIMARY': colorPrimary,
     'BRAND_COLOR_PRIMARY_LIGHT': colorPrimaryLight,

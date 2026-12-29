@@ -12188,20 +12188,6 @@ class TolgeeAppLocalizations extends AppLocalizations {
   );
 
   @override
-  String get four_thoughts_sound_on => TolgeeBridge.get(
-    localeName,
-    'four_thoughts_sound_on',
-    () => _fallback.four_thoughts_sound_on,
-  );
-
-  @override
-  String get four_thoughts_sound_off => TolgeeBridge.get(
-    localeName,
-    'four_thoughts_sound_off',
-    () => _fallback.four_thoughts_sound_off,
-  );
-
-  @override
   String get four_thoughts_practice_title => TolgeeBridge.get(
     localeName,
     'four_thoughts_practice_title',
@@ -12261,36 +12247,6 @@ class TolgeeAppLocalizations extends AppLocalizations {
   );
 
   @override
-  String get four_thoughts_time_title => TolgeeBridge.get(
-    localeName,
-    'four_thoughts_time_title',
-    () => _fallback.four_thoughts_time_title,
-  );
-
-  @override
-  String get four_thoughts_time_subtitle => TolgeeBridge.get(
-    localeName,
-    'four_thoughts_time_subtitle',
-    () => _fallback.four_thoughts_time_subtitle,
-  );
-
-  @override
-  String four_thoughts_time_minutes(int minutes) => TolgeeBridge.format(
-    localeName,
-    'four_thoughts_time_minutes',
-    <String, Object>{'minutes': minutes},
-    () => _fallback.four_thoughts_time_minutes(minutes),
-  );
-
-  @override
-  String four_thoughts_time_total(int minutes) => TolgeeBridge.format(
-    localeName,
-    'four_thoughts_time_total',
-    <String, Object>{'minutes': minutes},
-    () => _fallback.four_thoughts_time_total(minutes),
-  );
-
-  @override
   String get four_thoughts_time_begin => TolgeeBridge.get(
     localeName,
     'four_thoughts_time_begin',
@@ -12338,6 +12294,13 @@ class TolgeeAppLocalizations extends AppLocalizations {
     localeName,
     'four_thoughts_resume',
     () => _fallback.four_thoughts_resume,
+  );
+
+  @override
+  String get four_thoughts_skip => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_skip',
+    () => _fallback.four_thoughts_skip,
   );
 
   @override

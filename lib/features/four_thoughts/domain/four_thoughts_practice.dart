@@ -3,13 +3,9 @@ import 'dart:convert';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_pecha/features/four_thoughts/domain/four_thoughts.dart';
 
-/// The minutes people can choose for each thought.
-const fourThoughtsMinutes = [1, 3, 5];
-
-/// How far the four thoughts have come on [day], and the time chosen for them.
+/// How far the four thoughts have come on [day].
 class FourThoughtsPractice extends Equatable {
   const FourThoughtsPractice({
-    this.minutes = 1,
     this.day = '',
     this.done = 0,
     this.finished = false,
@@ -20,12 +16,7 @@ class FourThoughtsPractice extends Equatable {
     if (stored == null) return const FourThoughtsPractice();
     try {
       final json = jsonDecode(stored) as Map<String, dynamic>;
-      final minutes = json['minutes'] as int;
       return FourThoughtsPractice(
-        minutes:
-            fourThoughtsMinutes.contains(minutes)
-                ? minutes
-                : fourThoughtsMinutes.first,
         day: json['day'] as String,
         done: (json['done'] as int).clamp(0, fourThoughts.length),
         finished: json['finished'] as bool,
@@ -34,9 +25,6 @@ class FourThoughtsPractice extends Equatable {
       return const FourThoughtsPractice();
     }
   }
-
-  /// For each thought.
-  final int minutes;
 
   /// The local day [done] and [finished] are for, as `2026-12-27`.
   final String day;
@@ -53,27 +41,20 @@ class FourThoughtsPractice extends Equatable {
     date.day,
   ).toIso8601String().substring(0, 10);
 
-  /// As it stands at [now]: a new day starts afresh and keeps only the time.
+  /// As it stands at [now]: a new day starts afresh.
   FourThoughtsPractice at(DateTime now) =>
-      day == dayOf(now)
-          ? this
-          : FourThoughtsPractice(minutes: minutes, day: dayOf(now));
+      day == dayOf(now) ? this : FourThoughtsPractice(day: dayOf(now));
 
-  FourThoughtsPractice copyWith({int? minutes, int? done, bool? finished}) =>
+  FourThoughtsPractice copyWith({int? done, bool? finished}) =>
       FourThoughtsPractice(
-        minutes: minutes ?? this.minutes,
         day: day,
         done: done ?? this.done,
         finished: finished ?? this.finished,
       );
 
-  String encode() => jsonEncode({
-    'minutes': minutes,
-    'day': day,
-    'done': done,
-    'finished': finished,
-  });
+  String encode() =>
+      jsonEncode({'day': day, 'done': done, 'finished': finished});
 
   @override
-  List<Object?> get props => [minutes, day, done, finished];
+  List<Object?> get props => [day, done, finished];
 }

@@ -6,6 +6,7 @@ import 'package:flutter_pecha/core/theme/font_config.dart';
 import 'package:flutter_pecha/features/four_thoughts/domain/four_thoughts.dart';
 import 'package:flutter_pecha/features/four_thoughts/domain/four_thoughts_practice.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/screens/four_thoughts_screen.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/services/four_thoughts_recording.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
 import 'package:flutter_pecha/features/mala/presentation/widgets/mantra_marquee.dart';
 import 'package:flutter_pecha/features/more/data/models/user_stats_model.dart';
@@ -31,14 +32,12 @@ void main() {
 
   Finder button(String label) => find.widgetWithText(FourThoughtsButton, label);
 
-  Future<void> begin(WidgetTester tester) async {
-    await tapAndWait(tester, button('Begin'));
-    await tapAndWait(tester, button('Begin'));
-  }
+  Future<void> begin(WidgetTester tester) =>
+      tapAndWait(tester, button('Begin'));
 
-  /// To the end of a one-minute thought.
+  /// To the end of a recording.
   Future<void> letTimePass(WidgetTester tester) async {
-    await tester.pump(const Duration(minutes: 1));
+    await tester.pump(FakeRecording.length);
     await tester.pump(const Duration(seconds: 3));
   }
 
@@ -55,29 +54,28 @@ void main() {
   group('FourThoughtsPractice', () {
     final today = DateTime(2026, 12, 24, 23, 59);
 
-    test('is kept until midnight, and the time for longer', () {
+    test('is kept until midnight', () {
       final practice = const FourThoughtsPractice()
           .at(today)
-          .copyWith(minutes: 3, done: 2, finished: true);
+          .copyWith(done: 2, finished: true);
       expect(practice.at(DateTime(2026, 12, 24)), practice);
       final next = practice.at(DateTime(2026, 12, 25));
-      expect((next.minutes, next.done, next.finished), (3, 0, false));
+      expect((next.done, next.finished), (0, false));
     });
 
     test('comes back as it was stored, and starts anew from nonsense', () {
-      final practice = const FourThoughtsPractice()
-          .at(today)
-          .copyWith(minutes: 5, done: 1);
+      final practice = const FourThoughtsPractice().at(today).copyWith(done: 1);
       expect(FourThoughtsPractice.decode(practice.encode()), practice);
-      for (final broken in [null, '', '{}', '[]', '{"minutes":"3"}']) {
+      for (final broken in [null, '', '{}', '[]', '{"done":"3"}']) {
         expect(
           FourThoughtsPractice.decode(broken),
           const FourThoughtsPractice(),
         );
       }
+      // With the minutes that earlier versions kept.
       expect(
         FourThoughtsPractice.decode(
-          '{"minutes":0,"day":"2026-12-24","done":9,"finished":false}',
+          '{"minutes":3,"day":"2026-12-24","done":9,"finished":false}',
         ),
         const FourThoughtsPractice(day: '2026-12-24', done: 4),
       );
@@ -102,16 +100,18 @@ void main() {
     for (var i = 0; i < 4; i++) {
       expect(heading(fourThoughts[i]), findsOneWidget);
       expect(button('Pause'), findsOneWidget);
-      expect(find.byType(FourThoughtsHands), findsNothing);
+      expect(harness.recording.started.last, '${i + 1}.mp3');
       await letTimePass(tester);
       expect(harness.bell.rung, i + 1);
-      expect(find.byType(FourThoughtsHands), findsOneWidget);
+      expect(find.byType(FourThoughtsHands), findsNothing);
+      expect(find.text('Skip'), findsNothing);
       await tapAndWait(
         tester,
         button(i < 3 ? 'Next thought' : 'Dedicate your practice'),
       );
     }
     expect(find.text(fourThoughtsDedication), findsOneWidget);
+    expect(harness.recording.started, hasLength(4));
     expect(harness.streak.asked, 0);
 
     await tester.tap(button('Dedicate and finish'));
@@ -133,47 +133,79 @@ void main() {
     expect(button('Reflect again'), findsOneWidget);
   });
 
-  testWidgets('the time chosen is the time it takes, and is remembered', (
+  testWidgets('Pause stops the recording and Resume lets it go on', (
     tester,
   ) async {
     await harness.pump(tester);
-    await tapAndWait(tester, button('Begin'));
-    await tapAndWait(tester, find.text('3 minutes'));
-    await tapAndWait(tester, button('Begin'));
-    await tester.pump(const Duration(seconds: 170));
-    expect(harness.bell.rung, 0);
-    await tester.pump(const Duration(seconds: 10));
-    expect(harness.bell.rung, 1);
-
-    await harness.pump(tester, location: '/thoughts');
-    await harness.pump(tester);
-    expect(button('Continue'), findsOneWidget);
-    harness.now = DateTime(2026, 12, 25);
-    await harness.pump(tester);
-    harness.bell.rung = 0;
     await begin(tester);
-    await tester.pump(const Duration(seconds: 170));
-    expect(harness.bell.rung, 0);
-    await tester.pump(const Duration(seconds: 10));
-    expect(harness.bell.rung, 1);
-  });
-
-  testWidgets('Pause stops the time and Resume lets it go on', (tester) async {
-    await harness.pump(tester);
-    await begin(tester);
-    await tester.pump(const Duration(seconds: 30));
+    await tester.pump(const Duration(minutes: 2));
     await tapAndWait(tester, button('Pause'));
     expect(find.text('Paused'), findsOneWidget);
+    final progress = harness.recording.progress.value;
     await tester.pump(const Duration(minutes: 5));
+    expect(harness.recording.progress.value, progress);
     expect(harness.bell.rung, 0);
     await tapAndWait(tester, button('Resume'));
-    await tester.pump(const Duration(seconds: 20));
-    expect(harness.bell.rung, 0);
-    await tester.pump(const Duration(seconds: 10));
+    expect(harness.recording.started, hasLength(1));
+    await letTimePass(tester);
     expect(harness.bell.rung, 1);
   });
 
-  testWidgets('the time stops while the app is out of view', (tester) async {
+  testWidgets('Skip goes on without the bell, and the thought is done', (
+    tester,
+  ) async {
+    await harness.pump(tester);
+    await begin(tester);
+    await tapAndWait(tester, find.text('Skip'));
+    expect(heading(fourThoughts[1]), findsOneWidget);
+    expect(harness.recording.started, ['1.mp3', '2.mp3']);
+
+    // Also while it is paused.
+    await tapAndWait(tester, button('Pause'));
+    await tapAndWait(tester, find.text('Skip'));
+    expect(button('Pause'), findsOneWidget);
+    await tapAndWait(tester, find.text('Skip'));
+    await tapAndWait(tester, find.text('Skip'));
+    expect(button('Dedicate and finish'), findsOneWidget);
+    expect(harness.recording.status.value, RecordingStatus.stopped);
+    expect(harness.bell.rung, 0);
+  });
+
+  testWidgets('stopped by a call, the button shows it', (tester) async {
+    await harness.pump(tester);
+    await begin(tester);
+    harness.recording.pause();
+    await tester.pump();
+    expect(button('Resume'), findsOneWidget);
+  });
+
+  testWidgets('leaving stops the recording', (tester) async {
+    await harness.pump(tester);
+    await begin(tester);
+    await tester.tap(find.byTooltip('Leave'));
+    await tester.pumpAndSettle();
+    expect(harness.recording.status.value, RecordingStatus.stopped);
+    expect(button('Begin'), findsOneWidget);
+  });
+
+  testWidgets('without recordings the thoughts are only read', (tester) async {
+    await harness.pump(tester, audio: const []);
+    await begin(tester);
+    for (var i = 0; i < 4; i++) {
+      expect(heading(fourThoughts[i]), findsOneWidget);
+      await tapAndWait(
+        tester,
+        button(i < 3 ? 'Next thought' : 'Dedicate your practice'),
+      );
+    }
+    expect(button('Dedicate and finish'), findsOneWidget);
+    expect(harness.recording.started, isEmpty);
+    expect(harness.bell.rung, 0);
+  });
+
+  testWidgets('the recording stops while the app is out of view', (
+    tester,
+  ) async {
     await harness.pump(tester);
     await begin(tester);
     void go(List<AppLifecycleState> states) =>
@@ -196,30 +228,30 @@ void main() {
     expect(button('Resume'), findsOneWidget);
   });
 
-  testWidgets('the time runs on, and rings, under the whole image', (
-    tester,
-  ) async {
-    await harness.pump(tester);
-    await begin(tester);
-    await tapAndWait(tester, find.byTooltip('Show thangka'));
-    expect(
-      tester.widget<MantraMarquee>(find.byType(MantraMarquee)).text,
-      fourThoughts[0].verse.join(' '),
-    );
-    expect(find.byTooltip('Turn sound off'), findsOneWidget);
-    await letTimePass(tester);
-    expect(harness.bell.rung, 1);
-    expect(find.byType(MantraMarquee), findsOneWidget);
+  testWidgets(
+    'the recording runs on, and the bell rings, under the whole image',
+    (tester) async {
+      await harness.pump(tester);
+      await begin(tester);
+      await tapAndWait(tester, find.byTooltip('Show thangka'));
+      expect(
+        tester.widget<MantraMarquee>(find.byType(MantraMarquee)).text,
+        fourThoughts[0].verse.join(' '),
+      );
+      await letTimePass(tester);
+      expect(harness.bell.rung, 1);
+      expect(find.byType(MantraMarquee), findsOneWidget);
 
-    // The phone's back closes the image, not the practice.
-    await tester.binding.handlePopRoute();
-    await tester.pump(const Duration(seconds: 3));
-    expect(find.byType(MantraMarquee), findsNothing);
-    expect(button('Next thought'), findsOneWidget);
-    await tapAndWait(tester, find.byTooltip('Show thangka'));
-    await tapAndWait(tester, find.byTooltip('Show verse'));
-    expect(button('Next thought'), findsOneWidget);
-  });
+      // The phone's back closes the image, not the practice.
+      await tester.binding.handlePopRoute();
+      await tester.pump(const Duration(seconds: 3));
+      expect(find.byType(MantraMarquee), findsNothing);
+      expect(button('Next thought'), findsOneWidget);
+      await tapAndWait(tester, find.byTooltip('Show thangka'));
+      await tapAndWait(tester, find.byTooltip('Show verse'));
+      expect(button('Next thought'), findsOneWidget);
+    },
+  );
 
   testWidgets('English takes the place of the Tibetan, and stays', (
     tester,
@@ -300,17 +332,6 @@ void main() {
     expect(button('Sign in to keep your practice days'), findsOneWidget);
   });
 
-  testWidgets('with animations off, a minute is still a minute', (
-    tester,
-  ) async {
-    await harness.pump(tester, reduceMotion: true);
-    await begin(tester);
-    await tester.pump(const Duration(seconds: 50));
-    expect(harness.bell.rung, 0);
-    await tester.pump(const Duration(seconds: 10));
-    expect(harness.bell.rung, 1);
-  });
-
   testWidgets('a reflection fits a phone, and its image never moves', (
     tester,
   ) async {
@@ -342,8 +363,9 @@ void main() {
           0,
           reason: 'thought $i at $size',
         );
-        final circle = tester.getSize(find.byTooltip('Show thangka'));
-        expect(circle.height, greaterThanOrEqualTo(180));
+        final image = tester.getSize(find.byTooltip('Show thangka'));
+        expect(image.height, greaterThanOrEqualTo(180));
+        expect(image.width / image.height, closeTo(3 / 4, 0.01));
         // In English it stays where it is, and so do the buttons.
         final place = tester.getRect(find.byTooltip('Show thangka'));
         await chooseLanguage(tester, 'English');

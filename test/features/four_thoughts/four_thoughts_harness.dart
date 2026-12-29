@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/error/failures.dart';
 import 'package:flutter_pecha/core/l10n/generated/app_localizations.dart';
@@ -7,9 +9,8 @@ import 'package:flutter_pecha/features/auth/presentation/providers/state_provide
 import 'package:flutter_pecha/features/auth/presentation/state/auth_state.dart';
 import 'package:flutter_pecha/features/four_thoughts/domain/four_thoughts.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/providers/four_thoughts_practice_provider.dart';
-import 'package:flutter_pecha/features/four_thoughts/presentation/providers/four_thoughts_sound_provider.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/screens/four_thoughts_screen.dart';
-import 'package:flutter_pecha/features/four_thoughts/presentation/services/four_thoughts_music.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/services/four_thoughts_recording.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_card.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_practice_section.dart';
 import 'package:flutter_pecha/features/home/domain/repositories/home_repository.dart';
@@ -25,19 +26,58 @@ import 'package:fpdart/fpdart.dart' hide State;
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class FakeMusic implements FourThoughtsMusic {
-  bool playing = false;
-  late void Function(bool playing) changeElsewhere;
+/// Five minutes for each thought, in the time of the test.
+class FakeRecording implements FourThoughtsRecording {
+  static const length = Duration(minutes: 5);
+  static const _step = Duration(seconds: 1);
+
+  /// Every file started, in order.
+  final started = <String>[];
+  Timer? _timer;
 
   @override
-  set onChangedElsewhere(void Function(bool playing) listener) =>
-      changeElsewhere = listener;
+  final ValueNotifier<RecordingStatus> status = ValueNotifier(
+    RecordingStatus.stopped,
+  );
 
   @override
-  void setPlaying(bool playing) => this.playing = playing;
+  final ValueNotifier<double> progress = ValueNotifier(0);
 
   @override
-  Future<void> dispose() async {}
+  void start(String asset) {
+    started.add(asset);
+    progress.value = 0;
+    status.value = RecordingStatus.playing;
+    _run();
+  }
+
+  void _run() {
+    _timer?.cancel();
+    _timer = Timer.periodic(_step, (_) {
+      final next = progress.value + _step.inSeconds / length.inSeconds;
+      progress.value = next > 0.9999 ? 1 : next;
+      if (progress.value < 1) return;
+      _timer?.cancel();
+      status.value = RecordingStatus.ended;
+    });
+  }
+
+  @override
+  void pause() {
+    _timer?.cancel();
+    if (status.value == RecordingStatus.playing) {
+      status.value = RecordingStatus.stopped;
+    }
+  }
+
+  @override
+  void resume() {
+    status.value = RecordingStatus.playing;
+    _run();
+  }
+
+  @override
+  Future<void> dispose() async => _timer?.cancel();
 }
 
 class FakeBell implements TimerBellPlayer {
@@ -94,7 +134,7 @@ class _FakeHomeStreak implements StreakRepositoryInterface {
 
 /// Home with the four thoughts on it, and their screen.
 class FourThoughtsHarness {
-  final music = FakeMusic();
+  final recording = FakeRecording();
   final bell = FakeBell();
   final streak = FakeStreak();
 
@@ -111,7 +151,7 @@ class FourThoughtsHarness {
     WidgetTester tester, {
     String location = '/home',
     String imageAsset = 'missing.jpg',
-    String audioAsset = 'music.m4a',
+    List<String> audio = const ['1.mp3', '2.mp3', '3.mp3', '4.mp3'],
     double textScale = 1,
     bool reduceMotion = false,
     bool isGuest = false,
@@ -160,8 +200,8 @@ class FourThoughtsHarness {
             ),
           ),
           fourThoughtsClockProvider.overrideWithValue(() => now),
-          fourThoughtsAudioProvider.overrideWithValue(audioAsset),
-          fourThoughtsMusicProvider.overrideWithValue(music),
+          fourThoughtsAudioProvider.overrideWithValue(audio),
+          fourThoughtsRecordingProvider.overrideWithValue(recording),
           fourThoughtsBellProvider.overrideWithValue(bell),
           userStatsRepositoryProvider.overrideWithValue(streak),
           streakDomainRepositoryProvider.overrideWithValue(streak.home),
@@ -188,8 +228,8 @@ class FourThoughtsHarness {
 Finder heading(FourThought thought) =>
     find.text(withTibetanLineBreakOpportunities(thought.heading));
 
-/// Taps, then waits a second. Not pumpAndSettle, which would run the time for
-/// a thought to its end.
+/// Taps, then waits a second. Not pumpAndSettle, which would run a
+/// recording to its end.
 Future<void> tapAndWait(WidgetTester tester, Finder finder) async {
   await tester.ensureVisible(finder);
   await tester.tap(finder);

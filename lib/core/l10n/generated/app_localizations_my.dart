@@ -6187,12 +6187,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get four_thoughts_image_label => 'Thangka painting';
 
   @override
-  String get four_thoughts_sound_on => 'Turn sound on';
-
-  @override
-  String get four_thoughts_sound_off => 'Turn sound off';
-
-  @override
   String get four_thoughts_practice_title => 'Reflect today 🙏';
 
   @override
@@ -6222,35 +6216,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get four_thoughts_practice_again => 'Reflect again';
 
   @override
-  String get four_thoughts_time_title => 'How long for each thought?';
-
-  @override
-  String get four_thoughts_time_subtitle =>
-      'A bell sounds when the time is up, so you can close your eyes.';
-
-  @override
-  String four_thoughts_time_minutes(int minutes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      minutes,
-      locale: localeName,
-      other: '$minutes minutes',
-      one: '1 minute',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String four_thoughts_time_total(int minutes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      minutes,
-      locale: localeName,
-      other: '$minutes minutes',
-      one: '1 minute',
-    );
-    return '$_temp0 in all';
-  }
-
-  @override
   String get four_thoughts_time_begin => 'Begin';
 
   @override
@@ -6272,6 +6237,9 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get four_thoughts_resume => 'Resume';
+
+  @override
+  String get four_thoughts_skip => 'Skip';
 
   @override
   String get four_thoughts_next => 'Next thought';
