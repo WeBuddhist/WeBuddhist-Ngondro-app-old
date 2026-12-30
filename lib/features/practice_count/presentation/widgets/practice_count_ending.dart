@@ -114,14 +114,19 @@ class PracticeEndingPage extends StatelessWidget {
   const PracticeEndingPage({
     super.key,
     required this.dedication,
+    this.onGround = false,
     this.hasLanguages = false,
     required this.count,
     required this.onDone,
     required this.onKeepCounting,
   });
 
-  /// On maroon.
+  /// On maroon, unless it is [onGround].
   final Widget dedication;
+
+  /// [dedication] straight on the app's own ground, and the buttons below the
+  /// numbers, not at the foot of the screen.
+  final bool onGround;
   final bool hasLanguages;
   final PracticeCount count;
   final VoidCallback onDone;
@@ -130,24 +135,33 @@ class PracticeEndingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final buttons = PracticeButtons(
+      quietLabel: l10n.refuge_keep_counting,
+      onQuiet: onKeepCounting,
+      label: l10n.refuge_finish,
+      onPressed: onDone,
+    );
     return PracticePage(
       title: l10n.four_thoughts_dedicate,
       hasLanguages: hasLanguages,
-      footer: PracticeButtons(
-        quietLabel: l10n.refuge_keep_counting,
-        onQuiet: onKeepCounting,
-        label: l10n.refuge_finish,
-        onPressed: onDone,
-      ),
+      footer: onGround ? null : buttons,
       child: Column(
         spacing: 12,
         children: [
-          PracticeCard(
-            color: fourThoughtsMaroon,
-            padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
-            child: dedication,
-          ),
+          if (onGround)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: dedication,
+            )
+          else
+            PracticeCard(
+              color: fourThoughtsMaroon,
+              padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
+              child: dedication,
+            ),
           PracticeCountSummary(count),
+          if (onGround)
+            Padding(padding: const EdgeInsets.only(top: 12), child: buttons),
         ],
       ),
     );

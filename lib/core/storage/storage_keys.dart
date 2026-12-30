@@ -283,12 +283,29 @@ class StorageKeys {
   /// The same for the mandala offerings.
   static const String mandalaCount = 'mandala_count';
 
+  /// The same for the mantras of guru yoga.
+  static const String guruYogaCount = 'guru_yoga_count';
+
   /// JSON of how rounds of refuge count by themselves: the time for each part,
   /// and when to stop.
   static const String refugeHandsFree = 'hands_free';
 
   /// The same for the mandala offerings.
   static const String mandalaHandsFree = 'mandala_hands_free';
+
+  /// The same for the mantras of guru yoga.
+  static const String guruYogaHandsFree = 'guru_yoga_hands_free';
+
+  /// How many mantras of guru yoga one tap counts: 1, or 108.
+  static const String guruYogaTap = 'guru_yoga_tap';
+
+  /// Whether the recording of guru yoga's mantra is heard, and how fast.
+  static const String guruYogaVoiceOn = 'guru_yoga_voice_on';
+  static const String guruYogaVoiceSpeed = 'guru_yoga_voice_speed';
+
+  /// The counted practice whose card is open on Home, by the name of its
+  /// [BrandFeature].
+  static const String homeOpenPractice = 'home_open_practice';
 
   /// Space the Connect tab last showed, by group id.
   static const String connectLastSpaceId = 'connect_last_space_id';

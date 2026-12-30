@@ -6,7 +6,11 @@ import 'package:flutter_pecha/features/practice_count/presentation/widgets/pract
 
 /// The mandala offering on Home.
 class MandalaSection extends StatelessWidget {
-  const MandalaSection({super.key});
+  const MandalaSection({super.key, this.isOpen = true, this.onOpen});
+
+  /// As in [PracticeCountSection].
+  final bool isOpen;
+  final VoidCallback? onOpen;
 
   @override
   Widget build(BuildContext context) => PracticeCountSection(
@@ -14,5 +18,7 @@ class MandalaSection extends StatelessWidget {
     picture: (_) => const MandalaPlate(),
     provider: mandalaCountProvider,
     routeName: 'home-mandala',
+    isOpen: isOpen,
+    onOpen: onOpen,
   );
 }

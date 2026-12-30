@@ -97,12 +97,16 @@ class PracticeAddByHand extends StatefulWidget {
     super.key,
     required this.count,
     required this.subtitle,
+    this.quickMalas,
     required this.onAdd,
     required this.onClose,
   });
 
   final PracticeCount count;
   final String subtitle;
+
+  /// Malas to add with one tap, in place of single rounds.
+  final List<int>? quickMalas;
   final ValueChanged<int> onAdd;
   final VoidCallback onClose;
 
@@ -120,6 +124,18 @@ class _PracticeAddByHandState extends State<PracticeAddByHand> {
     _amount.dispose();
     super.dispose();
   }
+
+  List<(int, String)> _quickOnes(BuildContext context) => switch (widget
+      .quickMalas) {
+    null => [
+      for (final rounds in _quick)
+        (rounds, '+${practiceNumber(context, rounds)}'),
+    ],
+    final quick => [
+      for (final malas in quick)
+        (malas * PracticeCount.mala, context.l10n.guru_yoga_malas(malas)),
+    ],
+  };
 
   void _addToField(int rounds) {
     final amount = practiceParse(_amount.text) + rounds;
@@ -176,7 +192,7 @@ class _PracticeAddByHandState extends State<PracticeAddByHand> {
                 Row(
                   spacing: 8,
                   children: [
-                    for (final rounds in _quick)
+                    for (final (rounds, label) in _quickOnes(context))
                       Expanded(
                         child: TextButton(
                           onPressed: () => _addToField(rounds),
@@ -193,7 +209,8 @@ class _PracticeAddByHandState extends State<PracticeAddByHand> {
                             ),
                           ),
                           child: Text(
-                            '+${practiceNumber(context, rounds)}',
+                            label,
+                            textAlign: TextAlign.center,
                             style: const TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
