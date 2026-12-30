@@ -6160,101 +6160,101 @@ class AppLocalizationsNe extends AppLocalizations {
   String get home_widget_open_app => 'WeBuddhist खोल्नुहोस्';
 
   @override
-  String get four_thoughts_reflect => 'Reflect on this';
+  String get four_thoughts_reflect => 'यसमा चिन्तन गर्नुहोस्';
 
   @override
-  String get four_thoughts_show_image => 'Show thangka';
+  String get four_thoughts_show_image => 'थाङ्का देखाउनुहोस्';
 
   @override
-  String get four_thoughts_show_verse => 'Show verse';
+  String get four_thoughts_show_verse => 'श्लोक देखाउनुहोस्';
 
   @override
-  String get four_thoughts_image_label => 'Thangka painting';
+  String get four_thoughts_image_label => 'थाङ्का चित्र';
 
   @override
-  String get four_thoughts_practice_title => 'Reflect today 🙏';
+  String get four_thoughts_practice_title => 'आज चिन्तन गर्नुहोस् 🙏';
 
   @override
-  String get four_thoughts_practice_partway_title => 'Carry on when you can';
+  String get four_thoughts_practice_partway_title =>
+      'समय मिल्दा जारी राख्नुहोस्';
 
   @override
   String four_thoughts_practice_partway_subtitle(int done) {
-    return '$done of 4 thoughts done. They are kept until midnight.';
+    return '४ मध्ये $done विचार पूरा भए। यी मध्यरातसम्म सुरक्षित रहन्छन्।';
   }
 
   @override
   String four_thoughts_practice_partway_again(int done) {
-    return '$done of 4 thoughts done, if you wish to carry on.';
+    return '४ मध्ये $done विचार पूरा भए। चाहनुहुन्छ भने जारी राख्नुहोस्।';
   }
 
   @override
-  String get four_thoughts_practice_continue => 'Continue';
+  String get four_thoughts_practice_continue => 'जारी राख्नुहोस्';
 
   @override
-  String get four_thoughts_practice_done_title => 'You practised today';
+  String get four_thoughts_practice_done_title => 'आज तपाईंले अभ्यास गर्नुभयो';
 
   @override
   String get four_thoughts_practice_done_subtitle =>
-      'You reflected on all four thoughts.';
+      'तपाईंले चारै विचारमा चिन्तन गर्नुभयो।';
 
   @override
-  String get four_thoughts_practice_again => 'Reflect again';
+  String get four_thoughts_practice_again => 'फेरि चिन्तन गर्नुहोस्';
 
   @override
-  String get four_thoughts_time_begin => 'Begin';
+  String get four_thoughts_time_begin => 'सुरु गर्नुहोस्';
 
   @override
-  String get four_thoughts_leave => 'Leave';
+  String get four_thoughts_leave => 'बाहिर जानुहोस्';
 
   @override
   String four_thoughts_position(int number) {
-    return 'Thought $number of 4';
+    return '४ मध्ये विचार $number';
   }
 
   @override
-  String get four_thoughts_paused => 'Paused';
+  String get four_thoughts_paused => 'रोकिएको';
 
   @override
-  String get four_thoughts_stay => 'Stay as long as you like.';
+  String get four_thoughts_stay => 'जति बेर चाहनुहुन्छ, यहीँ रहनुहोस्।';
 
   @override
-  String get four_thoughts_pause => 'Pause';
+  String get four_thoughts_pause => 'रोक्नुहोस्';
 
   @override
-  String get four_thoughts_resume => 'Resume';
+  String get four_thoughts_resume => 'पुनः सुरु गर्नुहोस्';
 
   @override
-  String get four_thoughts_skip => 'Skip';
+  String get four_thoughts_skip => 'छोड्नुहोस्';
 
   @override
-  String get four_thoughts_next => 'Next thought';
+  String get four_thoughts_next => 'अर्को विचार';
 
   @override
-  String get four_thoughts_dedicate => 'Dedicate your practice';
+  String get four_thoughts_dedicate => 'आफ्नो अभ्यासको पुण्य समर्पण गर्नुहोस्';
 
   @override
   String four_thoughts_days_in_a_row(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'days in a row',
-      one: 'day in a row',
+      other: 'दिन लगातार',
     );
     return '$_temp0';
   }
 
   @override
   String get four_thoughts_sign_in_to_keep =>
-      'Sign in to keep your practice days';
+      'आफ्ना अभ्यासका दिन सुरक्षित राख्न साइन इन गर्नुहोस्';
 
   @override
-  String get refuge_title => 'Refuge and prostrations';
+  String get refuge_title => 'शरणगमन र साष्टाङ्ग प्रणाम';
 
   @override
-  String get refuge_short_title => 'Refuge';
+  String get refuge_short_title => 'शरण';
 
   @override
-  String get refuge_not_started => 'Not started yet';
+  String get refuge_not_started => 'अझै सुरु गरिएको छैन';
 
   @override
   String refuge_total(String total, String goal) {
@@ -6263,161 +6263,160 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String refuge_today(String count) {
-    return '$count today';
+    return 'आज $count';
   }
 
   @override
-  String get refuge_none_today => 'None yet today';
+  String get refuge_none_today => 'आज अहिलेसम्म छैन';
 
   @override
-  String get refuge_add_by_hand => 'Add manually';
+  String get refuge_add_by_hand => 'आफैँ थप्नुहोस्';
 
   @override
-  String get refuge_edit_title => 'Edit count';
+  String get refuge_edit_title => 'गणना सम्पादन गर्नुहोस्';
 
   @override
-  String get refuge_edit_today => 'Today';
+  String get refuge_edit_today => 'आज';
 
   @override
-  String get refuge_edit_today_hint => 'The total changes with it.';
+  String get refuge_edit_today_hint => 'यससँगै कुल सङ्ख्या पनि बदलिन्छ।';
 
   @override
-  String get refuge_edit_total => 'Total so far';
+  String get refuge_edit_total => 'अहिलेसम्मको कुल';
 
   @override
-  String get refuge_so_far => 'How many have you done so far?';
+  String get refuge_so_far => 'अहिलेसम्म कति पूरा गर्नुभयो?';
 
   @override
-  String get refuge_so_far_hint => 'Leave it at 0 if you are starting now.';
+  String get refuge_so_far_hint =>
+      'अहिले सुरु गर्दै हुनुहुन्छ भने ० नै राख्नुहोस्।';
 
   @override
-  String get refuge_goal => 'How many will you do in all?';
+  String get refuge_goal => 'जम्मा कति पूरा गर्नुहुनेछ?';
 
   @override
-  String get refuge_goal_hint => 'Use the number your teacher gave you.';
+  String get refuge_goal_hint => 'तपाईंको गुरुले दिनुभएको सङ्ख्या राख्नुहोस्।';
 
   @override
-  String get refuge_kept_on_phone => 'Your counts stay on this phone.';
+  String get refuge_kept_on_phone => 'तपाईंको गणना यही फोनमा रहन्छ।';
 
   @override
-  String get refuge_start => 'Start counting';
+  String get refuge_start => 'गणना सुरु गर्नुहोस्';
 
   @override
   String refuge_count_line(String total, String goal) {
-    return 'today, $total / $goal in all';
+    return 'आज, कुल $total / $goal';
   }
 
   @override
-  String get refuge_tap_after_round => 'Tap after each round';
+  String get refuge_tap_after_round => 'हरेक पटकपछि ट्याप गर्नुहोस्';
 
   @override
-  String get refuge_tap_anywhere => 'Tap anywhere to count';
+  String get refuge_tap_anywhere => 'गन्न जहाँसुकै ट्याप गर्नुहोस्';
 
   @override
   String refuge_malas_done(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count malas done',
-      one: '1 mala done',
+      other: '$count माला पूरा',
+      one: '$count माला पूरा',
     );
     return '$_temp0';
   }
 
   @override
   String refuge_count_one(String count) {
-    return 'Count one round. $count today';
+    return 'एक पटक गन्नुहोस्। आज $count';
   }
 
   @override
-  String get refuge_bell_at_mala => 'Bell at 108';
+  String get refuge_bell_at_mala => '१०८ मा घण्टी';
 
   @override
-  String get hands_free => 'Hands-free';
+  String get hands_free => 'ह्यान्ड्स-फ्री';
 
   @override
-  String get hands_free_intro =>
-      'Each round counts by itself. You don\'t need to touch the phone.';
+  String get hands_free_intro => 'हरेक पटक आफैँ गनिन्छ। फोन छुनु पर्दैन।';
 
   @override
-  String get hands_free_sound => 'What you hear';
+  String get hands_free_sound => 'तपाईंले सुन्ने आवाज';
 
   @override
-  String get hands_free_chanting => 'Chanting';
+  String get hands_free_chanting => 'पाठको आवाज';
 
   @override
-  String get hands_free_bell => 'Bell only';
+  String get hands_free_bell => 'घण्टी मात्र';
 
   @override
   String get hands_free_chanting_soon =>
-      'Chanting comes when the recording is ready.';
+      'रेकर्डिङ तयार भएपछि पाठको आवाज आउनेछ।';
 
   @override
-  String get hands_free_recite => 'Recite';
+  String get hands_free_recite => 'पाठ';
 
   @override
-  String get hands_free_recite_hint => 'Time for the prayer';
+  String get hands_free_recite_hint => 'प्रार्थनाका लागि समय';
 
   @override
   String hands_free_seconds(int count) {
-    return '$count s';
+    return '$count से.';
   }
 
   @override
   String hands_free_less_time(String part) {
-    return '$part: less time';
+    return '$part: समय घटाउनुहोस्';
   }
 
   @override
   String hands_free_more_time(String part) {
-    return '$part: more time';
+    return '$part: समय बढाउनुहोस्';
   }
 
   @override
-  String get hands_free_stop_after => 'Stop after';
+  String get hands_free_stop_after => 'कति पछि रोक्ने';
 
   @override
-  String get hands_free_no_end => 'I stop it';
+  String get hands_free_no_end => 'म आफैँ रोक्छु';
 
   @override
   String hands_free_all_take(String rounds, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$rounds rounds take about $count minutes',
-      one: '$rounds rounds take about 1 minute',
+      other: '$rounds पटकलाई करिब $count मिनेट लाग्छ',
     );
     return '$_temp0';
   }
 
   @override
   String hands_free_one_takes(int count) {
-    return 'One round takes $count seconds';
+    return 'एक पटकलाई $count सेकेन्ड लाग्छ';
   }
 
   @override
-  String get hands_free_start => 'Start';
+  String get hands_free_start => 'सुरु गर्नुहोस्';
 
   @override
-  String get hands_free_start_now => 'Start now';
+  String get hands_free_start_now => 'अहिले सुरु गर्नुहोस्';
 
   @override
-  String get hands_free_ready => 'Get ready';
+  String get hands_free_ready => 'तयार हुनुहोस्';
 
   @override
-  String get hands_free_ready_hint => 'Put the phone where you can hear it';
+  String get hands_free_ready_hint => 'आवाज सुनिने ठाउँमा फोन राख्नुहोस्';
 
   @override
-  String get hands_free_seconds_unit => 'seconds';
+  String get hands_free_seconds_unit => 'सेकेन्ड';
 
   @override
   String hands_free_next_part(String part, int count) {
-    return '$part in $count';
+    return '$count सेकेन्डमा: $part';
   }
 
   @override
   String hands_free_next_round(int count) {
-    return 'Next round in $count';
+    return '$count सेकेन्डमा अर्को पटक';
   }
 
   @override
@@ -6426,285 +6425,279 @@ class AppLocalizationsNe extends AppLocalizations {
   }
 
   @override
-  String get hands_free_rounds_unit => 'rounds';
+  String get hands_free_rounds_unit => 'पटक';
 
   @override
-  String get hands_free_rounds_done => 'rounds done';
+  String get hands_free_rounds_done => 'पटक पूरा भयो';
 
   @override
-  String get hands_free_paused_hint => 'The round goes on from here';
+  String get hands_free_paused_hint => 'यहीँबाट जारी रहन्छ';
 
   @override
-  String get hands_free_rounds_title => 'Rounds';
+  String get hands_free_rounds_title => 'कति पटक';
 
   @override
-  String get hands_free_fewer_rounds => 'One round less';
+  String get hands_free_fewer_rounds => 'एक पटक कम';
 
   @override
-  String get hands_free_more_rounds => 'One round more';
+  String get hands_free_more_rounds => 'एक पटक बढी';
 
   @override
   String hands_free_total(String today, String total, String goal) {
-    return '$today today, $total / $goal in all';
+    return 'आज $today, कुल $total / $goal';
   }
 
   @override
-  String get hands_free_rest => 'Rest for a moment';
+  String get hands_free_rest => 'एकछिन विश्राम गर्नुहोस्';
 
   @override
   String hands_free_again(String count) {
-    return '$count more';
+    return 'अझै $count';
   }
 
   @override
-  String get hands_free_dedicate => 'Dedicate';
+  String get hands_free_dedicate => 'समर्पण गर्नुहोस्';
 
   @override
-  String get refuge_hands_free_act => 'Prostrate';
+  String get refuge_hands_free_act => 'प्रणाम';
 
   @override
-  String get refuge_hands_free_act_hint => 'Time to bow down and stand up';
+  String get refuge_hands_free_act_hint => 'ढोग्ने र उठ्ने समय';
 
   @override
   String get refuge_hands_free_sound_hint =>
-      'A bell starts each round, and a click tells you to prostrate.';
+      'घण्टीले हरेक पटक सुरु हुन्छ, र टिक आवाजमा प्रणाम गर्नुहोस्।';
 
   @override
-  String get refuge_finish => 'Finish';
+  String get refuge_finish => 'समाप्त गर्नुहोस्';
 
   @override
-  String get refuge_add_subtitle =>
-      'For rounds you counted on a mala or away from your phone.';
+  String get refuge_add_subtitle => 'माला वा फोनबिना गनेका लागि।';
 
   @override
-  String get refuge_add_question => 'How many?';
+  String get refuge_add_question => 'कति?';
 
   @override
   String refuge_new_total(String total, String goal) {
-    return 'New total: $total / $goal';
+    return 'नयाँ कुल: $total / $goal';
   }
 
   @override
   String refuge_add_amount(String count) {
-    return 'Add $count';
+    return '$count थप्नुहोस्';
   }
 
   @override
-  String get refuge_enter_number => 'Enter a number';
+  String get refuge_enter_number => 'सङ्ख्या लेख्नुहोस्';
 
   @override
   String refuge_added(String count) {
-    return '$count added';
+    return '$count थपियो';
   }
 
   @override
-  String get refuge_today_label => 'today';
+  String get refuge_today_label => 'आज';
 
   @override
   String refuge_to_go(String count) {
-    return '$count to go';
+    return '$count बाँकी';
   }
 
   @override
-  String get refuge_complete => 'Complete';
+  String get refuge_complete => 'पूरा भयो';
 
   @override
-  String get refuge_keep_counting => 'Keep counting';
+  String get refuge_keep_counting => 'गणना जारी राख्नुहोस्';
 
   @override
-  String get vajrasattva_title => 'Vajrasattva';
+  String get vajrasattva_title => 'वज्रसत्त्व';
 
   @override
-  String get vajrasattva_so_far => 'How many long mantras so far?';
+  String get vajrasattva_so_far => 'अहिलेसम्म कति लामो मन्त्र पूरा भए?';
 
   @override
-  String get vajrasattva_begin_mantra => 'Begin the mantra';
+  String get vajrasattva_begin_mantra => 'मन्त्र सुरु गर्नुहोस्';
 
   @override
-  String get vajrasattva_tap_after => 'Tap after each mantra';
+  String get vajrasattva_tap_after => 'हरेक मन्त्रपछि ट्याप गर्नुहोस्';
 
   @override
   String vajrasattva_count_one(String count) {
-    return 'Count one mantra. $count today';
+    return 'एक मन्त्र गन्नुहोस्। आज $count';
   }
 
   @override
-  String get vajrasattva_larger_text => 'Larger text';
+  String get vajrasattva_larger_text => 'ठूलो पाठ';
 
   @override
   String get vajrasattva_add_subtitle =>
-      'For mantras counted on a mala, 108 a round.';
+      'मालामा गनेका मन्त्रका लागि, एक मालामा १०८।';
 
   @override
-  String get vajrasattva_confess => 'Confess';
+  String get vajrasattva_confess => 'पाप-देशना';
 
   @override
-  String get vajrasattva_purified => 'Purified';
+  String get vajrasattva_purified => 'शुद्ध भयो';
 
   @override
   String get vajrasattva_recite_short =>
-      'You and all beings become Vajrasattva. Recite a few times:';
+      'तपाईं र सबै प्राणी वज्रसत्त्व बन्छन्। केही पटक जप्नुहोस्:';
 
   @override
-  String get mandala_title => 'Mandala offering';
+  String get mandala_title => 'मण्डल अर्पण';
 
   @override
-  String get mandala_short_title => 'Mandala';
+  String get mandala_short_title => 'मण्डल';
 
   @override
   String get mandala_plate =>
-      'The offering plate from above, with seven numbered heaps';
+      'माथिबाट देखिने अर्पणको थाली, जसमा सात नम्बर लगाइएका थुप्रा छन्';
 
   @override
   String get mandala_heaps =>
-      '1 Mount Meru, 2 to 5 the four continents, 6 the sun, 7 the moon';
+      '१ मेरु पर्वत, २ देखि ५ चार महाद्वीप, ६ सूर्य, ७ चन्द्रमा';
 
   @override
-  String get mandala_begin => 'Begin offering';
+  String get mandala_begin => 'अर्पण सुरु गर्नुहोस्';
 
   @override
-  String get mandala_tap_after => 'Tap after each offering';
+  String get mandala_tap_after => 'हरेक अर्पणपछि ट्याप गर्नुहोस्';
 
   @override
   String mandala_count_one(String count) {
-    return 'Count one offering. $count today';
+    return 'एक अर्पण गन्नुहोस्। आज $count';
   }
 
   @override
-  String get mandala_add_subtitle =>
-      'For offerings you counted on a mala or away from your phone.';
+  String get mandala_add_subtitle => 'माला वा फोनबिना गनेका अर्पणका लागि।';
 
   @override
   String get mandala_hands_free_intro =>
-      'Each round counts by itself. Both hands stay free for the plate.';
+      'हरेक पटक आफैँ गनिन्छ। दुवै हात थालीका लागि खाली रहन्छन्।';
 
   @override
-  String get mandala_hands_free_offer => 'Offer';
+  String get mandala_hands_free_offer => 'अर्पण';
 
   @override
-  String get mandala_hands_free_offer_hint => 'Recite and place the heaps';
+  String get mandala_hands_free_offer_hint => 'पाठ गर्दै थुप्रा राख्नुहोस्';
 
   @override
-  String get mandala_hands_free_clear => 'Clear';
+  String get mandala_hands_free_clear => 'सफा गर्ने';
 
   @override
-  String get mandala_hands_free_clear_hint => 'Wipe the plate clean';
+  String get mandala_hands_free_clear_hint => 'थाली पुछेर सफा गर्नुहोस्';
 
   @override
-  String get mandala_hands_free_clear_now => 'Clear the plate';
+  String get mandala_hands_free_clear_now => 'थाली सफा गर्नुहोस्';
 
   @override
   String get mandala_hands_free_sound_hint =>
-      'A bell starts each round, and a click tells you to clear the plate.';
+      'घण्टीले हरेक पटक सुरु हुन्छ, र टिक आवाजमा थाली सफा गर्नुहोस्।';
 
   @override
-  String get guru_yoga_title => 'Guru yoga';
+  String get guru_yoga_title => 'गुरु योग';
 
   @override
-  String get guru_yoga_so_far => 'How many mantras so far?';
+  String get guru_yoga_so_far => 'अहिलेसम्म कति मन्त्र पूरा भए?';
 
   @override
-  String get guru_yoga_see => 'See';
+  String get guru_yoga_see => 'ध्यानमा हेर्नुहोस्';
 
   @override
-  String get guru_yoga_see_hint => 'The master sits above your head.';
+  String get guru_yoga_see_hint => 'गुरु तपाईंको शिरमाथि विराजमान हुनुहुन्छ।';
 
   @override
-  String get guru_yoga_invite => 'Invite';
+  String get guru_yoga_invite => 'आह्वान गर्नुहोस्';
 
   @override
-  String get guru_yoga_invite_hint => 'Recite the seven lines 3 or 7 times.';
+  String get guru_yoga_invite_hint => 'सात पङ्क्ति ३ वा ७ पटक पाठ गर्नुहोस्।';
 
   @override
-  String get guru_yoga_offer => 'Offer';
+  String get guru_yoga_offer => 'अर्पण गर्नुहोस्';
 
   @override
-  String get guru_yoga_offer_hint => 'The seven branches.';
+  String get guru_yoga_offer_hint => 'सात अङ्गको अर्पण।';
 
   @override
-  String get guru_yoga_pray => 'Pray';
+  String get guru_yoga_pray => 'प्रार्थना गर्नुहोस्';
 
   @override
-  String get guru_yoga_pray_hint => 'Let light and nectar flow into you.';
+  String get guru_yoga_pray_hint => 'प्रकाश र अमृतलाई आफूभित्र बग्न दिनुहोस्।';
 
   @override
-  String get guru_yoga_receive => 'Receive';
+  String get guru_yoga_receive => 'ग्रहण गर्नुहोस्';
 
   @override
-  String get guru_yoga_receive_hint =>
-      'Three lights come from the master to you.';
+  String get guru_yoga_receive_hint => 'गुरुबाट तीन प्रकाश तपाईंसम्म आउँछन्।';
 
   @override
-  String get guru_yoga_forehead => 'Forehead';
+  String get guru_yoga_forehead => 'निधार';
 
   @override
-  String get guru_yoga_throat => 'Throat';
+  String get guru_yoga_throat => 'कण्ठ';
 
   @override
-  String get guru_yoga_heart => 'Heart';
+  String get guru_yoga_heart => 'हृदय';
 
   @override
-  String get guru_yoga_picture =>
-      'The master with his consort, from the painting';
+  String get guru_yoga_picture => 'चित्रबाट: सङ्गिनीसहित गुरु';
 
   @override
-  String get guru_yoga_next => 'Next';
+  String get guru_yoga_next => 'अर्को';
 
   @override
-  String get guru_yoga_to_mantra => 'Go to the mantra';
+  String get guru_yoga_to_mantra => 'मन्त्रमा जानुहोस्';
 
   @override
-  String get guru_yoga_recite_mantra => 'Recite the mantra';
+  String get guru_yoga_recite_mantra => 'मन्त्र जप्नुहोस्';
 
   @override
-  String get guru_yoga_one_mantra => '1 mantra';
+  String get guru_yoga_one_mantra => '१ मन्त्र';
 
   @override
-  String get guru_yoga_tap_counts => 'One tap counts';
+  String get guru_yoga_tap_counts => 'एक ट्यापमा गन्ने';
 
   @override
-  String get guru_yoga_tap_after_mala => 'Tap after each mala';
+  String get guru_yoga_tap_after_mala => 'हरेक मालापछि ट्याप गर्नुहोस्';
 
   @override
-  String get guru_yoga_mantras => 'Mantras';
+  String get guru_yoga_mantras => 'मन्त्र';
 
   @override
-  String get guru_yoga_fewer_mantras => 'One mantra less';
+  String get guru_yoga_fewer_mantras => 'एक मन्त्र कम';
 
   @override
-  String get guru_yoga_more_mantras => 'One mantra more';
+  String get guru_yoga_more_mantras => 'एक मन्त्र बढी';
 
   @override
-  String get guru_yoga_mantras_done => 'mantras done';
+  String get guru_yoga_mantras_done => 'मन्त्र पूरा भए';
 
   @override
-  String get guru_yoga_add_subtitle =>
-      'For mantras you counted on a mala or away from your phone.';
+  String get guru_yoga_add_subtitle => 'माला वा फोनबिना गनेका मन्त्रका लागि।';
 
   @override
   String get guru_yoga_hands_free_intro =>
-      'Recite along with a steady beat. Each mantra counts by itself.';
+      'एकनास तालसँगै जप गर्नुहोस्। हरेक मन्त्र आफैँ गनिन्छ।';
 
   @override
-  String get guru_yoga_hands_free_pace => 'Pace';
+  String get guru_yoga_hands_free_pace => 'गति';
 
   @override
-  String get guru_yoga_hands_free_pace_hint => 'Time for one mantra';
+  String get guru_yoga_hands_free_pace_hint => 'एक मन्त्रको समय';
 
   @override
   String get guru_yoga_hands_free_sound_hint =>
-      'A click starts each mantra, and a bell each mala.';
+      'हरेक मन्त्र टिक आवाजले र हरेक माला घण्टीले सुरु हुन्छ।';
 
   @override
-  String get guru_yoga_paused_hint => 'The mala goes on from here';
+  String get guru_yoga_paused_hint => 'माला यहीँबाट जारी रहन्छ';
 
   @override
   String guru_yoga_malas(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count malas',
-      one: '1 mala',
+      other: '$count माला',
     );
     return '$_temp0';
   }
@@ -6714,25 +6707,24 @@ class AppLocalizationsNe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count more malas',
-      one: '1 more mala',
+      other: 'अझै $count माला',
     );
     return '$_temp0';
   }
 
   @override
   String guru_yoga_mala(int number) {
-    return 'Mala $number';
+    return 'माला $number';
   }
 
   @override
   String guru_yoga_mala_of(int number, int count) {
-    return 'Mala $number / $count';
+    return 'माला $number / $count';
   }
 
   @override
   String guru_yoga_count(String amount, String count) {
-    return 'Count $amount. $count today';
+    return '$amount गन्नुहोस्। आज $count';
   }
 
   @override
@@ -6740,33 +6732,32 @@ class AppLocalizationsNe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'About $count minutes for $malas',
-      one: 'About 1 minute for $malas',
+      other: '$malas: करिब $count मिनेट',
     );
     return '$_temp0';
   }
 
   @override
   String get guru_yoga_hands_free_voice_hint =>
-      'The voice repeats the mantra, and a bell starts each mala.';
+      'आवाजले मन्त्र दोहोर्‍याउँछ, र हरेक माला घण्टीले सुरु हुन्छ।';
 
   @override
-  String get practice_voice_on => 'Turn the chanting on';
+  String get practice_voice_on => 'पाठको आवाज खोल्नुहोस्';
 
   @override
-  String get practice_voice_off => 'Turn the chanting off';
+  String get practice_voice_off => 'पाठको आवाज बन्द गर्नुहोस्';
 
   @override
-  String get practice_voice_speed => 'Speed';
+  String get practice_voice_speed => 'गति';
 
   @override
-  String get practice_voice_speed_hint => 'How fast the voice recites';
+  String get practice_voice_speed_hint => 'आवाजले कति छिटो पाठ गर्छ';
 
   @override
-  String get practice_voice_slower => 'Slower';
+  String get practice_voice_slower => 'ढिलो';
 
   @override
-  String get practice_voice_faster => 'Faster';
+  String get practice_voice_faster => 'छिटो';
 
   @override
   String practice_voice_speed_value(String speed) {
@@ -6775,41 +6766,41 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String practice_path_number(String number, String count) {
-    return 'Practice $number / $count';
+    return 'अभ्यास $number / $count';
   }
 
   @override
-  String get practice_path_ready => 'Ready to start';
+  String get practice_path_ready => 'सुरु गर्न तयार';
 
   @override
   String practice_path_opens_after(String practice) {
-    return 'Opens after $practice';
+    return 'यसपछि खुल्छ: $practice';
   }
 
   @override
   String practice_path_completed(String count) {
-    return '$count completed';
+    return '$count पूरा भयो';
   }
 
   @override
-  String get practice_path_step_reached => 'You reached this step';
+  String get practice_path_step_reached => 'तपाईं यो चरणमा पुग्नुभयो';
 
   @override
   String practice_path_reached(String count) {
-    return 'You reached $count';
+    return 'तपाईं $count मा पुग्नुभयो';
   }
 
   @override
-  String get practice_path_more => 'Add or edit';
+  String get practice_path_more => 'थप्नुहोस् वा सम्पादन गर्नुहोस्';
 
   @override
   String practice_path_locked_message(String practice) {
-    return 'It comes after $practice. If your teacher has already given it to you, you can open it now.';
+    return 'यो “$practice” पछि आउँछ। तपाईंको गुरुले यो पहिले नै दिनुभएको छ भने अहिले खोल्न सक्नुहुन्छ।';
   }
 
   @override
-  String get practice_path_open_now => 'Open it now';
+  String get practice_path_open_now => 'अहिले खोल्नुहोस्';
 
   @override
-  String get practice_path_not_yet => 'Not yet';
+  String get practice_path_not_yet => 'अहिले होइन';
 }
