@@ -6172,12 +6172,6 @@ class AppLocalizationsNe extends AppLocalizations {
   String get four_thoughts_image_label => 'Thangka painting';
 
   @override
-  String get four_thoughts_sound_on => 'Turn sound on';
-
-  @override
-  String get four_thoughts_sound_off => 'Turn sound off';
-
-  @override
   String get four_thoughts_practice_title => 'Reflect today 🙏';
 
   @override
@@ -6207,35 +6201,6 @@ class AppLocalizationsNe extends AppLocalizations {
   String get four_thoughts_practice_again => 'Reflect again';
 
   @override
-  String get four_thoughts_time_title => 'How long for each thought?';
-
-  @override
-  String get four_thoughts_time_subtitle =>
-      'A bell sounds when the time is up, so you can close your eyes.';
-
-  @override
-  String four_thoughts_time_minutes(int minutes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      minutes,
-      locale: localeName,
-      other: '$minutes minutes',
-      one: '1 minute',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String four_thoughts_time_total(int minutes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      minutes,
-      locale: localeName,
-      other: '$minutes minutes',
-      one: '1 minute',
-    );
-    return '$_temp0 in all';
-  }
-
-  @override
   String get four_thoughts_time_begin => 'Begin';
 
   @override
@@ -6259,13 +6224,13 @@ class AppLocalizationsNe extends AppLocalizations {
   String get four_thoughts_resume => 'Resume';
 
   @override
+  String get four_thoughts_skip => 'Skip';
+
+  @override
   String get four_thoughts_next => 'Next thought';
 
   @override
   String get four_thoughts_dedicate => 'Dedicate your practice';
-
-  @override
-  String get four_thoughts_dedicate_finish => 'Dedicate and finish';
 
   @override
   String four_thoughts_days_in_a_row(int count) {
@@ -6276,17 +6241,6 @@ class AppLocalizationsNe extends AppLocalizations {
       one: 'day in a row',
     );
     return '$_temp0';
-  }
-
-  @override
-  String four_thoughts_days_total(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'days practised in total',
-      one: 'day practised in total',
-    );
-    return '$_temp0. This number never goes down.';
   }
 
   @override

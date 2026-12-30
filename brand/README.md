@@ -24,7 +24,7 @@ All keys are flat in `brand.json`. Text and colours are JSON strings, colours as
 | `BRAND_WORDMARK_FIRST`, `BRAND_WORDMARK_SECOND` | The two words of the splash screen wordmark; the second may be empty |
 | `BRAND_LOGO_ASSET` | The logo image, in a folder `pubspec.yaml` lists under `assets:` ([Images](#images)). Empty: the app's first letter in a circle |
 | `BRAND_FOUR_THOUGHTS_IMAGE` | The image behind the four thoughts, in the same kind of folder. Empty: a plain dark background |
-| `BRAND_FOUR_THOUGHTS_AUDIO` | The music behind the four thoughts (`.m4a`), in the same folder; it repeats, so let it end in silence. Give a new recording a new file name. Empty: no music |
+| `BRAND_FOUR_THOUGHTS_AUDIO` | The recordings that guide the four thoughts (`.mp3` or `.m4a`), in the same folder: four files, comma-separated, in the order human life, impermanence, karma, samsara. Give a new recording a new file name. Empty: the thoughts are only read |
 | `BRAND_LANGUAGES` | Interface languages, comma-separated: any of `en,zh,zh-Hans,bo,hi,mr,mn,ne,th,my,vi,si,it` |
 | `BRAND_COLOR_PRIMARY` … `_PRIMARY_SURFACE` | The main colour and its shades: light (20% white), dark (25% black), darkest (42% black), container (90% white), surface (95% white) |
 | `BRAND_COLOR_SURFACE_LIGHT` | The light theme's background |

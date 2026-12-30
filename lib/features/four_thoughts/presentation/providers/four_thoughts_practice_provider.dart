@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter_pecha/core/storage/preferences_service.dart';
 import 'package:flutter_pecha/core/storage/storage_keys.dart';
 import 'package:flutter_pecha/features/auth/presentation/providers/state_providers.dart';
 import 'package:flutter_pecha/features/four_thoughts/domain/four_thoughts_practice.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/services/four_thoughts_recording.dart';
 import 'package:flutter_pecha/features/home/presentation/providers/use_case_providers.dart';
 import 'package:flutter_pecha/features/more/domain/entities/user_stats.dart';
 import 'package:flutter_pecha/features/more/presentation/providers/use_case_providers.dart';
@@ -46,9 +48,6 @@ class FourThoughtsPracticeNotifier extends StateNotifier<FourThoughtsPractice> {
     if (mounted && !_changed) state = FourThoughtsPractice.decode(stored);
   }
 
-  void setMinutes(int minutes) =>
-      _save(state.at(_now()).copyWith(minutes: minutes));
-
   /// [count] thoughts of this round are done.
   void setDone(int count) => _save(state.at(_now()).copyWith(done: count));
 
@@ -64,7 +63,19 @@ class FourThoughtsPracticeNotifier extends StateNotifier<FourThoughtsPractice> {
   }
 }
 
-/// Rings when the time for a thought is up.
+/// The brand's recordings, one for each thought.
+final fourThoughtsAudioProvider = Provider<List<String>>(
+  (ref) => Brand.fourThoughtsAudio,
+);
+
+final fourThoughtsRecordingProvider =
+    Provider.autoDispose<FourThoughtsRecording>((ref) {
+      final recording = FourThoughtsRecordingPlayer();
+      ref.onDispose(recording.dispose);
+      return recording;
+    });
+
+/// Rings when a thought's recording has ended.
 final fourThoughtsBellProvider = Provider.autoDispose<TimerBellPlayer>((ref) {
   final bell = TimerSoundPlayer();
   ref.onDispose(bell.dispose);

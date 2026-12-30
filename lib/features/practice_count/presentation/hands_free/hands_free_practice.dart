@@ -3,10 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/constants/app_assets.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
-import 'package:flutter_pecha/core/theme/app_colors.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/providers/four_thoughts_practice_provider.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_buttons.dart';
-import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_image.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_page.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/practice_language_button.dart';
@@ -145,10 +143,11 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
     final recite = widget.words.recite ?? l10n.hands_free_recite;
     final actNow = widget.words.actNow ?? widget.words.act;
     final picture = widget.picture;
+    final colors = FourThoughtsColors.of(context);
     return DefaultTextStyle.merge(
-      style: const TextStyle(color: AppColors.surfaceWhite),
+      style: TextStyle(color: colors.text),
       child: FourThoughtsPage(
-        color: fourThoughtsBackground,
+        color: colors.ground,
         fills: true,
         sidePadding: PracticePage.sidePadding,
         leading: FourThoughtsRoundButton(
@@ -165,7 +164,7 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
           ),
         ),
         trailing: PracticeLanguageButton(
-          style: FourThoughtsRoundButton.style,
+          style: FourThoughtsRoundButton.style(context),
           iconSize: FourThoughtsRoundButton.iconSize,
         ),
         footer: _buildFooter(context, run),
@@ -194,7 +193,7 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
                   fontWeight: FontWeight.w600,
                   color:
                       stage == HandsFreeStage.running && run.isReciting
-                          ? fourThoughtsGold
+                          ? colors.goldText
                           : null,
                 ),
               ),
@@ -202,21 +201,15 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
             const SizedBox(height: 2),
             _Line(
               height: 20,
-              child: Text(
-                switch (stage) {
-                  HandsFreeStage.ready => l10n.hands_free_ready_hint,
-                  HandsFreeStage.running =>
-                    run.isReciting
-                        ? l10n.hands_free_next_part(actNow, run.secondsLeft)
-                        : l10n.hands_free_next_round(run.secondsLeft),
-                  HandsFreeStage.paused => l10n.hands_free_paused_hint,
-                  HandsFreeStage.done => '\u00a0',
-                },
-                style: const TextStyle(
-                  fontSize: 14,
-                  color: fourThoughtsSecondaryText,
-                ),
-              ),
+              child: Text(switch (stage) {
+                HandsFreeStage.ready => l10n.hands_free_ready_hint,
+                HandsFreeStage.running =>
+                  run.isReciting
+                      ? l10n.hands_free_next_part(actNow, run.secondsLeft)
+                      : l10n.hands_free_next_round(run.secondsLeft),
+                HandsFreeStage.paused => l10n.hands_free_paused_hint,
+                HandsFreeStage.done => '\u00a0',
+              }, style: TextStyle(fontSize: 14, color: colors.softText)),
             ),
             if (picture != null) ...[
               const SizedBox(height: 10),
@@ -252,7 +245,7 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 6, 10, 6),
       decoration: BoxDecoration(
-        color: fourThoughtsMaroon,
+        color: Theme.of(context).colorScheme.surfaceContainer,
         borderRadius: BorderRadius.circular(18),
       ),
       child: Column(
@@ -293,9 +286,9 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
             practiceNumber(context, count.goal),
           ),
           textAlign: TextAlign.center,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 14,
-            color: fourThoughtsSecondaryText,
+            color: FourThoughtsColors.of(context).softText,
           ),
         ),
         switch (run.stage) {
@@ -372,6 +365,7 @@ class _Circle extends StatelessWidget {
                           painter: HandsFreeRingPainter(
                             run.progress,
                             split: run.split,
+                            colors: FourThoughtsColors.of(context),
                           ),
                           child: Padding(
                             // The ring, and some space inside it.
@@ -405,6 +399,7 @@ class _Number extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final colors = FourThoughtsColors.of(context);
     final (number, unit) = switch (run.stage) {
       HandsFreeStage.ready => (run.secondsLeft, l10n.hands_free_seconds_unit),
       HandsFreeStage.done => (run.rounds, l10n.hands_free_rounds_done),
@@ -417,12 +412,13 @@ class _Number extends StatelessWidget {
     final texts = [
       Text(
         practiceNumber(context, number),
-        style: fourThoughtsTitleStyle(context, size: isLine ? 38 : 104),
+        style: fourThoughtsTitleStyle(
+          context,
+          size: isLine ? 38 : 104,
+          color: colors.text,
+        ),
       ),
-      Text(
-        unit,
-        style: const TextStyle(fontSize: 17, color: fourThoughtsSecondaryText),
-      ),
+      Text(unit, style: TextStyle(fontSize: 17, color: colors.softText)),
     ];
     return isLine
         ? Row(

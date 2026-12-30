@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_buttons.dart';
 
 /// One page of a practice: [trailing] at the top right, [child],
 /// which scrolls when it doesn't fit, and [footer], always in view.
@@ -13,7 +12,7 @@ class FourThoughtsPage extends StatelessWidget {
     this.sidePadding = 20,
     this.leading,
     this.middle,
-    this.trailing = const FourThoughtsSoundButton.screen(),
+    this.trailing,
     this.footer,
     this.alignment = Alignment.center,
     this.scrolls = true,
@@ -30,8 +29,7 @@ class FourThoughtsPage extends StatelessWidget {
   final Widget? leading;
   final Widget? middle;
 
-  /// The speaker button, unless another takes its place.
-  final Widget trailing;
+  final Widget? trailing;
   final Widget? footer;
   final Alignment alignment;
 
@@ -68,7 +66,7 @@ class FourThoughtsPage extends StatelessWidget {
                         children: [
                           if (leading case final leading?) leading,
                           Expanded(child: middle ?? const SizedBox.shrink()),
-                          trailing,
+                          if (trailing case final trailing?) trailing,
                         ],
                       ),
                 ),
