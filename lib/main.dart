@@ -29,7 +29,9 @@ import 'package:flutter_pecha/core/services/airbridge_deep_link_service.dart';
 import 'package:flutter_pecha/core/deep_linking/space_entry_coordinator.dart';
 import 'package:flutter_pecha/core/services/service_providers.dart';
 import 'package:flutter_pecha/core/theme/theme_notifier.dart';
+import 'package:flutter_pecha/core/storage/preferences_service.dart';
 import 'package:flutter_pecha/core/storage/server_switch_cleanup.dart';
+import 'package:flutter_pecha/core/storage/storage_keys.dart';
 import 'package:flutter_pecha/core/utils/app_logger.dart';
 import 'package:flutter_pecha/env.dart';
 import 'package:flutter_pecha/features/notifications/data/models/notification_nav.dart';
@@ -292,9 +294,14 @@ Future<ProviderContainer> initServices({bool reportCrashes = true}) async {
     await Future.wait([
       container.read(themeModeProvider.notifier).ensureInitialized(),
       container.read(localeProvider.notifier).ensureInitialized(),
+      // Loads the preferences, so the splash can read synchronously which of
+      // the four thoughts the last launch showed.
+      SharedPreferencesService.instance.containsKey(
+        StorageKeys.fourThoughtsLaunch,
+      ),
     ]);
   } catch (e) {
-    _logger.warning('Error preloading theme and language: $e');
+    _logger.warning('Error preloading theme, language and launch thought: $e');
   }
 
   // Set container reference for notification navigation

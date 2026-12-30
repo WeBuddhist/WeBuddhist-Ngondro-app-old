@@ -244,6 +244,12 @@ abstract final class Brand {
     'BRAND_FEATURE_FOUR_THOUGHTS',
   );
 
+  /// The launch screen turns the logo and shows one of the four thoughts,
+  /// instead of the tagline. Built for Ngondro too.
+  static const bool featureFourThoughtsLaunch = bool.fromEnvironment(
+    'BRAND_FEATURE_FOUR_THOUGHTS_LAUNCH',
+  );
+
   /// The refuge counter. Built for Ngondro too.
   static const bool featureRefuge = bool.fromEnvironment(
     'BRAND_FEATURE_REFUGE',
@@ -298,6 +304,7 @@ abstract final class Brand {
     BrandFeature.poems => featurePoems,
     BrandFeature.learn => featureLearn,
     BrandFeature.fourThoughts => featureFourThoughts,
+    BrandFeature.fourThoughtsLaunch => featureFourThoughtsLaunch,
     BrandFeature.refuge => featureRefuge,
     BrandFeature.vajrasattva => featureVajrasattva,
     BrandFeature.mandala => featureMandala,
@@ -354,6 +361,7 @@ abstract final class Brand {
     'BRAND_FEATURE_POEMS': featurePoems,
     'BRAND_FEATURE_LEARN': featureLearn,
     'BRAND_FEATURE_FOUR_THOUGHTS': featureFourThoughts,
+    'BRAND_FEATURE_FOUR_THOUGHTS_LAUNCH': featureFourThoughtsLaunch,
     'BRAND_FEATURE_REFUGE': featureRefuge,
     'BRAND_FEATURE_VAJRASATTVA': featureVajrasattva,
     'BRAND_FEATURE_MANDALA': featureMandala,
@@ -381,6 +389,7 @@ enum BrandFeature {
   poems,
   learn,
   fourThoughts,
+  fourThoughtsLaunch,
   refuge,
   vajrasattva,
   mandala,

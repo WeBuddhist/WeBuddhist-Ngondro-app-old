@@ -267,6 +267,9 @@ class StorageKeys {
   /// how far today's practice has come.
   static const String fourThoughtsPractice = 'four_thoughts_practice';
 
+  /// Which of the four thoughts (0 to 3) the last launch showed.
+  static const String fourThoughtsLaunch = 'four_thoughts_launch';
+
   /// The practice texts are shown in English, not in Tibetan.
   static const String practiceInEnglish = 'practice_in_english';
 
