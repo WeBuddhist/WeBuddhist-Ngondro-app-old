@@ -6667,4 +6667,44 @@ class AppLocalizationsTh extends AppLocalizations {
   String practice_voice_speed_value(String speed) {
     return '$speed×';
   }
+
+  @override
+  String practice_path_number(String number, String count) {
+    return 'Practice $number / $count';
+  }
+
+  @override
+  String get practice_path_ready => 'Ready to start';
+
+  @override
+  String practice_path_opens_after(String practice) {
+    return 'Opens after $practice';
+  }
+
+  @override
+  String practice_path_completed(String count) {
+    return '$count completed';
+  }
+
+  @override
+  String get practice_path_step_reached => 'You reached this step';
+
+  @override
+  String practice_path_reached(String count) {
+    return 'You reached $count';
+  }
+
+  @override
+  String get practice_path_more => 'Add or edit';
+
+  @override
+  String practice_path_locked_message(String practice) {
+    return 'It comes after $practice. If your teacher has already given it to you, you can open it now.';
+  }
+
+  @override
+  String get practice_path_open_now => 'Open it now';
+
+  @override
+  String get practice_path_not_yet => 'Not yet';
 }

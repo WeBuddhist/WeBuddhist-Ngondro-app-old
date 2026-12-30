@@ -1,4 +1,5 @@
 import 'package:flutter_pecha/core/brand/brand.dart';
+import 'package:flutter_pecha/features/practice_path/domain/practice_path.dart';
 import 'package:flutter/material.dart';
 
 /// Constants used in the HomeScreen
@@ -27,7 +28,9 @@ class HomeScreenConstants {
   /// tabs. What's left holds today's practice with its button, and the counts
   /// of refuge, Vajrasattva, the mandala offering and guru yoga.
   static const double fourThoughtsHeightShare =
-      Brand.featureGuruYoga
+      practicePathIsOn
+          ? 0.68
+          : Brand.featureGuruYoga
           ? 0.32
           : Brand.featureMandala
           ? 0.36

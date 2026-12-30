@@ -416,7 +416,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       child: HomeLeadSections(
                         fourThoughts:
                             Brand.featureFourThoughts ||
-                                    HomePracticeCounts.enabled.isNotEmpty
+                                    HomePracticeCounts.isShown
                                 ? Padding(
                                   padding: const EdgeInsets.fromLTRB(
                                     16,
@@ -444,7 +444,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                             ],
                                           ),
                                         ),
-                                      if (HomePracticeCounts.enabled.isNotEmpty)
+                                      if (HomePracticeCounts.isShown)
                                         const HomePracticeCounts(),
                                     ],
                                   ),
