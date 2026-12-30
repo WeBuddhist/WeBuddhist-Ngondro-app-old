@@ -299,6 +299,10 @@ class StorageKeys {
   /// How many mantras of guru yoga one tap counts: 1, or 108.
   static const String guruYogaTap = 'guru_yoga_tap';
 
+  /// Whether the recording of guru yoga's mantra is heard, and how fast.
+  static const String guruYogaVoiceOn = 'guru_yoga_voice_on';
+  static const String guruYogaVoiceSpeed = 'guru_yoga_voice_speed';
+
   /// The counted practice whose card is open on Home, by the name of its
   /// [BrandFeature].
   static const String homeOpenPractice = 'home_open_practice';

@@ -18,9 +18,11 @@ import 'package:flutter_pecha/features/practice_count/presentation/hands_free/ha
 import 'package:flutter_pecha/features/practice_count/presentation/hands_free/hands_free_setup.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/providers/hands_free_settings_provider.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/providers/practice_count_notifier.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/services/practice_voice.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_beads.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_numbers.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_page.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_voice_control.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// A practice whose rounds count by themselves: set it up, get ready, and
@@ -34,6 +36,7 @@ class HandsFreePractice extends ConsumerStatefulWidget {
     required this.words,
     required this.settings,
     required this.text,
+    this.voice,
     this.picture,
     required this.onClose,
     required this.onFinish,
@@ -48,6 +51,10 @@ class HandsFreePractice extends ConsumerStatefulWidget {
 
   /// What is recited, on a dark ground.
   final Widget text;
+
+  /// Recites it. While it is on, a round lasts as long as it does, and it is
+  /// heard in place of the clicks.
+  final PracticeVoiceSettings? voice;
 
   /// In the ring, with the number below it. Without one the number is there.
   final Widget Function(HandsFreeRun run)? picture;
@@ -66,8 +73,33 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
 
   /// Null while it is being set up.
   HandsFreeRun? _run;
+
+  PracticeVoice? _voice;
+  bool _voiceIsOn = false;
+  double _speed = 1;
+
+  /// How long the voice takes; null when it isn't heard.
+  Duration? get _voiceTime {
+    final length = _voice?.length.value;
+    return _voiceIsOn && length != null ? length * (1 / _speed) : null;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    final settings = widget.voice;
+    if (settings == null) return;
+    _voice = ref.read(settings.voice)?..length.addListener(_onVoice);
+    _voiceIsOn = ref.read(settings.isOn);
+    _speed = ref.read(settings.speed);
+    _voice?.setSpeed(_speed);
+  }
+
   @override
   void dispose() {
+    _voice
+      ?..length.removeListener(_onVoice)
+      ..pause();
     _setAwake(false);
     _run?.dispose();
     super.dispose();
@@ -79,12 +111,17 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
     final click = ref.read(malaSoundPlayerProvider);
     _run?.dispose();
     final run = HandsFreeRun(
-      reciteSeconds: settings.recite,
-      actSeconds: settings.act,
+      recite: _voiceTime ?? Duration(seconds: settings.recite),
+      act: Duration(seconds: settings.act),
       target: settings.target,
       bellEvery: settings.countsMantras ? PracticeCount.mala : 1,
       onBell: () => unawaited(bell.play()),
-      onClick: click.play,
+      onClick: () {
+        if (_voiceTime == null) click.play();
+      },
+      onBegin: () {
+        if (_voiceTime != null) _voice?.playOnce();
+      },
       onRound: () => widget.counter.add(1),
     );
     _run = run;
@@ -95,6 +132,30 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
 
   void _onRun() {
     _setAwake(_run?.isActive ?? false);
+    if (_run?.stage != HandsFreeStage.running) _voice?.pause();
+    setState(() {});
+  }
+
+  void _resume(HandsFreeRun run) {
+    run.start();
+    if (_voiceTime != null) _voice?.playOnce(from: run.progress.value);
+  }
+
+  /// It was loaded, turned on or off, or given another speed.
+  void _onVoice({bool goesOn = false}) {
+    if (_run case final run?) {
+      final settings = ref.read(widget.settings);
+      run.setTimes(
+        recite: _voiceTime ?? Duration(seconds: settings.recite),
+        act: Duration(seconds: settings.act),
+        keepsPlace: run.stage != HandsFreeStage.ready,
+      );
+      if (_voiceTime == null) {
+        _voice?.pause();
+      } else if (!goesOn && run.stage == HandsFreeStage.running) {
+        _voice?.playOnce(from: run.progress.value);
+      }
+    }
     setState(() {});
   }
 
@@ -117,7 +178,10 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
         .read(widget.settings)
         .copyWith(recite: recite, act: act);
     ref.read(widget.settings.notifier).set(settings);
-    run.setSeconds(recite: settings.recite, act: settings.act);
+    run.setTimes(
+      recite: _voiceTime ?? Duration(seconds: settings.recite),
+      act: Duration(seconds: settings.act),
+    );
   }
 
   void _correct(HandsFreeRun run, int by) {
@@ -132,12 +196,28 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
       ..watch(fourThoughtsBellProvider)
       ..watch(malaSoundPlayerProvider)
       ..watch(handsFreeBackgroundProvider);
+    final voice = widget.voice;
+    if (voice != null) {
+      ref
+        ..watch(voice.voice)
+        ..listen(voice.isOn, (_, isOn) {
+          _voiceIsOn = isOn;
+          _onVoice();
+        })
+        ..listen(voice.speed, (_, speed) {
+          _speed = speed;
+          _voice?.setSpeed(speed);
+          _onVoice(goesOn: true);
+        });
+    }
     final run = _run;
     final settings = ref.watch(widget.settings);
     if (run == null) {
       return HandsFreeSetup(
         words: widget.words,
         settings: widget.settings,
+        voice: _voice == null ? null : voice,
+        voiceTime: _voiceTime,
         onStart: _start,
         onBack: widget.onClose,
       );
@@ -242,7 +322,15 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
                 _ => 0,
               },
               children: [
-                widget.text,
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 10,
+                  children: [
+                    widget.text,
+                    if (voice != null && _voice != null)
+                      PracticeVoiceControl(voice),
+                  ],
+                ),
                 _buildCorrections(context, run, settings.limits),
                 const SizedBox.shrink(),
               ],
@@ -291,16 +379,20 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
             onLess: canTakeOff ? () => _correct(run, -1) : null,
             onMore: canAdd ? () => _correct(run, 1) : null,
           ),
-          HandsFreeTimeRow(
-            title: words.recite ?? l10n.hands_free_recite,
-            seconds: run.reciteSeconds,
-            limits: limits,
-            onChanged: (seconds) => _setSeconds(run, recite: seconds),
-          ),
-          if (run.actSeconds > 0)
+          // As high as the other, so that the circle never moves.
+          if (widget.voice case final voice? when _voiceTime != null)
+            HandsFreeSpeedRow(voice)
+          else
+            HandsFreeTimeRow(
+              title: words.recite ?? l10n.hands_free_recite,
+              seconds: run.recite.inSeconds,
+              limits: limits,
+              onChanged: (seconds) => _setSeconds(run, recite: seconds),
+            ),
+          if (run.act > Duration.zero)
             HandsFreeTimeRow(
               title: words.act,
-              seconds: run.actSeconds,
+              seconds: run.act.inSeconds,
               onChanged: (seconds) => _setSeconds(run, act: seconds),
             ),
         ],
@@ -336,7 +428,7 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
             quietLabel: l10n.refuge_finish,
             onQuiet: widget.onFinish,
             label: l10n.four_thoughts_resume,
-            onPressed: run.start,
+            onPressed: () => _resume(run),
           ),
           HandsFreeStage.done => _Two(
             quietLabel:

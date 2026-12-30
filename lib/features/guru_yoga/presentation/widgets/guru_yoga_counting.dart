@@ -6,16 +6,19 @@ import 'package:flutter_pecha/features/guru_yoga/presentation/providers/guru_yog
 import 'package:flutter_pecha/features/learn/presentation/utils/reel_wakelock.dart';
 import 'package:flutter_pecha/features/practice_count/domain/practice_count.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/hands_free/hands_free_practice.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/services/practice_voice.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_beads.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_card.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_choices.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_numbers.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_counting_page.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_two_texts.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_voice_control.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The mantra, and below it a mala to tap: after each mantra, or after each
-/// mala said on beads of one's own. The screen stays on.
+/// mala said on beads of one's own. A voice repeats the mantra meanwhile, unless
+/// it is turned off. The screen stays on.
 class GuruYogaCounting extends ConsumerStatefulWidget {
   const GuruYogaCounting({
     super.key,
@@ -45,14 +48,33 @@ class GuruYogaCounting extends ConsumerStatefulWidget {
 class _GuruYogaCountingState extends ConsumerState<GuruYogaCounting> {
   static const _amounts = [1, PracticeCount.mala];
 
+  PracticeVoice? _voice;
+  late final AppLifecycleListener _lifecycle;
+
   @override
   void initState() {
     super.initState();
     ReelWakelock.hold(this);
+    _voice = ref.read(guruYogaVoiceProvider)
+      ?..setSpeed(ref.read(guruYogaVoice.speed));
+    _lifecycle = AppLifecycleListener(
+      onHide: () => _voice?.pause(),
+      onShow: _repeat,
+    );
+    // Once hands-free, where people may come from, has let go of it.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _repeat();
+    });
+  }
+
+  void _repeat() {
+    if (ref.read(guruYogaVoice.isOn)) _voice?.repeat();
   }
 
   @override
   void dispose() {
+    _lifecycle.dispose();
+    _voice?.pause();
     ReelWakelock.release(this);
     super.dispose();
   }
@@ -61,6 +83,12 @@ class _GuruYogaCountingState extends ConsumerState<GuruYogaCounting> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final amount = ref.watch(guruYogaTapProvider);
+    ref
+      ..watch(guruYogaVoiceProvider)
+      ..listen(guruYogaVoice.isOn, (_, isOn) {
+        isOn ? _voice?.repeat() : _voice?.pause();
+      })
+      ..listen(guruYogaVoice.speed, (_, speed) => _voice?.setSpeed(speed));
     final hint =
         amount == 1
             ? l10n.vajrasattva_tap_after
@@ -79,9 +107,15 @@ class _GuruYogaCountingState extends ConsumerState<GuruYogaCounting> {
       onFinish: widget.onFinish,
       onLeave: widget.onLeave,
       cards: [
-        const PracticeCard(
-          padding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-          child: GuruYogaMantra(),
+        PracticeCard(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+          child: Column(
+            spacing: 10,
+            children: [
+              const GuruYogaMantra(),
+              if (_voice != null) PracticeVoiceControl(guruYogaVoice),
+            ],
+          ),
         ),
         PracticeCard(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),

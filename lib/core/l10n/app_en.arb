@@ -4393,5 +4393,42 @@
         "type": "String"
       }
     }
+  },
+  "guru_yoga_hands_free_voice_hint": "The voice repeats the mantra, and a bell starts each mala.",
+  "@guru_yoga_hands_free_voice_hint": {
+    "description": "Guru yoga: hands-free, what the voice and the bell mean, while the voice is on"
+  },
+  "practice_voice_on": "Turn the chanting on",
+  "@practice_voice_on": {
+    "description": "Counted practices, the voice that recites along: button, for screen readers"
+  },
+  "practice_voice_off": "Turn the chanting off",
+  "@practice_voice_off": {
+    "description": "Counted practices, the voice that recites along: button, for screen readers"
+  },
+  "practice_voice_speed": "Speed",
+  "@practice_voice_speed": {
+    "description": "Counted practices, the voice that recites along: title beside its speed"
+  },
+  "practice_voice_speed_hint": "How fast the voice recites",
+  "@practice_voice_speed_hint": {
+    "description": "Counted practices, the voice that recites along: below the title Speed"
+  },
+  "practice_voice_slower": "Slower",
+  "@practice_voice_slower": {
+    "description": "Counted practices, the voice that recites along: button, for screen readers"
+  },
+  "practice_voice_faster": "Faster",
+  "@practice_voice_faster": {
+    "description": "Counted practices, the voice that recites along: button, for screen readers"
+  },
+  "practice_voice_speed_value": "{speed}×",
+  "@practice_voice_speed_value": {
+    "description": "Counted practices, the voice that recites along: its speed, e.g. 1.25×",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
   }
 }

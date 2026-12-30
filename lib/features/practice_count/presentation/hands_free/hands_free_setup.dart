@@ -7,10 +7,12 @@ import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_t
 import 'package:flutter_pecha/features/practice_count/domain/hands_free_settings.dart';
 import 'package:flutter_pecha/features/practice_count/domain/practice_count.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/providers/hands_free_settings_provider.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/services/practice_voice.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_card.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_choices.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_numbers.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_page.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_voice_control.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// What a practice calls the two parts of its rounds.
@@ -29,6 +31,7 @@ class HandsFreeWords {
     this.roundsDone,
     this.pausedHint,
     required this.soundHint,
+    this.voiceHint = '',
   });
 
   /// Those for reciting a prayer, when null.
@@ -55,21 +58,33 @@ class HandsFreeWords {
 
   /// What the bell and the click mean.
   final String soundHint;
+
+  /// What the bell means while the voice recites.
+  final String voiceHint;
 }
 
-/// What is heard, the time for each part of a round and when to stop. Chanting can't be
-/// chosen until there is a recording of the prayer.
+/// What is heard, the time for each part of a round and when to stop. Chanting
+/// can't be chosen without a recording of the prayer; with it, its speed takes
+/// the place of the time.
 class HandsFreeSetup extends ConsumerWidget {
   const HandsFreeSetup({
     super.key,
     required this.words,
     required this.settings,
+    this.voice,
+    this.voiceTime,
     required this.onStart,
     required this.onBack,
   });
 
   final HandsFreeWords words;
   final HandsFreeSettingsProvider settings;
+
+  /// Null without a recording.
+  final PracticeVoiceSettings? voice;
+
+  /// How long the voice takes for a round; null when it isn't heard.
+  final Duration? voiceTime;
   final VoidCallback onStart;
   final VoidCallback onBack;
 
@@ -79,6 +94,9 @@ class HandsFreeSetup extends ConsumerWidget {
     final settings = ref.watch(this.settings);
     final notifier = ref.read(this.settings.notifier);
     final limits = settings.limits;
+    final voice = this.voice;
+    final hasVoice = voiceTime != null;
+    final mantraTime = voiceTime ?? Duration(seconds: settings.recite);
     final softer = Theme.of(
       context,
     ).colorScheme.onSurface.withValues(alpha: 0.7);
@@ -93,7 +111,10 @@ class HandsFreeSetup extends ConsumerWidget {
                 ? l10n.guru_yoga_hands_free_takes(
                   max(
                     1,
-                    (settings.recite * _malaOr(settings.target) / 60).round(),
+                    (mantraTime.inMilliseconds *
+                            _malaOr(settings.target) /
+                            Duration.millisecondsPerMinute)
+                        .round(),
                   ),
                   l10n.guru_yoga_malas(
                     _malaOr(settings.target) ~/ PracticeCount.mala,
@@ -134,11 +155,20 @@ class HandsFreeSetup extends ConsumerWidget {
                 _Title(l10n.hands_free_sound),
                 PracticeChoices(
                   labels: [l10n.hands_free_chanting, l10n.hands_free_bell],
-                  selected: 1,
-                  onSelected: const [null, null],
+                  selected: hasVoice ? 0 : 1,
+                  onSelected: [
+                    for (final isOn in [true, false])
+                      voice == null
+                          ? null
+                          : () => ref.read(voice.isOn.notifier).choose(isOn),
+                  ],
                 ),
                 Text(
-                  '${words.soundHint} ${l10n.hands_free_chanting_soon}',
+                  voice == null
+                      ? '${words.soundHint} ${l10n.hands_free_chanting_soon}'
+                      : hasVoice
+                      ? words.voiceHint
+                      : words.soundHint,
                   style: TextStyle(fontSize: 13, color: softer),
                 ),
               ],
@@ -149,15 +179,18 @@ class HandsFreeSetup extends ConsumerWidget {
             child: Column(
               spacing: 14,
               children: [
-                HandsFreeTimeRow(
-                  title: words.recite ?? l10n.hands_free_recite,
-                  hint: words.reciteHint ?? l10n.hands_free_recite_hint,
-                  seconds: settings.recite,
-                  limits: limits,
-                  onChanged:
-                      (seconds) =>
-                          notifier.set(settings.copyWith(recite: seconds)),
-                ),
+                if (voice != null && hasVoice)
+                  HandsFreeSpeedRow(voice, hint: l10n.practice_voice_speed_hint)
+                else
+                  HandsFreeTimeRow(
+                    title: words.recite ?? l10n.hands_free_recite,
+                    hint: words.reciteHint ?? l10n.hands_free_recite_hint,
+                    seconds: settings.recite,
+                    limits: limits,
+                    onChanged:
+                        (seconds) =>
+                            notifier.set(settings.copyWith(recite: seconds)),
+                  ),
                 if (!settings.countsMantras)
                   HandsFreeTimeRow(
                     title: words.act,
@@ -249,6 +282,37 @@ class HandsFreeTimeRow extends StatelessWidget {
       onMore:
           seconds < limits.maxSeconds
               ? () => onChanged(seconds + limits.step)
+              : null,
+    );
+  }
+}
+
+/// How fast the voice recites, with slower and faster.
+class HandsFreeSpeedRow extends ConsumerWidget {
+  const HandsFreeSpeedRow(this.voice, {super.key, this.hint});
+
+  final PracticeVoiceSettings voice;
+  final String? hint;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    const speeds = PracticeVoiceSettings.speeds;
+    final speed = ref.watch(voice.speed);
+    final notifier = ref.read(voice.speed.notifier);
+    return HandsFreeStepRow(
+      title: l10n.practice_voice_speed,
+      hint: hint,
+      value: practiceSpeed(context, speed),
+      lessLabel: l10n.practice_voice_slower,
+      moreLabel: l10n.practice_voice_faster,
+      onLess:
+          speed > speeds.first
+              ? () => notifier.choose(speeds.lastWhere((s) => s < speed))
+              : null,
+      onMore:
+          speed < speeds.last
+              ? () => notifier.choose(speeds.firstWhere((s) => s > speed))
               : null,
     );
   }

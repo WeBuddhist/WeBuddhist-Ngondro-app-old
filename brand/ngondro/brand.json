@@ -7,6 +7,7 @@
   "BRAND_LOGO_ASSET": "brand/ngondro/assets/logo.png",
   "BRAND_FOUR_THOUGHTS_IMAGE": "brand/ngondro/assets/thangka.jpg",
   "BRAND_FOUR_THOUGHTS_AUDIO": "brand/ngondro/assets/Precious-Human-Life-English.mp3,brand/ngondro/assets/Death-and-Impermanence-English.mp3,brand/ngondro/assets/Karma-Intention-and-Results-English.mp3,brand/ngondro/assets/The-Shortcomings-of-Samsara-English.mp3",
+  "BRAND_GURU_YOGA_AUDIO": "brand/ngondro/assets/Guru-Yoga-Mantra.mp3",
   "BRAND_LANGUAGES": "en,zh,zh-Hans,bo,hi,mr,mn,ne,th,my,vi,si,it",
   "BRAND_COLOR_PRIMARY": "0xFFB8832A",
   "BRAND_COLOR_PRIMARY_LIGHT": "0xFFC69C55",

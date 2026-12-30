@@ -11514,6 +11514,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{About 1 minute for {malas}} other{About {count} minutes for {malas}}}'**
   String guru_yoga_hands_free_takes(int count, String malas);
+
+  /// Guru yoga: hands-free, what the voice and the bell mean, while the voice is on
+  ///
+  /// In en, this message translates to:
+  /// **'The voice repeats the mantra, and a bell starts each mala.'**
+  String get guru_yoga_hands_free_voice_hint;
+
+  /// Counted practices, the voice that recites along: button, for screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the chanting on'**
+  String get practice_voice_on;
+
+  /// Counted practices, the voice that recites along: button, for screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the chanting off'**
+  String get practice_voice_off;
+
+  /// Counted practices, the voice that recites along: title beside its speed
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get practice_voice_speed;
+
+  /// Counted practices, the voice that recites along: below the title Speed
+  ///
+  /// In en, this message translates to:
+  /// **'How fast the voice recites'**
+  String get practice_voice_speed_hint;
+
+  /// Counted practices, the voice that recites along: button, for screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Slower'**
+  String get practice_voice_slower;
+
+  /// Counted practices, the voice that recites along: button, for screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Faster'**
+  String get practice_voice_faster;
+
+  /// Counted practices, the voice that recites along: its speed, e.g. 1.25×
+  ///
+  /// In en, this message translates to:
+  /// **'{speed}×'**
+  String practice_voice_speed_value(String speed);
 }
 
 class _AppLocalizationsDelegate

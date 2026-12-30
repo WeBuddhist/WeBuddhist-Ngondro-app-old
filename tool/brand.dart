@@ -355,6 +355,13 @@ Future<List<CheckResult>> runDoctor(
       'four thoughts audio',
       results,
     );
+    _checkAsset(
+      root,
+      values,
+      'BRAND_GURU_YOGA_AUDIO',
+      'guru yoga audio',
+      results,
+    );
     if (!reservedAppIds.contains(appId)) {
       results.add(_checkAssetsFolder(root, appId));
     }

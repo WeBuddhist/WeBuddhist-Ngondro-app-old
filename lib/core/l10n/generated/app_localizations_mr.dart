@@ -6728,4 +6728,31 @@ class AppLocalizationsMr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get guru_yoga_hands_free_voice_hint =>
+      'The voice repeats the mantra, and a bell starts each mala.';
+
+  @override
+  String get practice_voice_on => 'Turn the chanting on';
+
+  @override
+  String get practice_voice_off => 'Turn the chanting off';
+
+  @override
+  String get practice_voice_speed => 'Speed';
+
+  @override
+  String get practice_voice_speed_hint => 'How fast the voice recites';
+
+  @override
+  String get practice_voice_slower => 'Slower';
+
+  @override
+  String get practice_voice_faster => 'Faster';
+
+  @override
+  String practice_voice_speed_value(String speed) {
+    return '$speed×';
+  }
 }

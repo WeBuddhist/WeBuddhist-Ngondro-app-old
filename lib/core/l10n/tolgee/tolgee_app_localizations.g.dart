@@ -13284,4 +13284,61 @@ class TolgeeAppLocalizations extends AppLocalizations {
         <String, Object>{'count': count, 'malas': malas},
         () => _fallback.guru_yoga_hands_free_takes(count, malas),
       );
+
+  @override
+  String get guru_yoga_hands_free_voice_hint => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_hands_free_voice_hint',
+    () => _fallback.guru_yoga_hands_free_voice_hint,
+  );
+
+  @override
+  String get practice_voice_on => TolgeeBridge.get(
+    localeName,
+    'practice_voice_on',
+    () => _fallback.practice_voice_on,
+  );
+
+  @override
+  String get practice_voice_off => TolgeeBridge.get(
+    localeName,
+    'practice_voice_off',
+    () => _fallback.practice_voice_off,
+  );
+
+  @override
+  String get practice_voice_speed => TolgeeBridge.get(
+    localeName,
+    'practice_voice_speed',
+    () => _fallback.practice_voice_speed,
+  );
+
+  @override
+  String get practice_voice_speed_hint => TolgeeBridge.get(
+    localeName,
+    'practice_voice_speed_hint',
+    () => _fallback.practice_voice_speed_hint,
+  );
+
+  @override
+  String get practice_voice_slower => TolgeeBridge.get(
+    localeName,
+    'practice_voice_slower',
+    () => _fallback.practice_voice_slower,
+  );
+
+  @override
+  String get practice_voice_faster => TolgeeBridge.get(
+    localeName,
+    'practice_voice_faster',
+    () => _fallback.practice_voice_faster,
+  );
+
+  @override
+  String practice_voice_speed_value(String speed) => TolgeeBridge.format(
+    localeName,
+    'practice_voice_speed_value',
+    <String, Object>{'speed': speed},
+    () => _fallback.practice_voice_speed_value(speed),
+  );
 }

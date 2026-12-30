@@ -9,6 +9,7 @@ import 'package:flutter_pecha/core/theme/font_config.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/providers/four_thoughts_practice_provider.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
 import 'package:flutter_pecha/features/guru_yoga/domain/guru_yoga_text.dart';
+import 'package:flutter_pecha/features/guru_yoga/presentation/providers/guru_yoga_providers.dart';
 import 'package:flutter_pecha/features/guru_yoga/presentation/screens/guru_yoga_screen.dart';
 import 'package:flutter_pecha/features/guru_yoga/presentation/widgets/guru_yoga_picture.dart';
 import 'package:flutter_pecha/features/guru_yoga/presentation/widgets/guru_yoga_section.dart';
@@ -18,6 +19,7 @@ import 'package:flutter_pecha/features/practice_count/domain/hands_free_settings
 import 'package:flutter_pecha/features/practice_count/domain/practice_count.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/hands_free/hands_free_background.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/practice_entry.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/services/practice_voice.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_ending.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,6 +36,33 @@ class _FakeClick extends MalaSoundPlayer {
   void play() => clicks++;
 }
 
+/// Four seconds long. Notes what it is asked to do.
+class _FakeVoice implements PracticeVoice {
+  @override
+  final length = ValueNotifier<Duration?>(const Duration(seconds: 4));
+  final log = <String>[];
+  double speed = 0;
+  String state = '';
+
+  int get said => log.where((entry) => entry.startsWith('once')).length;
+
+  @override
+  void setSpeed(double speed) => this.speed = speed;
+
+  @override
+  void repeat() => log.add(state = 'repeat');
+
+  @override
+  void playOnce({double from = 0}) =>
+      log.add(state = 'once ${from.toStringAsFixed(1)}');
+
+  @override
+  void pause() => state = 'paused';
+
+  @override
+  Future<void> dispose() async {}
+}
+
 class _NoBackground implements HandsFreeBackground {
   @override
   void start({required String title, required VoidCallback onStopped}) {}
@@ -48,6 +77,7 @@ class _NoBackground implements HandsFreeBackground {
 void main() {
   late FakeBell bell;
   late _FakeClick click;
+  _FakeVoice? voice;
   final now = DateTime(2026, 12, 29, 9);
 
   setUp(() async {
@@ -55,6 +85,7 @@ void main() {
     await SharedPreferencesService.instance.clear();
     bell = FakeBell();
     click = _FakeClick();
+    voice = null;
   });
 
   Future<void> store({int total = 540, int today = 0}) =>
@@ -106,6 +137,7 @@ void main() {
           fourThoughtsClockProvider.overrideWithValue(() => now),
           fourThoughtsBellProvider.overrideWithValue(bell),
           malaSoundPlayerProvider.overrideWithValue(click),
+          guruYogaVoiceProvider.overrideWithValue(voice),
           handsFreeBackgroundProvider.overrideWithValue(_NoBackground()),
         ],
         child: MaterialApp.router(
@@ -288,6 +320,99 @@ void main() {
     );
   });
 
+  testWidgets(
+    'the voice repeats while people count, at the speed they choose',
+    (tester) async {
+      final heard = voice = _FakeVoice();
+      await store();
+      await pump(tester);
+      await openCounting(tester);
+      expect((heard.state, heard.speed), ('repeat', 1));
+      await tap(tester, counter);
+      expect((stored().today, heard.log.join()), (108, 'repeat'));
+
+      await tap(tester, find.text('1×'));
+      await tap(tester, find.text('1.25×'));
+      expect(heard.speed, 1.25);
+      expect(find.text('0.75×'), findsNothing);
+      await tap(tester, find.byTooltip('Turn the chanting off'));
+      expect(heard.state, 'paused');
+      expect(find.text('1.25×'), findsNothing);
+
+      // Both are kept.
+      await pump(tester);
+      await openCounting(tester);
+      expect((heard.state, heard.speed), ('paused', 1.25));
+      await tap(tester, find.byTooltip('Turn the chanting on'));
+      expect(heard.state, 'repeat');
+      tester.binding
+        ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+        ..handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      expect(heard.state, 'paused');
+      tester.binding
+        ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+        ..handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      expect(heard.state, 'repeat');
+      await tap(tester, button('Add manually'));
+      expect(heard.state, 'paused');
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(heard.state, 'repeat');
+    },
+  );
+
+  testWidgets('hands-free: each time the voice ends, a mantra counts', (
+    tester,
+  ) async {
+    final heard = voice = _FakeVoice();
+    await store();
+    await pump(tester);
+    await openHandsFree(tester);
+    expect(heard.state, 'paused');
+    expect(find.text('About 7 minutes for 1 mala'), findsOneWidget);
+    await tap(tester, find.byTooltip('Slower'));
+    expect(find.text('About 10 minutes for 1 mala'), findsOneWidget);
+    await tap(tester, find.text('Bell only'));
+    expect(find.text('3 s'), findsOneWidget);
+    await tap(tester, find.text('Chanting'));
+    await tap(tester, find.byTooltip('Faster'));
+
+    await press(tester, button('Start'));
+    expect(heard.said, 0);
+    await press(tester, button('Start now'));
+    expect((heard.said, bell.rung), (1, 1));
+    await wait(tester, 10);
+    expect((stored().today, heard.said, click.clicks), (2, 3, 0));
+
+    // Paused in the middle, it goes on from there.
+    await press(tester, button('Pause'));
+    expect(heard.state, 'paused');
+    await press(tester, find.byTooltip('Faster'));
+    await press(tester, find.byTooltip('Faster'));
+    expect((heard.speed, heard.state), (1.5, 'paused'));
+    await press(tester, find.byTooltip('Slower'));
+    await press(tester, find.byTooltip('Slower'));
+    await press(tester, button('Resume'));
+    expect(heard.state, 'once 0.5');
+    await wait(tester, 2);
+    expect(stored().today, 3);
+
+    // Off, it keeps the pace in seconds, with clicks.
+    await press(tester, find.byTooltip('Turn the chanting off'));
+    expect(heard.state, 'paused');
+    await wait(tester, 6);
+    expect((stored().today, click.clicks), (5, 2));
+    await press(tester, find.byTooltip('Turn the chanting on'));
+    expect(heard.state, startsWith('once'));
+    await wait(tester, 103 * 4 + 1);
+    expect(find.text('Rest for a moment'), findsOneWidget);
+    expect((stored().today, heard.state), (108, 'paused'));
+    await wait(tester, 10);
+    await press(tester, find.byTooltip('Leave'));
+    await tester.pumpAndSettle();
+    expect(heard.state, 'repeat');
+  });
+
   testWidgets('fits a phone in both languages, and the picture never moves', (
     tester,
   ) async {
@@ -303,6 +428,7 @@ void main() {
           ..addFont(font.then(ByteData.sublistView))).load();
       }
     });
+    voice = _FakeVoice();
     await store();
     await pump(tester);
     tester.view.padding = const FakeViewPadding(top: 34, bottom: 47);
@@ -337,7 +463,7 @@ void main() {
     await press(tester, button('Pause'));
     check('Paused');
     await press(tester, button('Resume'));
-    await wait(tester, 108 * 3);
+    await wait(tester, 108 * 4);
     check('Rest for a moment');
     await wait(tester, 10);
     await press(tester, button('Dedicate'));
@@ -354,6 +480,7 @@ void main() {
     testWidgets('opens at $size, text $scale times, in $locale', (
       tester,
     ) async {
+      voice = _FakeVoice();
       await store();
       await pump(tester, size: size, textScale: scale, locale: Locale(locale));
       await tap(tester, find.byType(FourThoughtsButton));

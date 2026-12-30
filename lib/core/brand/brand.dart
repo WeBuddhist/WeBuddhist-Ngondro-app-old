@@ -49,6 +49,11 @@ abstract final class Brand {
       if (asset.trim().isNotEmpty) asset.trim(),
   ];
 
+  /// A recording of guru yoga's mantra, said once. Empty: it is only read.
+  static const String guruYogaAudio = String.fromEnvironment(
+    'BRAND_GURU_YOGA_AUDIO',
+  );
+
   /// Interface languages, comma-separated language tags.
   static const String languagesSetting = String.fromEnvironment(
     'BRAND_LANGUAGES',
@@ -337,6 +342,7 @@ abstract final class Brand {
     'BRAND_LOGO_ASSET': logoAsset,
     'BRAND_FOUR_THOUGHTS_IMAGE': fourThoughtsImage,
     'BRAND_FOUR_THOUGHTS_AUDIO': fourThoughtsAudioSetting,
+    'BRAND_GURU_YOGA_AUDIO': guruYogaAudio,
     'BRAND_LANGUAGES': languagesSetting,
     'BRAND_COLOR_PRIMARY': colorPrimary,
     'BRAND_COLOR_PRIMARY_LIGHT': colorPrimaryLight,
