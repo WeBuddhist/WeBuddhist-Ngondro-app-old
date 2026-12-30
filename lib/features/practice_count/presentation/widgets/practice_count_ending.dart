@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
+import 'package:flutter_pecha/core/theme/app_colors.dart';
+import 'package:flutter_pecha/features/four_thoughts/domain/four_thoughts.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
 import 'package:flutter_pecha/features/practice_count/domain/practice_count.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_card.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_numbers.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_section.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_page.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_two_texts.dart';
 
 /// At the end of a session: what was done today, and how far it has come.
 class PracticeCountSummary extends StatelessWidget {
@@ -84,20 +87,46 @@ class PracticeCountSummary extends StatelessWidget {
   }
 }
 
+/// The dedication for a practice that has none in its own text. On maroon.
+class PracticeDedication extends StatelessWidget {
+  const PracticeDedication({super.key});
+
+  @override
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.only(top: 14, bottom: 24),
+    child: Column(
+      spacing: 24,
+      children: [
+        FourThoughtsHands(width: 96),
+        PracticeEnglish(
+          fourThoughtsDedication,
+          size: 22,
+          color: AppColors.surfaceWhite,
+        ),
+      ],
+    ),
+  );
+}
+
 /// The end of a session: [dedication], and below it the numbers. They are kept
 /// already, whichever way people leave.
 class PracticeEndingPage extends StatelessWidget {
   const PracticeEndingPage({
     super.key,
     required this.dedication,
+    this.onGround = false,
     this.hasLanguages = false,
     required this.count,
     required this.onDone,
     required this.onKeepCounting,
   });
 
-  /// On maroon.
+  /// On maroon, unless it is [onGround].
   final Widget dedication;
+
+  /// [dedication] straight on the app's own ground, and the buttons below the
+  /// numbers, not at the foot of the screen.
+  final bool onGround;
   final bool hasLanguages;
   final PracticeCount count;
   final VoidCallback onDone;
@@ -106,24 +135,33 @@ class PracticeEndingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final buttons = PracticeButtons(
+      quietLabel: l10n.refuge_keep_counting,
+      onQuiet: onKeepCounting,
+      label: l10n.refuge_finish,
+      onPressed: onDone,
+    );
     return PracticePage(
       title: l10n.four_thoughts_dedicate,
       hasLanguages: hasLanguages,
-      footer: PracticeButtons(
-        quietLabel: l10n.refuge_keep_counting,
-        onQuiet: onKeepCounting,
-        label: l10n.refuge_finish,
-        onPressed: onDone,
-      ),
+      footer: onGround ? null : buttons,
       child: Column(
         spacing: 12,
         children: [
-          PracticeCard(
-            color: fourThoughtsMaroon,
-            padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
-            child: dedication,
-          ),
+          if (onGround)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: dedication,
+            )
+          else
+            PracticeCard(
+              color: fourThoughtsMaroon,
+              padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
+              child: dedication,
+            ),
           PracticeCountSummary(count),
+          if (onGround)
+            Padding(padding: const EdgeInsets.only(top: 12), child: buttons),
         ],
       ),
     );

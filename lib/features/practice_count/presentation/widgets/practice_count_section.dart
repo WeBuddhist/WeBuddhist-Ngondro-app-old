@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_pecha/core/constants/app_assets.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/providers/four_thoughts_practice_provider.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
@@ -21,6 +22,8 @@ class PracticeCountSection extends ConsumerStatefulWidget {
     required this.picture,
     required this.provider,
     required this.routeName,
+    this.isOpen = true,
+    this.onOpen,
   });
 
   final String title;
@@ -32,6 +35,10 @@ class PracticeCountSection extends ConsumerStatefulWidget {
   /// Opens the practice, at the page a [PracticeEntry] names.
   final String routeName;
 
+  /// Folded, it is only a line, and a tap calls [onOpen].
+  final bool isOpen;
+  final VoidCallback? onOpen;
+
   @override
   ConsumerState<PracticeCountSection> createState() =>
       _PracticeCountSectionState();
@@ -39,6 +46,7 @@ class PracticeCountSection extends ConsumerStatefulWidget {
 
 class _PracticeCountSectionState extends ConsumerState<PracticeCountSection> {
   static const _ringSize = 56.0;
+  static const _foldedRingSize = 44.0;
 
   late final AppLifecycleListener _lifecycle;
 
@@ -79,6 +87,60 @@ class _PracticeCountSectionState extends ConsumerState<PracticeCountSection> {
       status = l10n.refuge_not_started;
     }
 
+    final ringSize = widget.isOpen ? _ringSize : _foldedRingSize;
+    final ring = PracticeRing(
+      size: ringSize,
+      progress: count?.progress ?? 0,
+      child: widget.picture(PracticeRing.pictureSize(ringSize)),
+    );
+    final title = Text(
+      widget.title,
+      style: fourThoughtsTitleStyle(context, size: 17, color: colors.onSurface),
+    );
+    final total = Text(
+      status,
+      style: TextStyle(
+        fontSize: 13,
+        color: colors.onSurface.withValues(alpha: 0.7),
+      ),
+    );
+    if (!widget.isOpen) {
+      return PracticeCard(
+        child: Material(
+          type: MaterialType.transparency,
+          child: Semantics(
+            button: true,
+            expanded: false,
+            child: InkWell(
+              onTap: widget.onOpen,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 9,
+                ),
+                child: Row(
+                  spacing: 12,
+                  children: [
+                    ring,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [title, total],
+                      ),
+                    ),
+                    Icon(
+                      AppAssets.caretDown,
+                      size: 18,
+                      color: colors.onSurface.withValues(alpha: 0.6),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     return PracticeCard(
       padding: const EdgeInsets.fromLTRB(14, 10, 14, 8),
       child: Column(
@@ -88,33 +150,13 @@ class _PracticeCountSectionState extends ConsumerState<PracticeCountSection> {
           Row(
             spacing: 12,
             children: [
-              PracticeRing(
-                size: _ringSize,
-                progress: count?.progress ?? 0,
-                child: widget.picture(PracticeRing.pictureSize(_ringSize)),
-              ),
+              ring,
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        widget.title,
-                        style: fourThoughtsTitleStyle(
-                          context,
-                          size: 17,
-                          color: colors.onSurface,
-                        ),
-                      ),
-                    ),
-                    Text(
-                      status,
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: colors.onSurface.withValues(alpha: 0.7),
-                      ),
-                    ),
+                    Semantics(header: true, child: title),
+                    total,
                     if (isStarted)
                       Text(
                         count.today > 0

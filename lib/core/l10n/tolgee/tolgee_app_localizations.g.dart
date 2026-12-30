@@ -12188,20 +12188,6 @@ class TolgeeAppLocalizations extends AppLocalizations {
   );
 
   @override
-  String get four_thoughts_sound_on => TolgeeBridge.get(
-    localeName,
-    'four_thoughts_sound_on',
-    () => _fallback.four_thoughts_sound_on,
-  );
-
-  @override
-  String get four_thoughts_sound_off => TolgeeBridge.get(
-    localeName,
-    'four_thoughts_sound_off',
-    () => _fallback.four_thoughts_sound_off,
-  );
-
-  @override
   String get four_thoughts_practice_title => TolgeeBridge.get(
     localeName,
     'four_thoughts_practice_title',
@@ -12261,36 +12247,6 @@ class TolgeeAppLocalizations extends AppLocalizations {
   );
 
   @override
-  String get four_thoughts_time_title => TolgeeBridge.get(
-    localeName,
-    'four_thoughts_time_title',
-    () => _fallback.four_thoughts_time_title,
-  );
-
-  @override
-  String get four_thoughts_time_subtitle => TolgeeBridge.get(
-    localeName,
-    'four_thoughts_time_subtitle',
-    () => _fallback.four_thoughts_time_subtitle,
-  );
-
-  @override
-  String four_thoughts_time_minutes(int minutes) => TolgeeBridge.format(
-    localeName,
-    'four_thoughts_time_minutes',
-    <String, Object>{'minutes': minutes},
-    () => _fallback.four_thoughts_time_minutes(minutes),
-  );
-
-  @override
-  String four_thoughts_time_total(int minutes) => TolgeeBridge.format(
-    localeName,
-    'four_thoughts_time_total',
-    <String, Object>{'minutes': minutes},
-    () => _fallback.four_thoughts_time_total(minutes),
-  );
-
-  @override
   String get four_thoughts_time_begin => TolgeeBridge.get(
     localeName,
     'four_thoughts_time_begin',
@@ -12341,6 +12297,13 @@ class TolgeeAppLocalizations extends AppLocalizations {
   );
 
   @override
+  String get four_thoughts_skip => TolgeeBridge.get(
+    localeName,
+    'four_thoughts_skip',
+    () => _fallback.four_thoughts_skip,
+  );
+
+  @override
   String get four_thoughts_next => TolgeeBridge.get(
     localeName,
     'four_thoughts_next',
@@ -12355,26 +12318,11 @@ class TolgeeAppLocalizations extends AppLocalizations {
   );
 
   @override
-  String get four_thoughts_dedicate_finish => TolgeeBridge.get(
-    localeName,
-    'four_thoughts_dedicate_finish',
-    () => _fallback.four_thoughts_dedicate_finish,
-  );
-
-  @override
   String four_thoughts_days_in_a_row(int count) => TolgeeBridge.format(
     localeName,
     'four_thoughts_days_in_a_row',
     <String, Object>{'count': count},
     () => _fallback.four_thoughts_days_in_a_row(count),
-  );
-
-  @override
-  String four_thoughts_days_total(int count) => TolgeeBridge.format(
-    localeName,
-    'four_thoughts_days_total',
-    <String, Object>{'count': count},
-    () => _fallback.four_thoughts_days_total(count),
   );
 
   @override
@@ -12956,5 +12904,441 @@ class TolgeeAppLocalizations extends AppLocalizations {
     localeName,
     'vajrasattva_recite_short',
     () => _fallback.vajrasattva_recite_short,
+  );
+
+  @override
+  String get mandala_title => TolgeeBridge.get(
+    localeName,
+    'mandala_title',
+    () => _fallback.mandala_title,
+  );
+
+  @override
+  String get mandala_short_title => TolgeeBridge.get(
+    localeName,
+    'mandala_short_title',
+    () => _fallback.mandala_short_title,
+  );
+
+  @override
+  String get mandala_plate => TolgeeBridge.get(
+    localeName,
+    'mandala_plate',
+    () => _fallback.mandala_plate,
+  );
+
+  @override
+  String get mandala_heaps => TolgeeBridge.get(
+    localeName,
+    'mandala_heaps',
+    () => _fallback.mandala_heaps,
+  );
+
+  @override
+  String get mandala_begin => TolgeeBridge.get(
+    localeName,
+    'mandala_begin',
+    () => _fallback.mandala_begin,
+  );
+
+  @override
+  String get mandala_tap_after => TolgeeBridge.get(
+    localeName,
+    'mandala_tap_after',
+    () => _fallback.mandala_tap_after,
+  );
+
+  @override
+  String mandala_count_one(String count) => TolgeeBridge.format(
+    localeName,
+    'mandala_count_one',
+    <String, Object>{'count': count},
+    () => _fallback.mandala_count_one(count),
+  );
+
+  @override
+  String get mandala_add_subtitle => TolgeeBridge.get(
+    localeName,
+    'mandala_add_subtitle',
+    () => _fallback.mandala_add_subtitle,
+  );
+
+  @override
+  String get mandala_hands_free_intro => TolgeeBridge.get(
+    localeName,
+    'mandala_hands_free_intro',
+    () => _fallback.mandala_hands_free_intro,
+  );
+
+  @override
+  String get mandala_hands_free_offer => TolgeeBridge.get(
+    localeName,
+    'mandala_hands_free_offer',
+    () => _fallback.mandala_hands_free_offer,
+  );
+
+  @override
+  String get mandala_hands_free_offer_hint => TolgeeBridge.get(
+    localeName,
+    'mandala_hands_free_offer_hint',
+    () => _fallback.mandala_hands_free_offer_hint,
+  );
+
+  @override
+  String get mandala_hands_free_clear => TolgeeBridge.get(
+    localeName,
+    'mandala_hands_free_clear',
+    () => _fallback.mandala_hands_free_clear,
+  );
+
+  @override
+  String get mandala_hands_free_clear_hint => TolgeeBridge.get(
+    localeName,
+    'mandala_hands_free_clear_hint',
+    () => _fallback.mandala_hands_free_clear_hint,
+  );
+
+  @override
+  String get mandala_hands_free_clear_now => TolgeeBridge.get(
+    localeName,
+    'mandala_hands_free_clear_now',
+    () => _fallback.mandala_hands_free_clear_now,
+  );
+
+  @override
+  String get mandala_hands_free_sound_hint => TolgeeBridge.get(
+    localeName,
+    'mandala_hands_free_sound_hint',
+    () => _fallback.mandala_hands_free_sound_hint,
+  );
+
+  @override
+  String get guru_yoga_title => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_title',
+    () => _fallback.guru_yoga_title,
+  );
+
+  @override
+  String get guru_yoga_so_far => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_so_far',
+    () => _fallback.guru_yoga_so_far,
+  );
+
+  @override
+  String get guru_yoga_see => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_see',
+    () => _fallback.guru_yoga_see,
+  );
+
+  @override
+  String get guru_yoga_see_hint => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_see_hint',
+    () => _fallback.guru_yoga_see_hint,
+  );
+
+  @override
+  String get guru_yoga_invite => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_invite',
+    () => _fallback.guru_yoga_invite,
+  );
+
+  @override
+  String get guru_yoga_invite_hint => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_invite_hint',
+    () => _fallback.guru_yoga_invite_hint,
+  );
+
+  @override
+  String get guru_yoga_offer => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_offer',
+    () => _fallback.guru_yoga_offer,
+  );
+
+  @override
+  String get guru_yoga_offer_hint => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_offer_hint',
+    () => _fallback.guru_yoga_offer_hint,
+  );
+
+  @override
+  String get guru_yoga_pray => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_pray',
+    () => _fallback.guru_yoga_pray,
+  );
+
+  @override
+  String get guru_yoga_pray_hint => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_pray_hint',
+    () => _fallback.guru_yoga_pray_hint,
+  );
+
+  @override
+  String get guru_yoga_receive => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_receive',
+    () => _fallback.guru_yoga_receive,
+  );
+
+  @override
+  String get guru_yoga_receive_hint => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_receive_hint',
+    () => _fallback.guru_yoga_receive_hint,
+  );
+
+  @override
+  String get guru_yoga_forehead => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_forehead',
+    () => _fallback.guru_yoga_forehead,
+  );
+
+  @override
+  String get guru_yoga_throat => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_throat',
+    () => _fallback.guru_yoga_throat,
+  );
+
+  @override
+  String get guru_yoga_heart => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_heart',
+    () => _fallback.guru_yoga_heart,
+  );
+
+  @override
+  String get guru_yoga_picture => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_picture',
+    () => _fallback.guru_yoga_picture,
+  );
+
+  @override
+  String get guru_yoga_next => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_next',
+    () => _fallback.guru_yoga_next,
+  );
+
+  @override
+  String get guru_yoga_to_mantra => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_to_mantra',
+    () => _fallback.guru_yoga_to_mantra,
+  );
+
+  @override
+  String get guru_yoga_recite_mantra => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_recite_mantra',
+    () => _fallback.guru_yoga_recite_mantra,
+  );
+
+  @override
+  String get guru_yoga_one_mantra => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_one_mantra',
+    () => _fallback.guru_yoga_one_mantra,
+  );
+
+  @override
+  String get guru_yoga_tap_counts => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_tap_counts',
+    () => _fallback.guru_yoga_tap_counts,
+  );
+
+  @override
+  String get guru_yoga_tap_after_mala => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_tap_after_mala',
+    () => _fallback.guru_yoga_tap_after_mala,
+  );
+
+  @override
+  String get guru_yoga_mantras => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_mantras',
+    () => _fallback.guru_yoga_mantras,
+  );
+
+  @override
+  String get guru_yoga_fewer_mantras => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_fewer_mantras',
+    () => _fallback.guru_yoga_fewer_mantras,
+  );
+
+  @override
+  String get guru_yoga_more_mantras => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_more_mantras',
+    () => _fallback.guru_yoga_more_mantras,
+  );
+
+  @override
+  String get guru_yoga_mantras_done => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_mantras_done',
+    () => _fallback.guru_yoga_mantras_done,
+  );
+
+  @override
+  String get guru_yoga_add_subtitle => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_add_subtitle',
+    () => _fallback.guru_yoga_add_subtitle,
+  );
+
+  @override
+  String get guru_yoga_hands_free_intro => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_hands_free_intro',
+    () => _fallback.guru_yoga_hands_free_intro,
+  );
+
+  @override
+  String get guru_yoga_hands_free_pace => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_hands_free_pace',
+    () => _fallback.guru_yoga_hands_free_pace,
+  );
+
+  @override
+  String get guru_yoga_hands_free_pace_hint => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_hands_free_pace_hint',
+    () => _fallback.guru_yoga_hands_free_pace_hint,
+  );
+
+  @override
+  String get guru_yoga_hands_free_sound_hint => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_hands_free_sound_hint',
+    () => _fallback.guru_yoga_hands_free_sound_hint,
+  );
+
+  @override
+  String get guru_yoga_paused_hint => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_paused_hint',
+    () => _fallback.guru_yoga_paused_hint,
+  );
+
+  @override
+  String guru_yoga_malas(int count) => TolgeeBridge.format(
+    localeName,
+    'guru_yoga_malas',
+    <String, Object>{'count': count},
+    () => _fallback.guru_yoga_malas(count),
+  );
+
+  @override
+  String guru_yoga_more_malas(int count) => TolgeeBridge.format(
+    localeName,
+    'guru_yoga_more_malas',
+    <String, Object>{'count': count},
+    () => _fallback.guru_yoga_more_malas(count),
+  );
+
+  @override
+  String guru_yoga_mala(int number) => TolgeeBridge.format(
+    localeName,
+    'guru_yoga_mala',
+    <String, Object>{'number': number},
+    () => _fallback.guru_yoga_mala(number),
+  );
+
+  @override
+  String guru_yoga_mala_of(int number, int count) => TolgeeBridge.format(
+    localeName,
+    'guru_yoga_mala_of',
+    <String, Object>{'number': number, 'count': count},
+    () => _fallback.guru_yoga_mala_of(number, count),
+  );
+
+  @override
+  String guru_yoga_count(String amount, String count) => TolgeeBridge.format(
+    localeName,
+    'guru_yoga_count',
+    <String, Object>{'amount': amount, 'count': count},
+    () => _fallback.guru_yoga_count(amount, count),
+  );
+
+  @override
+  String guru_yoga_hands_free_takes(int count, String malas) =>
+      TolgeeBridge.format(
+        localeName,
+        'guru_yoga_hands_free_takes',
+        <String, Object>{'count': count, 'malas': malas},
+        () => _fallback.guru_yoga_hands_free_takes(count, malas),
+      );
+
+  @override
+  String get guru_yoga_hands_free_voice_hint => TolgeeBridge.get(
+    localeName,
+    'guru_yoga_hands_free_voice_hint',
+    () => _fallback.guru_yoga_hands_free_voice_hint,
+  );
+
+  @override
+  String get practice_voice_on => TolgeeBridge.get(
+    localeName,
+    'practice_voice_on',
+    () => _fallback.practice_voice_on,
+  );
+
+  @override
+  String get practice_voice_off => TolgeeBridge.get(
+    localeName,
+    'practice_voice_off',
+    () => _fallback.practice_voice_off,
+  );
+
+  @override
+  String get practice_voice_speed => TolgeeBridge.get(
+    localeName,
+    'practice_voice_speed',
+    () => _fallback.practice_voice_speed,
+  );
+
+  @override
+  String get practice_voice_speed_hint => TolgeeBridge.get(
+    localeName,
+    'practice_voice_speed_hint',
+    () => _fallback.practice_voice_speed_hint,
+  );
+
+  @override
+  String get practice_voice_slower => TolgeeBridge.get(
+    localeName,
+    'practice_voice_slower',
+    () => _fallback.practice_voice_slower,
+  );
+
+  @override
+  String get practice_voice_faster => TolgeeBridge.get(
+    localeName,
+    'practice_voice_faster',
+    () => _fallback.practice_voice_faster,
+  );
+
+  @override
+  String practice_voice_speed_value(String speed) => TolgeeBridge.format(
+    localeName,
+    'practice_voice_speed_value',
+    <String, Object>{'speed': speed},
+    () => _fallback.practice_voice_speed_value(speed),
   );
 }

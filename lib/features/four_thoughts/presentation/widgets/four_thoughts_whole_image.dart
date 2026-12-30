@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
 import 'package:flutter_pecha/features/four_thoughts/domain/four_thoughts.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_image.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_zoom.dart';
 import 'package:flutter_pecha/features/mala/presentation/widgets/mantra_marquee.dart';
 
@@ -39,7 +40,10 @@ class FourThoughtsWholeImage extends StatelessWidget {
           // One line that keeps moving from right to left.
           MantraMarquee(
             text: thought.verse.join(' '),
-            style: fourThoughtsTibetanStyle.copyWith(fontSize: 26),
+            style: fourThoughtsTibetanStyle.copyWith(
+              fontSize: 26,
+              color: FourThoughtsColors.of(context).text,
+            ),
             speedFactor: 0.65,
             gap: 96,
           ),

@@ -38,9 +38,20 @@ abstract final class Brand {
     'BRAND_FOUR_THOUGHTS_IMAGE',
   );
 
-  /// The music behind the four thoughts. Empty: no music and no sound button.
-  static const String fourThoughtsAudio = String.fromEnvironment(
+  /// A recording for each of the four thoughts, comma-separated, in their
+  /// order. Empty: the thoughts are only read.
+  static const String fourThoughtsAudioSetting = String.fromEnvironment(
     'BRAND_FOUR_THOUGHTS_AUDIO',
+  );
+
+  static List<String> get fourThoughtsAudio => [
+    for (final asset in fourThoughtsAudioSetting.split(','))
+      if (asset.trim().isNotEmpty) asset.trim(),
+  ];
+
+  /// A recording of guru yoga's mantra, said once. Empty: it is only read.
+  static const String guruYogaAudio = String.fromEnvironment(
+    'BRAND_GURU_YOGA_AUDIO',
   );
 
   /// Interface languages, comma-separated language tags.
@@ -244,6 +255,12 @@ abstract final class Brand {
     'BRAND_FEATURE_FOUR_THOUGHTS',
   );
 
+  /// The launch screen turns the logo and shows one of the four thoughts,
+  /// instead of the tagline. Built for Ngondro too.
+  static const bool featureFourThoughtsLaunch = bool.fromEnvironment(
+    'BRAND_FEATURE_FOUR_THOUGHTS_LAUNCH',
+  );
+
   /// The refuge counter. Built for Ngondro too.
   static const bool featureRefuge = bool.fromEnvironment(
     'BRAND_FEATURE_REFUGE',
@@ -252,6 +269,16 @@ abstract final class Brand {
   /// The Vajrasattva practice and its counter. Built for Ngondro too.
   static const bool featureVajrasattva = bool.fromEnvironment(
     'BRAND_FEATURE_VAJRASATTVA',
+  );
+
+  /// The mandala offering and its counter. Built for Ngondro too.
+  static const bool featureMandala = bool.fromEnvironment(
+    'BRAND_FEATURE_MANDALA',
+  );
+
+  /// Guru yoga and its counter. Built for Ngondro too.
+  static const bool featureGuruYoga = bool.fromEnvironment(
+    'BRAND_FEATURE_GURU_YOGA',
   );
 
   /// The shortcuts row and My practices on Home. Off, both stay in the
@@ -293,8 +320,11 @@ abstract final class Brand {
     BrandFeature.poems => featurePoems,
     BrandFeature.learn => featureLearn,
     BrandFeature.fourThoughts => featureFourThoughts,
+    BrandFeature.fourThoughtsLaunch => featureFourThoughtsLaunch,
     BrandFeature.refuge => featureRefuge,
     BrandFeature.vajrasattva => featureVajrasattva,
+    BrandFeature.mandala => featureMandala,
+    BrandFeature.guruYoga => featureGuruYoga,
     BrandFeature.homePractices => featureHomePractices,
     BrandFeature.homeVerse => featureHomeVerse,
     BrandFeature.homeShare => featureHomeShare,
@@ -311,7 +341,8 @@ abstract final class Brand {
     'BRAND_WORDMARK_SECOND': wordmarkSecond,
     'BRAND_LOGO_ASSET': logoAsset,
     'BRAND_FOUR_THOUGHTS_IMAGE': fourThoughtsImage,
-    'BRAND_FOUR_THOUGHTS_AUDIO': fourThoughtsAudio,
+    'BRAND_FOUR_THOUGHTS_AUDIO': fourThoughtsAudioSetting,
+    'BRAND_GURU_YOGA_AUDIO': guruYogaAudio,
     'BRAND_LANGUAGES': languagesSetting,
     'BRAND_COLOR_PRIMARY': colorPrimary,
     'BRAND_COLOR_PRIMARY_LIGHT': colorPrimaryLight,
@@ -348,8 +379,11 @@ abstract final class Brand {
     'BRAND_FEATURE_POEMS': featurePoems,
     'BRAND_FEATURE_LEARN': featureLearn,
     'BRAND_FEATURE_FOUR_THOUGHTS': featureFourThoughts,
+    'BRAND_FEATURE_FOUR_THOUGHTS_LAUNCH': featureFourThoughtsLaunch,
     'BRAND_FEATURE_REFUGE': featureRefuge,
     'BRAND_FEATURE_VAJRASATTVA': featureVajrasattva,
+    'BRAND_FEATURE_MANDALA': featureMandala,
+    'BRAND_FEATURE_GURU_YOGA': featureGuruYoga,
     'BRAND_FEATURE_HOME_PRACTICES': featureHomePractices,
     'BRAND_FEATURE_HOME_VERSE': featureHomeVerse,
     'BRAND_FEATURE_HOME_SHARE': featureHomeShare,
@@ -374,8 +408,11 @@ enum BrandFeature {
   poems,
   learn,
   fourThoughts,
+  fourThoughtsLaunch,
   refuge,
   vajrasattva,
+  mandala,
+  guruYoga,
   homePractices,
   homeVerse,
   homeShare,

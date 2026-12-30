@@ -3597,14 +3597,6 @@
   "@four_thoughts_image_label": {
     "description": "Four thoughts screen: read out by screen readers for the painting"
   },
-  "four_thoughts_sound_on": "Turn sound on",
-  "@four_thoughts_sound_on": {
-    "description": "Four thoughts: name of the crossed-out speaker button that starts the quiet music"
-  },
-  "four_thoughts_sound_off": "Turn sound off",
-  "@four_thoughts_sound_off": {
-    "description": "Four thoughts: name of the speaker button that stops the quiet music"
-  },
   "four_thoughts_practice_title": "Reflect today 🙏",
   "@four_thoughts_practice_title": {
     "description": "Four thoughts practice: title of the practice section under the card, before today's practice is done"
@@ -3647,35 +3639,9 @@
   "@four_thoughts_practice_again": {
     "description": "Four thoughts practice: button that starts another round after today's practice is done"
   },
-  "four_thoughts_time_title": "How long for each thought?",
-  "@four_thoughts_time_title": {
-    "description": "Four thoughts practice: title of the page where people choose the time"
-  },
-  "four_thoughts_time_subtitle": "A bell sounds when the time is up, so you can close your eyes.",
-  "@four_thoughts_time_subtitle": {
-    "description": "Four thoughts practice: line under the title where people choose the time"
-  },
-  "four_thoughts_time_minutes": "{minutes, plural, =1{1 minute} other{{minutes} minutes}}",
-  "@four_thoughts_time_minutes": {
-    "description": "Four thoughts practice: a choice of time for each thought",
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
-  "four_thoughts_time_total": "{minutes, plural, =1{1 minute} other{{minutes} minutes}} in all",
-  "@four_thoughts_time_total": {
-    "description": "Four thoughts practice: beside a choice of time: how long the four thoughts take together",
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
   "four_thoughts_time_begin": "Begin",
   "@four_thoughts_time_begin": {
-    "description": "Four thoughts practice: button on Home that opens the practice, and the one that starts the first thought"
+    "description": "Four thoughts practice: button on Home that opens the practice and starts the first thought"
   },
   "four_thoughts_leave": "Leave",
   "@four_thoughts_leave": {
@@ -3692,44 +3658,35 @@
   },
   "four_thoughts_paused": "Paused",
   "@four_thoughts_paused": {
-    "description": "Four thoughts practice: line above the Resume button while the time is stopped"
+    "description": "Four thoughts practice: line above the Resume button while the recording is stopped"
   },
   "four_thoughts_stay": "Stay as long as you like.",
   "@four_thoughts_stay": {
-    "description": "Four thoughts practice: line above the Next thought button once the time is up"
+    "description": "Four thoughts practice: line above the Next thought button once the recording has ended"
   },
   "four_thoughts_pause": "Pause",
   "@four_thoughts_pause": {
-    "description": "Four thoughts practice: button that stops the time"
+    "description": "Four thoughts practice: button that stops the recording"
   },
   "four_thoughts_resume": "Resume",
   "@four_thoughts_resume": {
-    "description": "Four thoughts practice: button that lets the time go on"
+    "description": "Four thoughts practice: button that lets the recording go on"
+  },
+  "four_thoughts_skip": "Skip",
+  "@four_thoughts_skip": {
+    "description": "Four thoughts practice: button that goes on to the next thought before its recording has ended"
   },
   "four_thoughts_next": "Next thought",
   "@four_thoughts_next": {
-    "description": "Four thoughts practice: button that goes to the next thought once the time is up"
+    "description": "Four thoughts practice: button that goes to the next thought once the recording has ended"
   },
   "four_thoughts_dedicate": "Dedicate your practice",
   "@four_thoughts_dedicate": {
     "description": "Four thoughts practice: button after the last thought, and title of the dedication page"
   },
-  "four_thoughts_dedicate_finish": "Dedicate and finish",
-  "@four_thoughts_dedicate_finish": {
-    "description": "Four thoughts practice: button on the dedication page that ends the practice"
-  },
   "four_thoughts_days_in_a_row": "{count, plural, =1{day in a row} other{days in a row}}",
   "@four_thoughts_days_in_a_row": {
     "description": "Four thoughts practice: beside the large number of days practised in a row, which is not in the text",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "four_thoughts_days_total": "{count, plural, =1{day practised in total} other{days practised in total}}. This number never goes down.",
-  "@four_thoughts_days_total": {
-    "description": "Four thoughts practice: beside the number of days practised in total, which is not in the text",
     "placeholders": {
       "count": {
         "type": "int"
@@ -4180,5 +4137,298 @@
   "vajrasattva_recite_short": "You and all beings become Vajrasattva. Recite a few times:",
   "@vajrasattva_recite_short": {
     "description": "Vajrasattva practice: above the short mantra"
+  },
+  "mandala_title": "Mandala offering",
+  "@mandala_title": {
+    "description": "Mandala offering: title of the card on Home and of the page for the first time"
+  },
+  "mandala_short_title": "Mandala",
+  "@mandala_short_title": {
+    "description": "Mandala offering: title at the top of its pages, short enough for one line beside the buttons"
+  },
+  "mandala_plate": "The offering plate from above, with seven numbered heaps",
+  "@mandala_plate": {
+    "description": "Mandala offering: for screen readers, the drawing of the plate"
+  },
+  "mandala_heaps": "1 Mount Meru, 2 to 5 the four continents, 6 the sun, 7 the moon",
+  "@mandala_heaps": {
+    "description": "Mandala offering: what the numbered heaps on the plate stand for"
+  },
+  "mandala_begin": "Begin offering",
+  "@mandala_begin": {
+    "description": "Mandala offering: button that goes from the plate and the verse to counting"
+  },
+  "mandala_tap_after": "Tap after each offering",
+  "@mandala_tap_after": {
+    "description": "Mandala offering: on the large button that counts"
+  },
+  "mandala_count_one": "Count one offering. {count} today",
+  "@mandala_count_one": {
+    "description": "Mandala offering: for screen readers, the button that counts one offering",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "mandala_add_subtitle": "For offerings you counted on a mala or away from your phone.",
+  "@mandala_add_subtitle": {
+    "description": "Mandala offering: on the page for adding offerings by hand"
+  },
+  "mandala_hands_free_intro": "Each round counts by itself. Both hands stay free for the plate.",
+  "@mandala_hands_free_intro": {
+    "description": "Mandala offering: at the top of the hands-free page"
+  },
+  "mandala_hands_free_offer": "Offer",
+  "@mandala_hands_free_offer": {
+    "description": "Mandala offering: hands-free, the first part of a round: reciting while placing the heaps"
+  },
+  "mandala_hands_free_offer_hint": "Recite and place the heaps",
+  "@mandala_hands_free_offer_hint": {
+    "description": "Mandala offering: hands-free, below Offer"
+  },
+  "mandala_hands_free_clear": "Clear",
+  "@mandala_hands_free_clear": {
+    "description": "Mandala offering: hands-free, the second part of a round: wiping the plate; beside its time"
+  },
+  "mandala_hands_free_clear_hint": "Wipe the plate clean",
+  "@mandala_hands_free_clear_hint": {
+    "description": "Mandala offering: hands-free, below Clear"
+  },
+  "mandala_hands_free_clear_now": "Clear the plate",
+  "@mandala_hands_free_clear_now": {
+    "description": "Mandala offering: hands-free, shown while it is time for it, and before that as 'Clear the plate in 9'"
+  },
+  "mandala_hands_free_sound_hint": "A bell starts each round, and a click tells you to clear the plate.",
+  "@mandala_hands_free_sound_hint": {
+    "description": "Mandala offering: hands-free, what the sounds mean"
+  },
+  "guru_yoga_title": "Guru yoga",
+  "@guru_yoga_title": {
+    "description": "Guru yoga: title of the card on Home and of its pages"
+  },
+  "guru_yoga_so_far": "How many mantras so far?",
+  "@guru_yoga_so_far": {
+    "description": "Guru yoga: the first question, the first time"
+  },
+  "guru_yoga_see": "See",
+  "@guru_yoga_see": {
+    "description": "Guru yoga: name of the first part: picturing the master"
+  },
+  "guru_yoga_see_hint": "The master sits above your head.",
+  "@guru_yoga_see_hint": {
+    "description": "Guru yoga: what to do in the part See"
+  },
+  "guru_yoga_invite": "Invite",
+  "@guru_yoga_invite": {
+    "description": "Guru yoga: name of the second part: the seven line prayer"
+  },
+  "guru_yoga_invite_hint": "Recite the seven lines 3 or 7 times.",
+  "@guru_yoga_invite_hint": {
+    "description": "Guru yoga: what to do in the part Invite"
+  },
+  "guru_yoga_offer": "Offer",
+  "@guru_yoga_offer": {
+    "description": "Guru yoga: name of the third part: the seven branch offering"
+  },
+  "guru_yoga_offer_hint": "The seven branches.",
+  "@guru_yoga_offer_hint": {
+    "description": "Guru yoga: what the part Offer holds: a prayer in seven parts"
+  },
+  "guru_yoga_pray": "Pray",
+  "@guru_yoga_pray": {
+    "description": "Guru yoga: name of the prayer to the master, below Offer"
+  },
+  "guru_yoga_pray_hint": "Let light and nectar flow into you.",
+  "@guru_yoga_pray_hint": {
+    "description": "Guru yoga: what to picture during the prayer"
+  },
+  "guru_yoga_receive": "Receive",
+  "@guru_yoga_receive": {
+    "description": "Guru yoga: name of the fourth part: the empowerments"
+  },
+  "guru_yoga_receive_hint": "Three lights come from the master to you.",
+  "@guru_yoga_receive_hint": {
+    "description": "Guru yoga: what to picture in the part Receive"
+  },
+  "guru_yoga_forehead": "Forehead",
+  "@guru_yoga_forehead": {
+    "description": "Guru yoga: where the white light enters, below its picture"
+  },
+  "guru_yoga_throat": "Throat",
+  "@guru_yoga_throat": {
+    "description": "Guru yoga: where the red light enters, below its picture"
+  },
+  "guru_yoga_heart": "Heart",
+  "@guru_yoga_heart": {
+    "description": "Guru yoga: where the blue light enters, below its picture"
+  },
+  "guru_yoga_picture": "The master with his consort, from the painting",
+  "@guru_yoga_picture": {
+    "description": "Guru yoga: for screen readers, the picture"
+  },
+  "guru_yoga_next": "Next",
+  "@guru_yoga_next": {
+    "description": "Guru yoga: button to the next part"
+  },
+  "guru_yoga_to_mantra": "Go to the mantra",
+  "@guru_yoga_to_mantra": {
+    "description": "Guru yoga: button on the first part that skips the others"
+  },
+  "guru_yoga_recite_mantra": "Recite the mantra",
+  "@guru_yoga_recite_mantra": {
+    "description": "Guru yoga: button after the last part, to the counter"
+  },
+  "guru_yoga_one_mantra": "1 mantra",
+  "@guru_yoga_one_mantra": {
+    "description": "Guru yoga: choice of what one tap counts: a single mantra"
+  },
+  "guru_yoga_tap_counts": "One tap counts",
+  "@guru_yoga_tap_counts": {
+    "description": "Guru yoga: for screen readers, before the choices 1 mantra and 1 mala"
+  },
+  "guru_yoga_tap_after_mala": "Tap after each mala",
+  "@guru_yoga_tap_after_mala": {
+    "description": "Guru yoga: below the counter, when a tap counts 108 mantras"
+  },
+  "guru_yoga_mantras": "Mantras",
+  "@guru_yoga_mantras": {
+    "description": "Guru yoga: hands-free, the number of mantras; beside a minus and a plus"
+  },
+  "guru_yoga_fewer_mantras": "One mantra less",
+  "@guru_yoga_fewer_mantras": {
+    "description": "Guru yoga: for screen readers, the minus button"
+  },
+  "guru_yoga_more_mantras": "One mantra more",
+  "@guru_yoga_more_mantras": {
+    "description": "Guru yoga: for screen readers, the plus button"
+  },
+  "guru_yoga_mantras_done": "mantras done",
+  "@guru_yoga_mantras_done": {
+    "description": "Guru yoga: hands-free, after the number at the end: 324 mantras done"
+  },
+  "guru_yoga_add_subtitle": "For mantras you counted on a mala or away from your phone.",
+  "@guru_yoga_add_subtitle": {
+    "description": "Guru yoga: on the page for adding by hand"
+  },
+  "guru_yoga_hands_free_intro": "Recite along with a steady beat. Each mantra counts by itself.",
+  "@guru_yoga_hands_free_intro": {
+    "description": "Guru yoga: hands-free, at the top of its setup"
+  },
+  "guru_yoga_hands_free_pace": "Pace",
+  "@guru_yoga_hands_free_pace": {
+    "description": "Guru yoga: hands-free, how fast the mantras follow each other; beside its time"
+  },
+  "guru_yoga_hands_free_pace_hint": "Time for one mantra",
+  "@guru_yoga_hands_free_pace_hint": {
+    "description": "Guru yoga: hands-free, below Pace"
+  },
+  "guru_yoga_hands_free_sound_hint": "A click starts each mantra, and a bell each mala.",
+  "@guru_yoga_hands_free_sound_hint": {
+    "description": "Guru yoga: hands-free, what the sounds mean"
+  },
+  "guru_yoga_paused_hint": "The mala goes on from here",
+  "@guru_yoga_paused_hint": {
+    "description": "Guru yoga: hands-free, while paused"
+  },
+  "guru_yoga_malas": "{count, plural, =1{1 mala} other{{count} malas}}",
+  "@guru_yoga_malas": {
+    "description": "Guru yoga: a number of malas, 108 mantras each",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guru_yoga_more_malas": "{count, plural, =1{1 more mala} other{{count} more malas}}",
+  "@guru_yoga_more_malas": {
+    "description": "Guru yoga: hands-free, button at the end to go on",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guru_yoga_mala": "Mala {number}",
+  "@guru_yoga_mala": {
+    "description": "Guru yoga: hands-free without an end: which mala is under way",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "guru_yoga_mala_of": "Mala {number} / {count}",
+  "@guru_yoga_mala_of": {
+    "description": "Guru yoga: hands-free: which mala is under way, and how many there will be",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guru_yoga_count": "Count {amount}. {count} today",
+  "@guru_yoga_count": {
+    "description": "Guru yoga: for screen readers, the button that counts: how many mantras a tap adds, and the number today",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "guru_yoga_hands_free_takes": "{count, plural, =1{About 1 minute for {malas}} other{About {count} minutes for {malas}}}",
+  "@guru_yoga_hands_free_takes": {
+    "description": "Guru yoga: hands-free, how long it takes. {malas} is e.g. 3 malas",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "malas": {
+        "type": "String"
+      }
+    }
+  },
+  "guru_yoga_hands_free_voice_hint": "The voice repeats the mantra, and a bell starts each mala.",
+  "@guru_yoga_hands_free_voice_hint": {
+    "description": "Guru yoga: hands-free, what the voice and the bell mean, while the voice is on"
+  },
+  "practice_voice_on": "Turn the chanting on",
+  "@practice_voice_on": {
+    "description": "Counted practices, the voice that recites along: button, for screen readers"
+  },
+  "practice_voice_off": "Turn the chanting off",
+  "@practice_voice_off": {
+    "description": "Counted practices, the voice that recites along: button, for screen readers"
+  },
+  "practice_voice_speed": "Speed",
+  "@practice_voice_speed": {
+    "description": "Counted practices, the voice that recites along: title beside its speed"
+  },
+  "practice_voice_speed_hint": "How fast the voice recites",
+  "@practice_voice_speed_hint": {
+    "description": "Counted practices, the voice that recites along: below the title Speed"
+  },
+  "practice_voice_slower": "Slower",
+  "@practice_voice_slower": {
+    "description": "Counted practices, the voice that recites along: button, for screen readers"
+  },
+  "practice_voice_faster": "Faster",
+  "@practice_voice_faster": {
+    "description": "Counted practices, the voice that recites along: button, for screen readers"
+  },
+  "practice_voice_speed_value": "{speed}×",
+  "@practice_voice_speed_value": {
+    "description": "Counted practices, the voice that recites along: its speed, e.g. 1.25×",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
   }
 }

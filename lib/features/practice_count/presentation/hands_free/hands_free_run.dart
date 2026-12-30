@@ -8,14 +8,17 @@ enum HandsFreeStage { ready, running, paused, done }
 /// Rounds that count by themselves. First some seconds to get into place; then
 /// every round starts with a bell for reciting, and a click for what follows.
 /// It counts when its time is over; one left in the middle doesn't. Three bells
-/// after the last.
+/// after the last. Without anything to do after reciting, rounds follow each
+/// other.
 class HandsFreeRun extends ChangeNotifier {
   HandsFreeRun({
-    required this.reciteSeconds,
-    required this.actSeconds,
+    required this.recite,
+    required this.act,
     required this.target,
+    this.bellEvery = 1,
     required this.onBell,
     required this.onClick,
+    this.onBegin,
     required this.onRound,
   });
 
@@ -27,15 +30,22 @@ class HandsFreeRun extends ChangeNotifier {
   static const _mostSteps = 40;
   static const _betweenLastBells = Duration(seconds: 3);
 
-  int reciteSeconds;
-  int actSeconds;
+  /// The time for each part of a round.
+  Duration recite;
+  Duration act;
 
   /// 0 goes on until it is stopped.
   final int target;
+
+  /// How many rounds from one bell to the next. The others start with a click.
+  final int bellEvery;
   final VoidCallback onBell;
 
-  /// Reciting is over.
+  /// Reciting is over, or a round starts without a bell.
   final VoidCallback onClick;
+
+  /// Every round starts, also with a bell.
+  final VoidCallback? onBegin;
   final VoidCallback onRound;
 
   HandsFreeStage get stage => _stage;
@@ -48,7 +58,7 @@ class HandsFreeRun extends ChangeNotifier {
   /// How much of a round is for reciting. Getting ready has one part only.
   double get split => switch (_stage) {
     HandsFreeStage.ready || HandsFreeStage.done => 1,
-    _ => reciteSeconds / (reciteSeconds + actSeconds),
+    _ => recite.inMilliseconds / (recite + act).inMilliseconds,
   };
 
   /// Counted since it started.
@@ -73,12 +83,9 @@ class HandsFreeRun extends ChangeNotifier {
   int _elapsed = 0;
 
   int get _length =>
-      1000 *
-      (_stage == HandsFreeStage.ready
-          ? readySeconds
-          : _isReciting
-          ? reciteSeconds
-          : actSeconds);
+      _stage == HandsFreeStage.ready
+          ? readySeconds * 1000
+          : (_isReciting ? recite : act).inMilliseconds;
 
   /// From getting ready, or on from where it was paused.
   void start() {
@@ -113,7 +120,7 @@ class HandsFreeRun extends ChangeNotifier {
     if (_elapsed >= _length) {
       if (_stage == HandsFreeStage.ready) {
         _beginRound();
-      } else if (_isReciting) {
+      } else if (_isReciting && act > Duration.zero) {
         _isReciting = false;
         _elapsed = 0;
         onClick();
@@ -132,11 +139,18 @@ class HandsFreeRun extends ChangeNotifier {
     _progress.value = _isReciting ? part * split : split + part * (1 - split);
   }
 
-  /// Another time for a part, while paused.
-  void setSeconds({required int recite, required int act}) {
-    reciteSeconds = recite;
-    actSeconds = act;
-    _showProgress();
+  /// Another time for a part. With [keepsPlace] the part under way stays as far
+  /// along as it was, rather than as many seconds.
+  void setTimes({
+    required Duration recite,
+    required Duration act,
+    bool keepsPlace = false,
+  }) {
+    final before = _length;
+    this.recite = recite;
+    this.act = act;
+    if (keepsPlace) _elapsed = _elapsed * _length ~/ before;
+    if (_stage != HandsFreeStage.done) _showProgress();
     notifyListeners();
   }
 
@@ -145,7 +159,8 @@ class HandsFreeRun extends ChangeNotifier {
     _isReciting = true;
     _elapsed = 0;
     _progress.value = 0;
-    onBell();
+    _rounds % bellEvery == 0 ? onBell() : onClick();
+    onBegin?.call();
     notifyListeners();
   }
 

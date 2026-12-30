@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
-import 'package:flutter_pecha/core/theme/app_colors.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
 import 'package:flutter_pecha/features/practice_count/domain/practice_count.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/hands_free/hands_free_practice.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/hands_free/hands_free_setup.dart';
@@ -120,12 +120,13 @@ class _RefugeScreenState extends ConsumerState<RefugeScreen>
         actHint: context.l10n.refuge_hands_free_act_hint,
         soundHint: context.l10n.refuge_hands_free_sound_hint,
       ),
+      settings: refugeHandsFreeProvider,
       text: PracticeTwoTexts(
         tibetan: refugePrayer.join('\n'),
         tibetanSize: 19,
         other: refugePrayerMeaning,
         otherSize: 16,
-        color: AppColors.surfaceWhite,
+        color: FourThoughtsColors.of(context).text,
       ),
       onClose: () => _show(_Stage.counting),
       onFinish: () => _finish(count),

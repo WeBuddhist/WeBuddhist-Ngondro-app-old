@@ -355,6 +355,13 @@ Future<List<CheckResult>> runDoctor(
       'four thoughts audio',
       results,
     );
+    _checkAsset(
+      root,
+      values,
+      'BRAND_GURU_YOGA_AUDIO',
+      'guru yoga audio',
+      results,
+    );
     if (!reservedAppIds.contains(appId)) {
       results.add(_checkAssetsFolder(root, appId));
     }
@@ -591,8 +598,23 @@ void _checkAsset(
   String label,
   List<CheckResult> results,
 ) {
-  final Object? asset = values[key];
-  if (asset is! String || asset.isEmpty) return;
+  final Object? setting = values[key];
+  if (setting is! String) return;
+  // Some settings hold several files, comma-separated.
+  for (final String asset in setting.split(',')) {
+    if (asset.trim().isNotEmpty) {
+      _checkAssetFile(root, asset.trim(), key, label, results);
+    }
+  }
+}
+
+void _checkAssetFile(
+  Directory root,
+  String asset,
+  String key,
+  String label,
+  List<CheckResult> results,
+) {
   if (!File(_join(root.path, asset)).existsSync()) {
     results.add(
       CheckResult(

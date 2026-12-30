@@ -6,8 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_card.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_practice_section.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_card.dart';
-import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_section.dart';
-import 'package:flutter_pecha/features/vajrasattva/presentation/widgets/vajrasattva_section.dart';
 import 'package:flutter_pecha/features/home/presentation/providers/use_case_providers.dart';
 import 'package:flutter_pecha/core/config/locale/locale_notifier.dart';
 import 'package:flutter_pecha/core/services/service_providers.dart';
@@ -32,6 +30,7 @@ import 'package:flutter_pecha/features/home/presentation/providers/home_poems_pr
 import 'package:flutter_pecha/features/home/presentation/providers/home_live_events_provider.dart';
 import 'package:flutter_pecha/features/connect/presentation/providers/connect_events_providers.dart';
 import 'package:flutter_pecha/features/connect/presentation/utils/connect_event_filter_utils.dart';
+import 'package:flutter_pecha/features/home/presentation/widgets/home_practice_counts.dart';
 import 'package:flutter_pecha/features/home/presentation/widgets/my_practices_stats_card.dart';
 import 'package:flutter_pecha/features/home/presentation/widgets/my_practices_stats_card_skeleton.dart';
 import 'package:flutter_pecha/features/home/presentation/widgets/verse_of_day_carousel.dart';
@@ -417,8 +416,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       child: HomeLeadSections(
                         fourThoughts:
                             Brand.featureFourThoughts ||
-                                    Brand.featureRefuge ||
-                                    Brand.featureVajrasattva
+                                    HomePracticeCounts.enabled.isNotEmpty
                                 ? Padding(
                                   padding: const EdgeInsets.fromLTRB(
                                     16,
@@ -446,10 +444,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                             ],
                                           ),
                                         ),
-                                      if (Brand.featureRefuge)
-                                        const RefugeSection(),
-                                      if (Brand.featureVajrasattva)
-                                        const VajrasattvaSection(),
+                                      if (HomePracticeCounts.enabled.isNotEmpty)
+                                        const HomePracticeCounts(),
                                     ],
                                   ),
                                 )

@@ -1,11 +1,13 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/constants/app_assets.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
 import 'package:flutter_pecha/core/theme/font_config.dart';
 import 'package:flutter_pecha/features/four_thoughts/domain/four_thoughts.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/providers/practice_language_provider.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/services/four_thoughts_recording.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_buttons.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_image.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_page.dart';
@@ -17,14 +19,16 @@ import 'package:flutter_pecha/features/timer/presentation/services/timer_sound_p
 import 'package:flutter_pecha/shared/utils/helper_functions.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// The thoughts one after the other, each for [time]. Then a bell sounds, the
-/// folded hands rise, and the next one waits until they are ready. The time
-/// runs on under the whole image, and stops while the app is out of view.
+/// The thoughts one after the other, each with its recording. When it has ended
+/// a bell sounds, and the next one waits until they are ready; Skip goes on
+/// before that. The recording runs on under the whole image, and stops while the
+/// app is out of view. A thought without a recording is only read.
 class FourThoughtsReflection extends StatefulWidget {
   const FourThoughtsReflection({
     super.key,
     required this.firstThought,
-    required this.time,
+    required this.recording,
+    required this.audio,
     required this.imageAsset,
     required this.bell,
     required this.onThoughtDone,
@@ -33,11 +37,14 @@ class FourThoughtsReflection extends StatefulWidget {
   });
 
   final int firstThought;
-  final Duration time;
+  final FourThoughtsRecording recording;
+
+  /// A file for each thought.
+  final List<String> audio;
   final String imageAsset;
   final TimerBellPlayer bell;
 
-  /// The time for a thought is up; told how many are done now.
+  /// A recording has ended or was skipped; told how many thoughts are done now.
   final ValueChanged<int> onThoughtDone;
   final VoidCallback onFinished;
   final VoidCallback onLeave;
@@ -46,81 +53,78 @@ class FourThoughtsReflection extends StatefulWidget {
   State<FourThoughtsReflection> createState() => _FourThoughtsReflectionState();
 }
 
-class _FourThoughtsReflectionState extends State<FourThoughtsReflection>
-    with SingleTickerProviderStateMixin {
+class _FourThoughtsReflectionState extends State<FourThoughtsReflection> {
   late int _thought = widget.firstThought;
-  late final AnimationController _time;
   late final AppLifecycleListener _lifecycle;
   bool _imageOpen = false;
 
   /// Stopped by leaving the app, not by the button.
   bool _stoppedByLeaving = false;
 
-  bool get _ready => _time.isCompleted;
+  FourThoughtsRecording get _recording => widget.recording;
+  bool get _hasRecording => _thought < widget.audio.length;
+  bool get _playing =>
+      _hasRecording && _recording.status.value == RecordingStatus.playing;
+  bool get _ready =>
+      !_hasRecording || _recording.status.value == RecordingStatus.ended;
   bool get _isLast => _thought == fourThoughts.length - 1;
 
   @override
   void initState() {
     super.initState();
     unawaited(widget.bell.init());
-    _time = AnimationController(
-      vsync: this,
-      duration: widget.time,
-      // A minute stays a minute with animations off.
-      animationBehavior: AnimationBehavior.preserve,
-    )..addStatusListener(_onTimeStatus);
     _lifecycle = AppLifecycleListener(
       onHide: () {
-        if (!_time.isAnimating) return;
+        if (!_playing) return;
         _stoppedByLeaving = true;
-        _pause();
+        _recording.pause();
       },
       onShow: () {
-        if (_stoppedByLeaving) setState(_run);
+        if (!_stoppedByLeaving) return;
+        _stoppedByLeaving = false;
+        _recording.resume();
       },
     );
-    _run();
+    _startThought();
+    _recording.status.addListener(_onStatus);
   }
 
   @override
   void dispose() {
+    _recording.status.removeListener(_onStatus);
+    _recording.pause();
     ReelWakelock.release(this);
     _lifecycle.dispose();
-    _time.dispose();
     super.dispose();
   }
 
-  void _run() {
-    _stoppedByLeaving = false;
-    ReelWakelock.hold(this);
-    _time.forward();
-  }
-
-  void _pause() {
-    ReelWakelock.release(this);
-    setState(_time.stop);
-  }
-
-  void _onTimeStatus(AnimationStatus status) {
-    if (status != AnimationStatus.completed) return;
-    ReelWakelock.release(this);
-    unawaited(widget.bell.play());
-    setState(() {});
-    widget.onThoughtDone(_thought + 1);
-  }
-
-  void _onMainButton() {
-    if (!_ready) {
-      _time.isAnimating ? _pause() : setState(_run);
-    } else if (_isLast) {
-      widget.onFinished();
+  void _startThought() {
+    if (_hasRecording) {
+      _recording.start(widget.audio[_thought]);
+      ReelWakelock.hold(this);
     } else {
-      setState(() {
-        _thought++;
-        _time.value = 0;
-        _run();
-      });
+      _recording.pause();
     }
+  }
+
+  /// Also when something else stops it: a call, or headphones pulled out.
+  void _onStatus() {
+    _playing ? ReelWakelock.hold(this) : ReelWakelock.release(this);
+    if (_hasRecording && _ready) {
+      unawaited(widget.bell.play());
+      widget.onThoughtDone(_thought + 1);
+    }
+    setState(() {});
+  }
+
+  /// To the next thought, or the dedication after the last.
+  void _goOn() {
+    widget.onThoughtDone(_thought + 1);
+    if (_isLast) return widget.onFinished();
+    setState(() {
+      _thought++;
+      _startThought();
+    });
   }
 
   void _setImageOpen(bool open) => setState(() => _imageOpen = open);
@@ -128,12 +132,13 @@ class _FourThoughtsReflectionState extends State<FourThoughtsReflection>
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final colors = FourThoughtsColors.of(context);
     final thought = fourThoughts[_thought];
     final bars = FourThoughtsBars(
       done: _ready ? _thought + 1 : _thought,
       current: _thought,
       label: l10n.four_thoughts_position(_thought + 1),
-      height: 6,
+      height: 4,
     );
 
     return PopScope(
@@ -144,7 +149,7 @@ class _FourThoughtsReflectionState extends State<FourThoughtsReflection>
       child:
           _imageOpen
               ? FourThoughtsPage(
-                color: fourThoughtsBackground,
+                color: colors.ground,
                 scrolls: false,
                 leading: FourThoughtsRoundButton(
                   icon: AppAssets.x,
@@ -158,7 +163,7 @@ class _FourThoughtsReflectionState extends State<FourThoughtsReflection>
                 ),
               )
               : FourThoughtsPage(
-                color: fourThoughtsBackground,
+                color: colors.ground,
                 scrollKey: ValueKey(_thought),
                 fills: true,
                 leading: FourThoughtsRoundButton(
@@ -167,21 +172,14 @@ class _FourThoughtsReflectionState extends State<FourThoughtsReflection>
                   onPressed: widget.onLeave,
                 ),
                 middle: bars,
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const FourThoughtsSoundButton.screen(),
-                    PracticeLanguageButton(
-                      style: FourThoughtsRoundButton.style,
-                      iconSize: FourThoughtsRoundButton.iconSize,
-                    ),
-                  ],
+                trailing: PracticeLanguageButton(
+                  style: FourThoughtsRoundButton.style(context),
+                  iconSize: FourThoughtsRoundButton.iconSize,
                 ),
                 footer: _buildFooter(context),
                 child: _ThoughtBody(
                   thought: thought,
-                  time: _time,
-                  ready: _ready,
+                  progress: _hasRecording ? _recording.progress : null,
                   imageAsset: widget.imageAsset,
                   onOpenImage: () => _setImageOpen(true),
                 ),
@@ -191,7 +189,8 @@ class _FourThoughtsReflectionState extends State<FourThoughtsReflection>
 
   Widget _buildFooter(BuildContext context) {
     final l10n = context.l10n;
-    final running = _time.isAnimating;
+    final colors = FourThoughtsColors.of(context);
+    final running = _playing;
     // The line above the button keeps its place while there is nothing to say,
     // so the button never moves.
     final status =
@@ -210,34 +209,56 @@ class _FourThoughtsReflectionState extends State<FourThoughtsReflection>
             child: Text(
               status,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 14,
-                color: fourThoughtsSecondaryText,
-              ),
+              style: TextStyle(fontSize: 14, color: colors.softText),
             ),
           ),
           const SizedBox(height: 6),
-          ConstrainedBox(
-            constraints: const BoxConstraints(minWidth: 170),
-            child:
-                _ready
-                    ? FourThoughtsButton(
-                      label:
-                          _isLast
-                              ? l10n.four_thoughts_dedicate
-                              : l10n.four_thoughts_next,
-                      compact: true,
-                      onPressed: _onMainButton,
-                    )
-                    : FourThoughtsButton.outlined(
-                      label:
-                          running
-                              ? l10n.four_thoughts_pause
-                              : l10n.four_thoughts_resume,
-                      compact: true,
-                      onPressed: _onMainButton,
+          if (_ready)
+            ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: 170),
+              child: FourThoughtsButton(
+                label:
+                    _isLast
+                        ? l10n.four_thoughts_dedicate
+                        : l10n.four_thoughts_next,
+                compact: true,
+                onPressed: _goOn,
+              ),
+            )
+          else
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // As wide as Skip, so that Pause stays in the middle.
+                const Expanded(child: SizedBox.shrink()),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minWidth: 140),
+                  child: FourThoughtsButton.outlined(
+                    label:
+                        running
+                            ? l10n.four_thoughts_pause
+                            : l10n.four_thoughts_resume,
+                    compact: true,
+                    onPressed: running ? _recording.pause : _recording.resume,
+                  ),
+                ),
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton(
+                      onPressed: _goOn,
+                      style: TextButton.styleFrom(
+                        foregroundColor: colors.softText,
+                      ),
+                      child: Text(
+                        l10n.four_thoughts_skip,
+                        style: const TextStyle(fontSize: 14),
+                      ),
                     ),
-          ),
+                  ),
+                ),
+              ],
+            ),
         ],
       ),
     );
@@ -247,15 +268,15 @@ class _FourThoughtsReflectionState extends State<FourThoughtsReflection>
 class _ThoughtBody extends ConsumerWidget {
   const _ThoughtBody({
     required this.thought,
-    required this.time,
-    required this.ready,
+    required this.progress,
     required this.imageAsset,
     required this.onOpenImage,
   });
 
   final FourThought thought;
-  final Animation<double> time;
-  final bool ready;
+
+  /// Of the recording, when there is one.
+  final ValueListenable<double>? progress;
   final String imageAsset;
   final VoidCallback onOpenImage;
 
@@ -265,19 +286,20 @@ class _ThoughtBody extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // The circle takes the room the words leave it.
+        // The image takes the room the words leave it.
         Expanded(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: _TimeCircle.minSize),
+            constraints: const BoxConstraints(
+              minHeight: _ProgressImage.minHeight,
+            ),
             // Positioned, it doesn't count when the page measures its height.
             child: Stack(
               clipBehavior: Clip.none,
               children: [
                 Positioned.fill(
                   child: Center(
-                    child: _TimeCircle(
-                      time: time,
-                      ready: ready,
+                    child: _ProgressImage(
+                      progress: progress,
                       imageAsset: imageAsset,
                       onTap: onOpenImage,
                     ),
@@ -288,7 +310,7 @@ class _ThoughtBody extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 12),
-        // As high as the longest of the words, so the circle stays in its place
+        // As high as the longest of the words, so the image stays in its place
         // from one language, and one thought, to the next.
         IndexedStack(
           alignment: Alignment.topCenter,
@@ -315,6 +337,8 @@ class _Words extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final locale = Locale(english ? 'en' : 'bo');
+    final colors = FourThoughtsColors.of(context);
+    final tibetanStyle = fourThoughtsTibetanStyle.copyWith(color: colors.text);
     final englishStyle = TextStyle(
       fontFamily: AppFontConfig.getFontFamily('en', FontType.content),
       height: 1.45,
@@ -331,11 +355,8 @@ class _Words extends StatelessWidget {
             textAlign: TextAlign.center,
             style:
                 english
-                    ? englishStyle.copyWith(
-                      fontSize: 21,
-                      color: fourThoughtsTibetanStyle.color,
-                    )
-                    : fourThoughtsTibetanStyle.copyWith(
+                    ? englishStyle.copyWith(fontSize: 21, color: colors.text)
+                    : tibetanStyle.copyWith(
                       fontSize: 22,
                       height: AppFontConfig.tibetanCompactLineHeight,
                     ),
@@ -350,95 +371,76 @@ class _Words extends StatelessWidget {
           textAlign: TextAlign.center,
           style:
               english
-                  ? englishStyle.copyWith(
-                    fontSize: 15,
-                    color: fourThoughtsSecondaryText,
-                  )
-                  : fourThoughtsTibetanStyle.copyWith(
-                    fontSize: 18,
-                    height: 1.6,
-                  ),
+                  ? englishStyle.copyWith(fontSize: 15, color: colors.softText)
+                  : tibetanStyle.copyWith(fontSize: 18, height: 1.6),
         ),
       ],
     );
   }
 }
 
-/// The image in a ring that fills as the time passes; then the folded hands rise
-/// over it. A tap opens it whole. As large as the space allows, within limits.
-class _TimeCircle extends StatelessWidget {
-  const _TimeCircle({
-    required this.time,
-    required this.ready,
+/// The image, with a line around it that fills as the recording goes on. A tap
+/// opens it whole. As large as the space allows, within limits.
+class _ProgressImage extends StatelessWidget {
+  const _ProgressImage({
+    required this.progress,
     required this.imageAsset,
     required this.onTap,
   });
 
-  final Animation<double> time;
-  final bool ready;
+  final ValueListenable<double>? progress;
   final String imageAsset;
   final VoidCallback onTap;
 
-  static const minSize = 150.0;
-  static const _maxSize = 240.0;
+  static const minHeight = 150.0;
+  static const _maxHeight = 380.0;
+
+  /// Upright, like the painting: its width for its height.
+  static const _shape = 3 / 4;
+
+  /// Pushes the painting's own border off the sides.
+  static const _zoom = 1.07;
+
+  /// Between the image and the line around it.
+  static const _gap = 5.0;
 
   @override
   Widget build(BuildContext context) {
-    final still = MediaQuery.disableAnimationsOf(context);
-    final image = RepaintBoundary(
-      child: CustomPaint(
-        painter: FourThoughtsRingPainter(time),
-        child: SizedBox.expand(
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: ClipOval(
-              child: AnimatedOpacity(
-                opacity: ready ? 0.35 : 1,
-                duration:
-                    still ? Duration.zero : const Duration(milliseconds: 800),
-                child: FourThoughtsImage(
-                  asset: imageAsset,
-                  fit: BoxFit.cover,
-                  // On the main figure.
-                  alignment: const Alignment(0, -0.2),
-                ),
+    const inset = FourThoughtsEdgePainter.width + _gap;
+    Widget image = ConstrainedBox(
+      constraints: const BoxConstraints(maxHeight: _maxHeight),
+      child: AspectRatio(
+        aspectRatio: _shape,
+        child: Padding(
+          padding: const EdgeInsets.all(inset),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(
+              FourThoughtsEdgePainter.radius - inset,
+            ),
+            child: Transform.scale(
+              scale: _zoom,
+              child: FourThoughtsImage(
+                asset: imageAsset,
+                fit: BoxFit.cover,
+                // On the main figure.
+                alignment: const Alignment(0, -0.1),
               ),
             ),
           ),
         ),
       ),
     );
-    final circle = ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: _maxSize),
-      child: AspectRatio(
-        aspectRatio: 1,
-        child: Stack(
-          alignment: Alignment.center,
-          clipBehavior: Clip.none,
-          children: [
-            image,
-            if (ready)
-              TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0, end: 1),
-                duration:
-                    still ? Duration.zero : const Duration(milliseconds: 2600),
-                curve: Curves.easeOutCubic,
-                builder:
-                    (_, value, child) => Transform.translate(
-                      offset: Offset(0, 420 * (1 - value)),
-                      child: Opacity(opacity: value, child: child),
-                    ),
-                child: const FractionallySizedBox(
-                  widthFactor: 0.56,
-                  heightFactor: 0.62,
-                  child: FittedBox(child: FourThoughtsHands(width: 140)),
-                ),
-              ),
-          ],
+    if (progress case final progress?) {
+      image = CustomPaint(
+        painter: FourThoughtsEdgePainter(
+          progress,
+          colors: FourThoughtsColors.of(context),
         ),
-      ),
-    );
-    if (imageAsset.isEmpty) return circle;
+        child: RepaintBoundary(child: image),
+      );
+    }
+    image = RepaintBoundary(child: image);
+    if (imageAsset.isEmpty) return image;
     return Tooltip(
       message: context.l10n.four_thoughts_show_image,
       child: Semantics(
@@ -446,7 +448,7 @@ class _TimeCircle extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
-          child: circle,
+          child: image,
         ),
       ),
     );

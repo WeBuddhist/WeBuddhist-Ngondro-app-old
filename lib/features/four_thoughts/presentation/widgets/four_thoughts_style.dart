@@ -1,11 +1,11 @@
-import 'dart:math';
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
 import 'package:flutter_pecha/core/theme/app_colors.dart';
 import 'package:flutter_pecha/core/theme/font_config.dart';
 import 'package:flutter_pecha/features/four_thoughts/domain/four_thoughts.dart';
+import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_image.dart';
 
 // The practice's own colours, taken from the painting. They go with
 // fourThoughtsBackground.
@@ -15,6 +15,66 @@ const fourThoughtsTrack = Color(0xFF74303E);
 const fourThoughtsGold = Color(0xFFE0B565);
 const fourThoughtsLine = Color(0xFFC99AA2);
 const fourThoughtsInk = Color(0xFF2E0B13);
+
+/// The colours of the reflections and of hands-free counting, on the app's own
+/// ground: cream like Home, or dark with the dark theme.
+class FourThoughtsColors {
+  const FourThoughtsColors._({
+    required this.ground,
+    required this.text,
+    required this.softText,
+    required this.strong,
+    required this.gold,
+    required this.goldText,
+    required this.track,
+    required this.line,
+  });
+
+  factory FourThoughtsColors.of(BuildContext context) {
+    final theme = Theme.of(context);
+    final ground = theme.scaffoldBackgroundColor;
+    return theme.brightness == Brightness.dark
+        ? FourThoughtsColors._(
+          ground: ground,
+          text: AppColors.surfaceWhite,
+          softText: fourThoughtsSecondaryText,
+          strong: AppColors.surfaceWhite,
+          gold: fourThoughtsGold,
+          goldText: fourThoughtsGold,
+          track: fourThoughtsTrack,
+          line: fourThoughtsLine,
+        )
+        : FourThoughtsColors._(
+          ground: ground,
+          text: const Color(0xFF3A1A20),
+          softText: const Color(0xFF6B4A4E),
+          strong: fourThoughtsDeepMaroon,
+          gold: const Color(0xFFB8832A),
+          goldText: const Color(0xFF8A5A12),
+          track: const Color(0xFFE2D3C6),
+          line: const Color(0xFF8E5A64),
+        );
+  }
+
+  final Color ground;
+  final Color text;
+
+  /// For smaller words, under others.
+  final Color softText;
+
+  /// Stands out beside [gold]: what is under way now.
+  final Color strong;
+
+  /// For lines and shapes; [goldText] is for words.
+  final Color gold;
+  final Color goldText;
+
+  /// Where a line has yet to fill.
+  final Color track;
+
+  /// Around buttons.
+  final Color line;
+}
 
 /// Large words in the reading font of the app's language.
 TextStyle fourThoughtsTitleStyle(
@@ -32,18 +92,15 @@ TextStyle fourThoughtsTitleStyle(
   color: color,
 );
 
-/// The practice's button: gold, or an outline for the quieter one. On a card,
-/// in the colours of the theme, maroon and smaller.
+/// The practice's button: maroon, or an outline for the quieter one. On a card
+/// it is smaller.
 class FourThoughtsButton extends StatelessWidget {
   const FourThoughtsButton({
     super.key,
     required this.label,
     required this.onPressed,
-    this.color = fourThoughtsGold,
-    this.textColor = fourThoughtsInk,
     this.compact = false,
-  }) : _lineColor = null,
-       _onCard = false,
+  }) : _onCard = false,
        _isQuiet = false;
 
   const FourThoughtsButton.outlined({
@@ -51,10 +108,7 @@ class FourThoughtsButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.compact = false,
-  }) : color = Colors.transparent,
-       textColor = AppColors.surfaceWhite,
-       _lineColor = fourThoughtsLine,
-       _onCard = false,
+  }) : _onCard = false,
        _isQuiet = true;
 
   /// On a card, or on the light ground around it. [quiet] is the outline.
@@ -64,29 +118,33 @@ class FourThoughtsButton extends StatelessWidget {
     required this.onPressed,
     this.compact = false,
     bool quiet = false,
-  }) : color = fourThoughtsDeepMaroon,
-       textColor = AppColors.surfaceWhite,
-       _lineColor = quiet ? fourThoughtsLine : null,
-       _onCard = true,
+  }) : _onCard = true,
        _isQuiet = quiet;
 
   final String label;
   final VoidCallback? onPressed;
-  final Color color;
-  final Color textColor;
 
   /// Lower, and only as wide as its parent makes it.
   final bool compact;
-  final Color? _lineColor;
   final bool _onCard;
   final bool _isQuiet;
 
   @override
   Widget build(BuildContext context) {
-    final lineColor = _lineColor;
     final colors = Theme.of(context).colorScheme;
-    final color = _onCard && _isQuiet ? colors.surfaceContainer : this.color;
-    final textColor = _onCard && _isQuiet ? colors.onSurface : this.textColor;
+    final own = FourThoughtsColors.of(context);
+    final color =
+        !_isQuiet
+            ? fourThoughtsDeepMaroon
+            : _onCard
+            ? colors.surfaceContainer
+            : Colors.transparent;
+    final textColor =
+        !_isQuiet
+            ? AppColors.surfaceWhite
+            : _onCard
+            ? colors.onSurface
+            : own.text;
     final height = _onCard ? (compact ? 36.0 : 46.0) : (compact ? 44.0 : 56.0);
     return TextButton(
       onPressed: onPressed,
@@ -103,7 +161,10 @@ class FourThoughtsButton extends StatelessWidget {
           vertical: compact ? 8 : 12,
         ),
         tapTargetSize: _onCard ? MaterialTapTargetSize.shrinkWrap : null,
-        side: lineColor == null ? null : BorderSide(color: lineColor),
+        side:
+            _isQuiet
+                ? BorderSide(color: _onCard ? fourThoughtsLine : own.line)
+                : null,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(Brand.radiusButton * 1.0),
         ),
@@ -120,7 +181,7 @@ class FourThoughtsButton extends StatelessWidget {
   }
 }
 
-/// One bar for each thought: gold once done, white for the one under way.
+/// One bar for each thought: gold once done, and stronger for the one under way.
 class FourThoughtsBars extends StatelessWidget {
   const FourThoughtsBars({
     super.key,
@@ -139,6 +200,7 @@ class FourThoughtsBars extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = FourThoughtsColors.of(context);
     return Semantics(
       label: label,
       child: Row(
@@ -151,10 +213,10 @@ class FourThoughtsBars extends StatelessWidget {
                 decoration: BoxDecoration(
                   color:
                       i < done
-                          ? fourThoughtsGold
+                          ? colors.gold
                           : i == current
-                          ? AppColors.surfaceWhite
-                          : fourThoughtsTrack,
+                          ? colors.strong
+                          : colors.track,
                   borderRadius: BorderRadius.circular(height / 2),
                 ),
               ),
@@ -237,33 +299,51 @@ class _HandsPainter extends CustomPainter {
   bool shouldRepaint(_HandsPainter oldDelegate) => false;
 }
 
-/// A ring around the image, gold as far as [progress] has come.
-class FourThoughtsRingPainter extends CustomPainter {
-  FourThoughtsRingPainter(this.progress) : super(repaint: progress);
+/// A line around the image, gold as far as [progress] has come: from the middle
+/// of the top edge, all the way round.
+class FourThoughtsEdgePainter extends CustomPainter {
+  FourThoughtsEdgePainter(this.progress, {required this.colors})
+    : super(repaint: progress);
 
-  final Animation<double> progress;
+  /// From 0 to 1.
+  final ValueListenable<double> progress;
+  final FourThoughtsColors colors;
 
-  static const _width = 6.0;
+  static const width = 3.0;
+  static const radius = 20.0;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final ring = (Offset.zero & size).deflate(_width / 2);
+    final box = (Offset.zero & size).deflate(width / 2);
+    const corner = Radius.circular(radius - width / 2);
+    final edge =
+        Path()
+          ..moveTo(box.center.dx, box.top)
+          ..lineTo(box.right - corner.x, box.top)
+          ..arcToPoint(Offset(box.right, box.top + corner.y), radius: corner)
+          ..lineTo(box.right, box.bottom - corner.y)
+          ..arcToPoint(Offset(box.right - corner.x, box.bottom), radius: corner)
+          ..lineTo(box.left + corner.x, box.bottom)
+          ..arcToPoint(Offset(box.left, box.bottom - corner.y), radius: corner)
+          ..lineTo(box.left, box.top + corner.y)
+          ..arcToPoint(Offset(box.left + corner.x, box.top), radius: corner)
+          ..close();
     final paint =
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = _width
-          ..color = fourThoughtsTrack;
-    canvas.drawOval(ring, paint);
-    canvas.drawArc(
-      ring,
-      -pi / 2,
-      2 * pi * progress.value,
-      false,
-      paint..color = fourThoughtsGold,
+          ..strokeWidth = width
+          ..color = colors.track;
+    canvas.drawPath(edge, paint);
+    if (progress.value <= 0) return;
+    final line = edge.computeMetrics().first;
+    canvas.drawPath(
+      line.extractPath(0, line.length * progress.value),
+      paint..color = colors.gold,
     );
   }
 
   @override
-  bool shouldRepaint(FourThoughtsRingPainter oldDelegate) =>
-      oldDelegate.progress != progress;
+  bool shouldRepaint(FourThoughtsEdgePainter oldDelegate) =>
+      oldDelegate.progress != progress ||
+      oldDelegate.colors.ground != colors.ground;
 }

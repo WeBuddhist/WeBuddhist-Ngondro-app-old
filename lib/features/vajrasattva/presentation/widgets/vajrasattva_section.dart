@@ -6,7 +6,11 @@ import 'package:flutter_pecha/features/vajrasattva/presentation/widgets/vajrasat
 
 /// Vajrasattva on Home.
 class VajrasattvaSection extends StatelessWidget {
-  const VajrasattvaSection({super.key});
+  const VajrasattvaSection({super.key, this.isOpen = true, this.onOpen});
+
+  /// As in [PracticeCountSection].
+  final bool isOpen;
+  final VoidCallback? onOpen;
 
   @override
   Widget build(BuildContext context) => PracticeCountSection(
@@ -14,5 +18,7 @@ class VajrasattvaSection extends StatelessWidget {
     picture: (size) => VajrasattvaMoon(size: size),
     provider: vajrasattvaCountProvider,
     routeName: 'home-vajrasattva',
+    isOpen: isOpen,
+    onOpen: onOpen,
   );
 }

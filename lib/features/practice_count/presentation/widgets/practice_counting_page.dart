@@ -14,7 +14,8 @@ class PracticeCountingPage extends StatelessWidget {
     super.key,
     required this.title,
     required this.count,
-    required this.hint,
+    this.hint = '',
+    this.face,
     required this.countLabel,
     required this.cards,
     required this.onCount,
@@ -27,6 +28,10 @@ class PracticeCountingPage extends StatelessWidget {
   final String title;
   final PracticeCount count;
   final String hint;
+
+  /// On the place to tap, a light card then. The number and [hint] on maroon,
+  /// when null.
+  final Widget? face;
 
   /// For screen readers: what a tap counts, and today's number.
   final String countLabel;
@@ -68,6 +73,7 @@ class PracticeCountingPage extends StatelessWidget {
             child: _CountButton(
               count,
               hint: hint,
+              face: face,
               label: countLabel,
               onTap: onCount,
             ),
@@ -259,12 +265,14 @@ class _CountButton extends StatelessWidget {
   const _CountButton(
     this.count, {
     required this.hint,
+    required this.face,
     required this.label,
     required this.onTap,
   });
 
   final PracticeCount count;
   final String hint;
+  final Widget? face;
   final String label;
   final VoidCallback onTap;
 
@@ -272,6 +280,23 @@ class _CountButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final today = practiceNumber(context, count.today);
+    if (face case final face?) {
+      return Semantics(
+        button: true,
+        label: label,
+        excludeSemantics: true,
+        onTap: onTap,
+        child: PracticeCard(
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              onTap: onTap,
+              child: Padding(padding: const EdgeInsets.all(16), child: face),
+            ),
+          ),
+        ),
+      );
+    }
     return Semantics(
       button: true,
       label: label,

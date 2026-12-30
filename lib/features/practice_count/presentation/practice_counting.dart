@@ -28,12 +28,12 @@ mixin PracticeCounting<T extends ConsumerStatefulWidget> on ConsumerState<T> {
   /// Opened by a link, there is no page below to go back to.
   void close() => context.canPop() ? context.pop() : context.go(AppRoutes.home);
 
-  /// A small vibration, and a bell on every 108th.
-  void countOne() {
+  /// One, or a whole mala: a small vibration, and a bell when a mala is full.
+  void countOne([int amount = 1]) {
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    final count = counter.add(1);
+    final count = counter.add(amount);
     if (count == null) return;
-    if (count.isMalaFull) {
+    if (count.malas > (count.today - amount) ~/ PracticeCount.mala) {
       unawaited(HapticFeedback.heavyImpact());
       unawaited(ref.read(fourThoughtsBellProvider).play());
     } else {

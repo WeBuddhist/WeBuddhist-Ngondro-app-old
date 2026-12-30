@@ -10597,18 +10597,6 @@ abstract class AppLocalizations {
   /// **'Thangka painting'**
   String get four_thoughts_image_label;
 
-  /// Four thoughts: name of the crossed-out speaker button that starts the quiet music
-  ///
-  /// In en, this message translates to:
-  /// **'Turn sound on'**
-  String get four_thoughts_sound_on;
-
-  /// Four thoughts: name of the speaker button that stops the quiet music
-  ///
-  /// In en, this message translates to:
-  /// **'Turn sound off'**
-  String get four_thoughts_sound_off;
-
   /// Four thoughts practice: title of the practice section under the card, before today's practice is done
   ///
   /// In en, this message translates to:
@@ -10657,31 +10645,7 @@ abstract class AppLocalizations {
   /// **'Reflect again'**
   String get four_thoughts_practice_again;
 
-  /// Four thoughts practice: title of the page where people choose the time
-  ///
-  /// In en, this message translates to:
-  /// **'How long for each thought?'**
-  String get four_thoughts_time_title;
-
-  /// Four thoughts practice: line under the title where people choose the time
-  ///
-  /// In en, this message translates to:
-  /// **'A bell sounds when the time is up, so you can close your eyes.'**
-  String get four_thoughts_time_subtitle;
-
-  /// Four thoughts practice: a choice of time for each thought
-  ///
-  /// In en, this message translates to:
-  /// **'{minutes, plural, =1{1 minute} other{{minutes} minutes}}'**
-  String four_thoughts_time_minutes(int minutes);
-
-  /// Four thoughts practice: beside a choice of time: how long the four thoughts take together
-  ///
-  /// In en, this message translates to:
-  /// **'{minutes, plural, =1{1 minute} other{{minutes} minutes}} in all'**
-  String four_thoughts_time_total(int minutes);
-
-  /// Four thoughts practice: button on Home that opens the practice, and the one that starts the first thought
+  /// Four thoughts practice: button on Home that opens the practice and starts the first thought
   ///
   /// In en, this message translates to:
   /// **'Begin'**
@@ -10699,31 +10663,37 @@ abstract class AppLocalizations {
   /// **'Thought {number} of 4'**
   String four_thoughts_position(int number);
 
-  /// Four thoughts practice: line above the Resume button while the time is stopped
+  /// Four thoughts practice: line above the Resume button while the recording is stopped
   ///
   /// In en, this message translates to:
   /// **'Paused'**
   String get four_thoughts_paused;
 
-  /// Four thoughts practice: line above the Next thought button once the time is up
+  /// Four thoughts practice: line above the Next thought button once the recording has ended
   ///
   /// In en, this message translates to:
   /// **'Stay as long as you like.'**
   String get four_thoughts_stay;
 
-  /// Four thoughts practice: button that stops the time
+  /// Four thoughts practice: button that stops the recording
   ///
   /// In en, this message translates to:
   /// **'Pause'**
   String get four_thoughts_pause;
 
-  /// Four thoughts practice: button that lets the time go on
+  /// Four thoughts practice: button that lets the recording go on
   ///
   /// In en, this message translates to:
   /// **'Resume'**
   String get four_thoughts_resume;
 
-  /// Four thoughts practice: button that goes to the next thought once the time is up
+  /// Four thoughts practice: button that goes on to the next thought before its recording has ended
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get four_thoughts_skip;
+
+  /// Four thoughts practice: button that goes to the next thought once the recording has ended
   ///
   /// In en, this message translates to:
   /// **'Next thought'**
@@ -10735,23 +10705,11 @@ abstract class AppLocalizations {
   /// **'Dedicate your practice'**
   String get four_thoughts_dedicate;
 
-  /// Four thoughts practice: button on the dedication page that ends the practice
-  ///
-  /// In en, this message translates to:
-  /// **'Dedicate and finish'**
-  String get four_thoughts_dedicate_finish;
-
   /// Four thoughts practice: beside the large number of days practised in a row, which is not in the text
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{day in a row} other{days in a row}}'**
   String four_thoughts_days_in_a_row(int count);
-
-  /// Four thoughts practice: beside the number of days practised in total, which is not in the text
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{day practised in total} other{days practised in total}}. This number never goes down.'**
-  String four_thoughts_days_total(int count);
 
   /// Four thoughts practice: button for guests at the end of the practice
   ///
@@ -11238,6 +11196,372 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You and all beings become Vajrasattva. Recite a few times:'**
   String get vajrasattva_recite_short;
+
+  /// Mandala offering: title of the card on Home and of the page for the first time
+  ///
+  /// In en, this message translates to:
+  /// **'Mandala offering'**
+  String get mandala_title;
+
+  /// Mandala offering: title at the top of its pages, short enough for one line beside the buttons
+  ///
+  /// In en, this message translates to:
+  /// **'Mandala'**
+  String get mandala_short_title;
+
+  /// Mandala offering: for screen readers, the drawing of the plate
+  ///
+  /// In en, this message translates to:
+  /// **'The offering plate from above, with seven numbered heaps'**
+  String get mandala_plate;
+
+  /// Mandala offering: what the numbered heaps on the plate stand for
+  ///
+  /// In en, this message translates to:
+  /// **'1 Mount Meru, 2 to 5 the four continents, 6 the sun, 7 the moon'**
+  String get mandala_heaps;
+
+  /// Mandala offering: button that goes from the plate and the verse to counting
+  ///
+  /// In en, this message translates to:
+  /// **'Begin offering'**
+  String get mandala_begin;
+
+  /// Mandala offering: on the large button that counts
+  ///
+  /// In en, this message translates to:
+  /// **'Tap after each offering'**
+  String get mandala_tap_after;
+
+  /// Mandala offering: for screen readers, the button that counts one offering
+  ///
+  /// In en, this message translates to:
+  /// **'Count one offering. {count} today'**
+  String mandala_count_one(String count);
+
+  /// Mandala offering: on the page for adding offerings by hand
+  ///
+  /// In en, this message translates to:
+  /// **'For offerings you counted on a mala or away from your phone.'**
+  String get mandala_add_subtitle;
+
+  /// Mandala offering: at the top of the hands-free page
+  ///
+  /// In en, this message translates to:
+  /// **'Each round counts by itself. Both hands stay free for the plate.'**
+  String get mandala_hands_free_intro;
+
+  /// Mandala offering: hands-free, the first part of a round: reciting while placing the heaps
+  ///
+  /// In en, this message translates to:
+  /// **'Offer'**
+  String get mandala_hands_free_offer;
+
+  /// Mandala offering: hands-free, below Offer
+  ///
+  /// In en, this message translates to:
+  /// **'Recite and place the heaps'**
+  String get mandala_hands_free_offer_hint;
+
+  /// Mandala offering: hands-free, the second part of a round: wiping the plate; beside its time
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get mandala_hands_free_clear;
+
+  /// Mandala offering: hands-free, below Clear
+  ///
+  /// In en, this message translates to:
+  /// **'Wipe the plate clean'**
+  String get mandala_hands_free_clear_hint;
+
+  /// Mandala offering: hands-free, shown while it is time for it, and before that as 'Clear the plate in 9'
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the plate'**
+  String get mandala_hands_free_clear_now;
+
+  /// Mandala offering: hands-free, what the sounds mean
+  ///
+  /// In en, this message translates to:
+  /// **'A bell starts each round, and a click tells you to clear the plate.'**
+  String get mandala_hands_free_sound_hint;
+
+  /// Guru yoga: title of the card on Home and of its pages
+  ///
+  /// In en, this message translates to:
+  /// **'Guru yoga'**
+  String get guru_yoga_title;
+
+  /// Guru yoga: the first question, the first time
+  ///
+  /// In en, this message translates to:
+  /// **'How many mantras so far?'**
+  String get guru_yoga_so_far;
+
+  /// Guru yoga: name of the first part: picturing the master
+  ///
+  /// In en, this message translates to:
+  /// **'See'**
+  String get guru_yoga_see;
+
+  /// Guru yoga: what to do in the part See
+  ///
+  /// In en, this message translates to:
+  /// **'The master sits above your head.'**
+  String get guru_yoga_see_hint;
+
+  /// Guru yoga: name of the second part: the seven line prayer
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get guru_yoga_invite;
+
+  /// Guru yoga: what to do in the part Invite
+  ///
+  /// In en, this message translates to:
+  /// **'Recite the seven lines 3 or 7 times.'**
+  String get guru_yoga_invite_hint;
+
+  /// Guru yoga: name of the third part: the seven branch offering
+  ///
+  /// In en, this message translates to:
+  /// **'Offer'**
+  String get guru_yoga_offer;
+
+  /// Guru yoga: what the part Offer holds: a prayer in seven parts
+  ///
+  /// In en, this message translates to:
+  /// **'The seven branches.'**
+  String get guru_yoga_offer_hint;
+
+  /// Guru yoga: name of the prayer to the master, below Offer
+  ///
+  /// In en, this message translates to:
+  /// **'Pray'**
+  String get guru_yoga_pray;
+
+  /// Guru yoga: what to picture during the prayer
+  ///
+  /// In en, this message translates to:
+  /// **'Let light and nectar flow into you.'**
+  String get guru_yoga_pray_hint;
+
+  /// Guru yoga: name of the fourth part: the empowerments
+  ///
+  /// In en, this message translates to:
+  /// **'Receive'**
+  String get guru_yoga_receive;
+
+  /// Guru yoga: what to picture in the part Receive
+  ///
+  /// In en, this message translates to:
+  /// **'Three lights come from the master to you.'**
+  String get guru_yoga_receive_hint;
+
+  /// Guru yoga: where the white light enters, below its picture
+  ///
+  /// In en, this message translates to:
+  /// **'Forehead'**
+  String get guru_yoga_forehead;
+
+  /// Guru yoga: where the red light enters, below its picture
+  ///
+  /// In en, this message translates to:
+  /// **'Throat'**
+  String get guru_yoga_throat;
+
+  /// Guru yoga: where the blue light enters, below its picture
+  ///
+  /// In en, this message translates to:
+  /// **'Heart'**
+  String get guru_yoga_heart;
+
+  /// Guru yoga: for screen readers, the picture
+  ///
+  /// In en, this message translates to:
+  /// **'The master with his consort, from the painting'**
+  String get guru_yoga_picture;
+
+  /// Guru yoga: button to the next part
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get guru_yoga_next;
+
+  /// Guru yoga: button on the first part that skips the others
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the mantra'**
+  String get guru_yoga_to_mantra;
+
+  /// Guru yoga: button after the last part, to the counter
+  ///
+  /// In en, this message translates to:
+  /// **'Recite the mantra'**
+  String get guru_yoga_recite_mantra;
+
+  /// Guru yoga: choice of what one tap counts: a single mantra
+  ///
+  /// In en, this message translates to:
+  /// **'1 mantra'**
+  String get guru_yoga_one_mantra;
+
+  /// Guru yoga: for screen readers, before the choices 1 mantra and 1 mala
+  ///
+  /// In en, this message translates to:
+  /// **'One tap counts'**
+  String get guru_yoga_tap_counts;
+
+  /// Guru yoga: below the counter, when a tap counts 108 mantras
+  ///
+  /// In en, this message translates to:
+  /// **'Tap after each mala'**
+  String get guru_yoga_tap_after_mala;
+
+  /// Guru yoga: hands-free, the number of mantras; beside a minus and a plus
+  ///
+  /// In en, this message translates to:
+  /// **'Mantras'**
+  String get guru_yoga_mantras;
+
+  /// Guru yoga: for screen readers, the minus button
+  ///
+  /// In en, this message translates to:
+  /// **'One mantra less'**
+  String get guru_yoga_fewer_mantras;
+
+  /// Guru yoga: for screen readers, the plus button
+  ///
+  /// In en, this message translates to:
+  /// **'One mantra more'**
+  String get guru_yoga_more_mantras;
+
+  /// Guru yoga: hands-free, after the number at the end: 324 mantras done
+  ///
+  /// In en, this message translates to:
+  /// **'mantras done'**
+  String get guru_yoga_mantras_done;
+
+  /// Guru yoga: on the page for adding by hand
+  ///
+  /// In en, this message translates to:
+  /// **'For mantras you counted on a mala or away from your phone.'**
+  String get guru_yoga_add_subtitle;
+
+  /// Guru yoga: hands-free, at the top of its setup
+  ///
+  /// In en, this message translates to:
+  /// **'Recite along with a steady beat. Each mantra counts by itself.'**
+  String get guru_yoga_hands_free_intro;
+
+  /// Guru yoga: hands-free, how fast the mantras follow each other; beside its time
+  ///
+  /// In en, this message translates to:
+  /// **'Pace'**
+  String get guru_yoga_hands_free_pace;
+
+  /// Guru yoga: hands-free, below Pace
+  ///
+  /// In en, this message translates to:
+  /// **'Time for one mantra'**
+  String get guru_yoga_hands_free_pace_hint;
+
+  /// Guru yoga: hands-free, what the sounds mean
+  ///
+  /// In en, this message translates to:
+  /// **'A click starts each mantra, and a bell each mala.'**
+  String get guru_yoga_hands_free_sound_hint;
+
+  /// Guru yoga: hands-free, while paused
+  ///
+  /// In en, this message translates to:
+  /// **'The mala goes on from here'**
+  String get guru_yoga_paused_hint;
+
+  /// Guru yoga: a number of malas, 108 mantras each
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 mala} other{{count} malas}}'**
+  String guru_yoga_malas(int count);
+
+  /// Guru yoga: hands-free, button at the end to go on
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more mala} other{{count} more malas}}'**
+  String guru_yoga_more_malas(int count);
+
+  /// Guru yoga: hands-free without an end: which mala is under way
+  ///
+  /// In en, this message translates to:
+  /// **'Mala {number}'**
+  String guru_yoga_mala(int number);
+
+  /// Guru yoga: hands-free: which mala is under way, and how many there will be
+  ///
+  /// In en, this message translates to:
+  /// **'Mala {number} / {count}'**
+  String guru_yoga_mala_of(int number, int count);
+
+  /// Guru yoga: for screen readers, the button that counts: how many mantras a tap adds, and the number today
+  ///
+  /// In en, this message translates to:
+  /// **'Count {amount}. {count} today'**
+  String guru_yoga_count(String amount, String count);
+
+  /// Guru yoga: hands-free, how long it takes. {malas} is e.g. 3 malas
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{About 1 minute for {malas}} other{About {count} minutes for {malas}}}'**
+  String guru_yoga_hands_free_takes(int count, String malas);
+
+  /// Guru yoga: hands-free, what the voice and the bell mean, while the voice is on
+  ///
+  /// In en, this message translates to:
+  /// **'The voice repeats the mantra, and a bell starts each mala.'**
+  String get guru_yoga_hands_free_voice_hint;
+
+  /// Counted practices, the voice that recites along: button, for screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the chanting on'**
+  String get practice_voice_on;
+
+  /// Counted practices, the voice that recites along: button, for screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the chanting off'**
+  String get practice_voice_off;
+
+  /// Counted practices, the voice that recites along: title beside its speed
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get practice_voice_speed;
+
+  /// Counted practices, the voice that recites along: below the title Speed
+  ///
+  /// In en, this message translates to:
+  /// **'How fast the voice recites'**
+  String get practice_voice_speed_hint;
+
+  /// Counted practices, the voice that recites along: button, for screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Slower'**
+  String get practice_voice_slower;
+
+  /// Counted practices, the voice that recites along: button, for screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Faster'**
+  String get practice_voice_faster;
+
+  /// Counted practices, the voice that recites along: its speed, e.g. 1.25×
+  ///
+  /// In en, this message translates to:
+  /// **'{speed}×'**
+  String practice_voice_speed_value(String speed);
 }
 
 class _AppLocalizationsDelegate

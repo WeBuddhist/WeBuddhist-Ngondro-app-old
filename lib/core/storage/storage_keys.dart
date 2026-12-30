@@ -267,6 +267,9 @@ class StorageKeys {
   /// how far today's practice has come.
   static const String fourThoughtsPractice = 'four_thoughts_practice';
 
+  /// Which of the four thoughts (0 to 3) the last launch showed.
+  static const String fourThoughtsLaunch = 'four_thoughts_launch';
+
   /// The practice texts are shown in English, not in Tibetan.
   static const String practiceInEnglish = 'practice_in_english';
 
@@ -277,8 +280,32 @@ class StorageKeys {
   /// The same for the long mantras of Vajrasattva.
   static const String vajrasattvaCount = 'vajrasattva_count';
 
-  /// JSON of how rounds count by themselves: the time for one, and when to stop.
-  static const String handsFree = 'hands_free';
+  /// The same for the mandala offerings.
+  static const String mandalaCount = 'mandala_count';
+
+  /// The same for the mantras of guru yoga.
+  static const String guruYogaCount = 'guru_yoga_count';
+
+  /// JSON of how rounds of refuge count by themselves: the time for each part,
+  /// and when to stop.
+  static const String refugeHandsFree = 'hands_free';
+
+  /// The same for the mandala offerings.
+  static const String mandalaHandsFree = 'mandala_hands_free';
+
+  /// The same for the mantras of guru yoga.
+  static const String guruYogaHandsFree = 'guru_yoga_hands_free';
+
+  /// How many mantras of guru yoga one tap counts: 1, or 108.
+  static const String guruYogaTap = 'guru_yoga_tap';
+
+  /// Whether the recording of guru yoga's mantra is heard, and how fast.
+  static const String guruYogaVoiceOn = 'guru_yoga_voice_on';
+  static const String guruYogaVoiceSpeed = 'guru_yoga_voice_speed';
+
+  /// The counted practice whose card is open on Home, by the name of its
+  /// [BrandFeature].
+  static const String homeOpenPractice = 'home_open_practice';
 
   /// Space the Connect tab last showed, by group id.
   static const String connectLastSpaceId = 'connect_last_space_id';
