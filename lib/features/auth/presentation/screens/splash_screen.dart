@@ -8,9 +8,12 @@ import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter_pecha/core/config/router/splash_exit_transition.dart';
 import 'package:flutter_pecha/core/constants/app_config.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
+import 'package:flutter_pecha/core/storage/preferences_service.dart';
+import 'package:flutter_pecha/core/storage/storage_keys.dart';
 import 'package:flutter_pecha/core/theme/app_colors.dart';
 import 'package:flutter_pecha/core/theme/font_config.dart';
 import 'package:flutter_pecha/features/auth/presentation/screens/splash_taglines.dart';
+import 'package:flutter_pecha/features/four_thoughts/domain/four_thoughts_launch.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 /// Launch screen, playing the Figma loading animation (WeBuddhist-App ›
@@ -37,12 +40,18 @@ import 'package:google_fonts/google_fonts.dart';
 /// app language's font with a line height that fits its script, wrapping as
 /// needed.
 ///
+/// With [fourThoughts] the same 3350 ms go differently: the logo grows as
+/// above but turns slowly (300 to 1900 ms), the app's name fades out from
+/// 1100 ms, and one of the four thoughts fades in from 1400 to 1900 ms. Each
+/// launch shows the next one.
+///
 /// Colours follow the app's theme setting, not the phone's.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({
     super.key,
     this.tagline,
     this.playIntro = true,
+    this.fourThoughts = Brand.featureFourThoughtsLaunch,
     this.onIntroComplete,
   });
 
@@ -52,6 +61,9 @@ class SplashScreen extends StatefulWidget {
   /// Play the launch intro. False shows the finished state at once, for the
   /// splashes shown after launch (e.g. while a login runs).
   final bool playIntro;
+
+  /// Show one of the four thoughts instead of a tagline.
+  final bool fourThoughts;
 
   /// Called once the intro has fully played, or at once when it is skipped
   /// ([playIntro] false, or animations disabled). Also fires if the screen
@@ -75,6 +87,21 @@ class _SplashScreenState extends State<SplashScreen>
     2050 / 3350,
     2550 / 3350,
     curve: Curves.easeOut,
+  );
+  static const _slowTurn = Interval(
+    300 / 3350,
+    1900 / 3350,
+    curve: Curves.easeInOut,
+  );
+  static const _nameOut = Interval(
+    1100 / 3350,
+    1400 / 3350,
+    curve: Curves.easeOut,
+  );
+  static const _thoughtIn = Interval(
+    1400 / 3350,
+    1900 / 3350,
+    curve: Curves.easeIn,
   );
   static const _pulseDuration = Duration(milliseconds: 1600);
 
@@ -102,6 +129,7 @@ class _SplashScreenState extends State<SplashScreen>
   static const _taglinePrefix = '$_wordmarkFirst $_wordmarkSecond$_suffix ';
 
   late final int _taglineIndex = randomSplashTaglineIndex();
+  late final int _thoughtIndex;
 
   late final AnimationController _intro = AnimationController(
     vsync: this,
@@ -115,6 +143,18 @@ class _SplashScreenState extends State<SplashScreen>
   late final Animation<double> _logoInT = CurvedAnimation(
     parent: _intro,
     curve: _logoIn,
+  );
+  late final Animation<double> _turnT = CurvedAnimation(
+    parent: _intro,
+    curve: widget.fourThoughts ? _slowTurn : _logoIn,
+  );
+  late final Animation<double> _wordmarkOutT = CurvedAnimation(
+    parent: _intro,
+    curve: widget.fourThoughts ? _nameOut : _settle,
+  );
+  late final Animation<double> _taglineInT = CurvedAnimation(
+    parent: _intro,
+    curve: widget.fourThoughts ? _thoughtIn : _settle,
   );
   late final Animation<double> _settleT = CurvedAnimation(
     parent: _intro,
@@ -140,6 +180,7 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void initState() {
     super.initState();
+    if (widget.fourThoughts) _pickThought();
     _intro.addStatusListener(_onIntroStatus);
     // The tagline font (Inter) is fetched by google_fonts and can arrive
     // after the first build; the word positions are measured in build, so
@@ -170,6 +211,20 @@ class _SplashScreenState extends State<SplashScreen>
     _intro.dispose();
     _pulse.dispose();
     super.dispose();
+  }
+
+  /// A launch shows the thought after the last one. The splashes after launch
+  /// ([SplashScreen.playIntro] false) stay on the one that launch showed.
+  void _pickThought() {
+    final prefs = SharedPreferencesService.instance;
+    // main() has loaded the preferences by now.
+    final last = prefs.getSync<int>(StorageKeys.fourThoughtsLaunch);
+    if (!widget.playIntro) {
+      _thoughtIndex = last ?? 0;
+      return;
+    }
+    _thoughtIndex = nextLaunchThought(last);
+    unawaited(prefs.set(StorageKeys.fourThoughtsLaunch, _thoughtIndex));
   }
 
   void _onFontsChanged() {
@@ -363,12 +418,11 @@ class _SplashScreenState extends State<SplashScreen>
     return AnimatedBuilder(
       animation: _intro,
       builder: (context, _) {
-        final settle = _settleT.value;
         return Stack(
           alignment: Alignment.topCenter,
           children: [
             Opacity(
-              opacity: _logoInT.value * (1 - settle),
+              opacity: _logoInT.value * (1 - _wordmarkOutT.value),
               child: ExcludeSemantics(
                 child: Text(
                   _wordmark,
@@ -378,7 +432,7 @@ class _SplashScreenState extends State<SplashScreen>
               ),
             ),
             Opacity(
-              opacity: settle,
+              opacity: _taglineInT.value,
               child: SizedBox(
                 width: double.infinity,
                 child: Text(
@@ -415,21 +469,30 @@ class _SplashScreenState extends State<SplashScreen>
     // Translated taglines use the app language's UI font and a line height
     // that fits its script once the tagline wraps.
     final languageCode = Localizations.localeOf(context).languageCode;
-    final scriptStyle = _boldSystemFont(
-      Localizations.localeOf(context).toLanguageTag(),
-    ).copyWith(
-          fontSize: _taglineFontSize,
-          fontWeight: FontWeight.w700,
-          height: splashTaglineLineHeight(languageCode),
-          leadingDistribution: TextLeadingDistribution.even,
-          color: textColor,
-        );
+    final tibetan = AppFontConfig.isTibetanLanguage(languageCode);
+    // The four thoughts are in English for every language but Tibetan.
+    final englishThought = widget.fourThoughts && !tibetan;
+    final scriptStyle =
+        englishThought
+            ? wordmarkStyle.copyWith(height: splashTaglineLineHeight('en'))
+            : _boldSystemFont(
+              Localizations.localeOf(context).toLanguageTag(),
+            ).copyWith(
+              fontSize: _taglineFontSize,
+              fontWeight: FontWeight.w700,
+              height: splashTaglineLineHeight(languageCode),
+              leadingDistribution: TextLeadingDistribution.even,
+              color: textColor,
+            );
     final scriptStrut = context.tibetanStrutStyle(_taglineFontSize);
     final tagline =
-        widget.tagline ?? splashTaglines[_taglineIndex](context.l10n);
+        widget.tagline ??
+        (widget.fourThoughts
+            ? launchThought(_thoughtIndex, tibetan: tibetan)
+            : splashTaglines[_taglineIndex](context.l10n));
 
     final logo = AnimatedBuilder(
-      animation: Listenable.merge([_logoInT, _pulseScale]),
+      animation: Listenable.merge([_logoInT, _turnT, _pulseScale]),
       builder: (context, child) {
         final t = _logoInT.value;
         return Transform.scale(
@@ -437,7 +500,7 @@ class _SplashScreenState extends State<SplashScreen>
               lerpDouble(_launchLogoSize / _logoSize, 1, t)! *
               _pulseScale.value,
           child: Transform.rotate(
-            angle: (1 - t) * _launchLogoTurn,
+            angle: (1 - _turnT.value) * _launchLogoTurn,
             child: child,
           ),
         );

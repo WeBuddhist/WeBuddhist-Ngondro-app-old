@@ -3,6 +3,7 @@
 The first, uncounted part of the ngöndro: precious human life, impermanence, karma, the faults of samsara.
 
 - **On** with `BRAND_FEATURE_FOUR_THOUGHTS`; the image is `BRAND_FOUR_THOUGHTS_IMAGE` (`brand/README.md`).
+- **Launch** (`BRAND_FEATURE_FOUR_THOUGHTS_LAUNCH`, `domain/four_thoughts_launch.dart`, drawn by `SplashScreen`): the logo turns, then one short line shows, the next thought each launch, from the first on a new install. In Tibetan it is the thought's heading, in every other language the English line.
 - **Card** (`FourThoughtsCard`): always leads Home. The image stays still while the Tibetan headings move on every 10 seconds, or by a swipe, round and round; it starts on a new thought each day (`fourThoughtOfDay`). It holds still while a finger is on it, while another screen covers it, and for people who use a screen reader or have animations off. A tap opens the practice.
 - **Reflect today** (`FourThoughtsPracticeSection`), below the image on the same card: how far today's practice has come, with the button beside it that begins it, goes on with it, or starts another round.
 - **Practice** (`FourThoughtsScreen`, `/home/four-thoughts`), open to guests:
