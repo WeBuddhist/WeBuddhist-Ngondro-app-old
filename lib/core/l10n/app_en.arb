@@ -4202,5 +4202,196 @@
   "mandala_hands_free_sound_hint": "A bell starts each round, and a click tells you to clear the plate.",
   "@mandala_hands_free_sound_hint": {
     "description": "Mandala offering: hands-free, what the sounds mean"
+  },
+  "guru_yoga_title": "Guru yoga",
+  "@guru_yoga_title": {
+    "description": "Guru yoga: title of the card on Home and of its pages"
+  },
+  "guru_yoga_so_far": "How many mantras so far?",
+  "@guru_yoga_so_far": {
+    "description": "Guru yoga: the first question, the first time"
+  },
+  "guru_yoga_see": "See",
+  "@guru_yoga_see": {
+    "description": "Guru yoga: name of the first part: picturing the master"
+  },
+  "guru_yoga_see_hint": "The master sits above your head.",
+  "@guru_yoga_see_hint": {
+    "description": "Guru yoga: what to do in the part See"
+  },
+  "guru_yoga_invite": "Invite",
+  "@guru_yoga_invite": {
+    "description": "Guru yoga: name of the second part: the seven line prayer"
+  },
+  "guru_yoga_invite_hint": "Recite the seven lines 3 or 7 times.",
+  "@guru_yoga_invite_hint": {
+    "description": "Guru yoga: what to do in the part Invite"
+  },
+  "guru_yoga_offer": "Offer",
+  "@guru_yoga_offer": {
+    "description": "Guru yoga: name of the third part: the seven branch offering"
+  },
+  "guru_yoga_offer_hint": "The seven branches.",
+  "@guru_yoga_offer_hint": {
+    "description": "Guru yoga: what the part Offer holds: a prayer in seven parts"
+  },
+  "guru_yoga_pray": "Pray",
+  "@guru_yoga_pray": {
+    "description": "Guru yoga: name of the prayer to the master, below Offer"
+  },
+  "guru_yoga_pray_hint": "Let light and nectar flow into you.",
+  "@guru_yoga_pray_hint": {
+    "description": "Guru yoga: what to picture during the prayer"
+  },
+  "guru_yoga_receive": "Receive",
+  "@guru_yoga_receive": {
+    "description": "Guru yoga: name of the fourth part: the empowerments"
+  },
+  "guru_yoga_receive_hint": "Three lights come from the master to you.",
+  "@guru_yoga_receive_hint": {
+    "description": "Guru yoga: what to picture in the part Receive"
+  },
+  "guru_yoga_forehead": "Forehead",
+  "@guru_yoga_forehead": {
+    "description": "Guru yoga: where the white light enters, below its picture"
+  },
+  "guru_yoga_throat": "Throat",
+  "@guru_yoga_throat": {
+    "description": "Guru yoga: where the red light enters, below its picture"
+  },
+  "guru_yoga_heart": "Heart",
+  "@guru_yoga_heart": {
+    "description": "Guru yoga: where the blue light enters, below its picture"
+  },
+  "guru_yoga_picture": "The master with his consort, from the painting",
+  "@guru_yoga_picture": {
+    "description": "Guru yoga: for screen readers, the picture"
+  },
+  "guru_yoga_next": "Next",
+  "@guru_yoga_next": {
+    "description": "Guru yoga: button to the next part"
+  },
+  "guru_yoga_to_mantra": "Go to the mantra",
+  "@guru_yoga_to_mantra": {
+    "description": "Guru yoga: button on the first part that skips the others"
+  },
+  "guru_yoga_recite_mantra": "Recite the mantra",
+  "@guru_yoga_recite_mantra": {
+    "description": "Guru yoga: button after the last part, to the counter"
+  },
+  "guru_yoga_one_mantra": "1 mantra",
+  "@guru_yoga_one_mantra": {
+    "description": "Guru yoga: choice of what one tap counts: a single mantra"
+  },
+  "guru_yoga_tap_counts": "One tap counts",
+  "@guru_yoga_tap_counts": {
+    "description": "Guru yoga: for screen readers, before the choices 1 mantra and 1 mala"
+  },
+  "guru_yoga_tap_after_mala": "Tap after each mala",
+  "@guru_yoga_tap_after_mala": {
+    "description": "Guru yoga: below the counter, when a tap counts 108 mantras"
+  },
+  "guru_yoga_mantras": "Mantras",
+  "@guru_yoga_mantras": {
+    "description": "Guru yoga: hands-free, the number of mantras; beside a minus and a plus"
+  },
+  "guru_yoga_fewer_mantras": "One mantra less",
+  "@guru_yoga_fewer_mantras": {
+    "description": "Guru yoga: for screen readers, the minus button"
+  },
+  "guru_yoga_more_mantras": "One mantra more",
+  "@guru_yoga_more_mantras": {
+    "description": "Guru yoga: for screen readers, the plus button"
+  },
+  "guru_yoga_mantras_done": "mantras done",
+  "@guru_yoga_mantras_done": {
+    "description": "Guru yoga: hands-free, after the number at the end: 324 mantras done"
+  },
+  "guru_yoga_add_subtitle": "For mantras you counted on a mala or away from your phone.",
+  "@guru_yoga_add_subtitle": {
+    "description": "Guru yoga: on the page for adding by hand"
+  },
+  "guru_yoga_hands_free_intro": "Recite along with a steady beat. Each mantra counts by itself.",
+  "@guru_yoga_hands_free_intro": {
+    "description": "Guru yoga: hands-free, at the top of its setup"
+  },
+  "guru_yoga_hands_free_pace": "Pace",
+  "@guru_yoga_hands_free_pace": {
+    "description": "Guru yoga: hands-free, how fast the mantras follow each other; beside its time"
+  },
+  "guru_yoga_hands_free_pace_hint": "Time for one mantra",
+  "@guru_yoga_hands_free_pace_hint": {
+    "description": "Guru yoga: hands-free, below Pace"
+  },
+  "guru_yoga_hands_free_sound_hint": "A click starts each mantra, and a bell each mala.",
+  "@guru_yoga_hands_free_sound_hint": {
+    "description": "Guru yoga: hands-free, what the sounds mean"
+  },
+  "guru_yoga_paused_hint": "The mala goes on from here",
+  "@guru_yoga_paused_hint": {
+    "description": "Guru yoga: hands-free, while paused"
+  },
+  "guru_yoga_malas": "{count, plural, =1{1 mala} other{{count} malas}}",
+  "@guru_yoga_malas": {
+    "description": "Guru yoga: a number of malas, 108 mantras each",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guru_yoga_more_malas": "{count, plural, =1{1 more mala} other{{count} more malas}}",
+  "@guru_yoga_more_malas": {
+    "description": "Guru yoga: hands-free, button at the end to go on",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guru_yoga_mala": "Mala {number}",
+  "@guru_yoga_mala": {
+    "description": "Guru yoga: hands-free without an end: which mala is under way",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "guru_yoga_mala_of": "Mala {number} / {count}",
+  "@guru_yoga_mala_of": {
+    "description": "Guru yoga: hands-free: which mala is under way, and how many there will be",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guru_yoga_count": "Count {amount}. {count} today",
+  "@guru_yoga_count": {
+    "description": "Guru yoga: for screen readers, the button that counts: how many mantras a tap adds, and the number today",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "guru_yoga_hands_free_takes": "{count, plural, =1{About 1 minute for {malas}} other{About {count} minutes for {malas}}}",
+  "@guru_yoga_hands_free_takes": {
+    "description": "Guru yoga: hands-free, how long it takes. {malas} is e.g. 3 malas",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "malas": {
+        "type": "String"
+      }
+    }
   }
 }

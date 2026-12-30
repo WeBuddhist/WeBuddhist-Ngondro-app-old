@@ -11286,6 +11286,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A bell starts each round, and a click tells you to clear the plate.'**
   String get mandala_hands_free_sound_hint;
+
+  /// Guru yoga: title of the card on Home and of its pages
+  ///
+  /// In en, this message translates to:
+  /// **'Guru yoga'**
+  String get guru_yoga_title;
+
+  /// Guru yoga: the first question, the first time
+  ///
+  /// In en, this message translates to:
+  /// **'How many mantras so far?'**
+  String get guru_yoga_so_far;
+
+  /// Guru yoga: name of the first part: picturing the master
+  ///
+  /// In en, this message translates to:
+  /// **'See'**
+  String get guru_yoga_see;
+
+  /// Guru yoga: what to do in the part See
+  ///
+  /// In en, this message translates to:
+  /// **'The master sits above your head.'**
+  String get guru_yoga_see_hint;
+
+  /// Guru yoga: name of the second part: the seven line prayer
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get guru_yoga_invite;
+
+  /// Guru yoga: what to do in the part Invite
+  ///
+  /// In en, this message translates to:
+  /// **'Recite the seven lines 3 or 7 times.'**
+  String get guru_yoga_invite_hint;
+
+  /// Guru yoga: name of the third part: the seven branch offering
+  ///
+  /// In en, this message translates to:
+  /// **'Offer'**
+  String get guru_yoga_offer;
+
+  /// Guru yoga: what the part Offer holds: a prayer in seven parts
+  ///
+  /// In en, this message translates to:
+  /// **'The seven branches.'**
+  String get guru_yoga_offer_hint;
+
+  /// Guru yoga: name of the prayer to the master, below Offer
+  ///
+  /// In en, this message translates to:
+  /// **'Pray'**
+  String get guru_yoga_pray;
+
+  /// Guru yoga: what to picture during the prayer
+  ///
+  /// In en, this message translates to:
+  /// **'Let light and nectar flow into you.'**
+  String get guru_yoga_pray_hint;
+
+  /// Guru yoga: name of the fourth part: the empowerments
+  ///
+  /// In en, this message translates to:
+  /// **'Receive'**
+  String get guru_yoga_receive;
+
+  /// Guru yoga: what to picture in the part Receive
+  ///
+  /// In en, this message translates to:
+  /// **'Three lights come from the master to you.'**
+  String get guru_yoga_receive_hint;
+
+  /// Guru yoga: where the white light enters, below its picture
+  ///
+  /// In en, this message translates to:
+  /// **'Forehead'**
+  String get guru_yoga_forehead;
+
+  /// Guru yoga: where the red light enters, below its picture
+  ///
+  /// In en, this message translates to:
+  /// **'Throat'**
+  String get guru_yoga_throat;
+
+  /// Guru yoga: where the blue light enters, below its picture
+  ///
+  /// In en, this message translates to:
+  /// **'Heart'**
+  String get guru_yoga_heart;
+
+  /// Guru yoga: for screen readers, the picture
+  ///
+  /// In en, this message translates to:
+  /// **'The master with his consort, from the painting'**
+  String get guru_yoga_picture;
+
+  /// Guru yoga: button to the next part
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get guru_yoga_next;
+
+  /// Guru yoga: button on the first part that skips the others
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the mantra'**
+  String get guru_yoga_to_mantra;
+
+  /// Guru yoga: button after the last part, to the counter
+  ///
+  /// In en, this message translates to:
+  /// **'Recite the mantra'**
+  String get guru_yoga_recite_mantra;
+
+  /// Guru yoga: choice of what one tap counts: a single mantra
+  ///
+  /// In en, this message translates to:
+  /// **'1 mantra'**
+  String get guru_yoga_one_mantra;
+
+  /// Guru yoga: for screen readers, before the choices 1 mantra and 1 mala
+  ///
+  /// In en, this message translates to:
+  /// **'One tap counts'**
+  String get guru_yoga_tap_counts;
+
+  /// Guru yoga: below the counter, when a tap counts 108 mantras
+  ///
+  /// In en, this message translates to:
+  /// **'Tap after each mala'**
+  String get guru_yoga_tap_after_mala;
+
+  /// Guru yoga: hands-free, the number of mantras; beside a minus and a plus
+  ///
+  /// In en, this message translates to:
+  /// **'Mantras'**
+  String get guru_yoga_mantras;
+
+  /// Guru yoga: for screen readers, the minus button
+  ///
+  /// In en, this message translates to:
+  /// **'One mantra less'**
+  String get guru_yoga_fewer_mantras;
+
+  /// Guru yoga: for screen readers, the plus button
+  ///
+  /// In en, this message translates to:
+  /// **'One mantra more'**
+  String get guru_yoga_more_mantras;
+
+  /// Guru yoga: hands-free, after the number at the end: 324 mantras done
+  ///
+  /// In en, this message translates to:
+  /// **'mantras done'**
+  String get guru_yoga_mantras_done;
+
+  /// Guru yoga: on the page for adding by hand
+  ///
+  /// In en, this message translates to:
+  /// **'For mantras you counted on a mala or away from your phone.'**
+  String get guru_yoga_add_subtitle;
+
+  /// Guru yoga: hands-free, at the top of its setup
+  ///
+  /// In en, this message translates to:
+  /// **'Recite along with a steady beat. Each mantra counts by itself.'**
+  String get guru_yoga_hands_free_intro;
+
+  /// Guru yoga: hands-free, how fast the mantras follow each other; beside its time
+  ///
+  /// In en, this message translates to:
+  /// **'Pace'**
+  String get guru_yoga_hands_free_pace;
+
+  /// Guru yoga: hands-free, below Pace
+  ///
+  /// In en, this message translates to:
+  /// **'Time for one mantra'**
+  String get guru_yoga_hands_free_pace_hint;
+
+  /// Guru yoga: hands-free, what the sounds mean
+  ///
+  /// In en, this message translates to:
+  /// **'A click starts each mantra, and a bell each mala.'**
+  String get guru_yoga_hands_free_sound_hint;
+
+  /// Guru yoga: hands-free, while paused
+  ///
+  /// In en, this message translates to:
+  /// **'The mala goes on from here'**
+  String get guru_yoga_paused_hint;
+
+  /// Guru yoga: a number of malas, 108 mantras each
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 mala} other{{count} malas}}'**
+  String guru_yoga_malas(int count);
+
+  /// Guru yoga: hands-free, button at the end to go on
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more mala} other{{count} more malas}}'**
+  String guru_yoga_more_malas(int count);
+
+  /// Guru yoga: hands-free without an end: which mala is under way
+  ///
+  /// In en, this message translates to:
+  /// **'Mala {number}'**
+  String guru_yoga_mala(int number);
+
+  /// Guru yoga: hands-free: which mala is under way, and how many there will be
+  ///
+  /// In en, this message translates to:
+  /// **'Mala {number} / {count}'**
+  String guru_yoga_mala_of(int number, int count);
+
+  /// Guru yoga: for screen readers, the button that counts: how many mantras a tap adds, and the number today
+  ///
+  /// In en, this message translates to:
+  /// **'Count {amount}. {count} today'**
+  String guru_yoga_count(String amount, String count);
+
+  /// Guru yoga: hands-free, how long it takes. {malas} is e.g. 3 malas
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{About 1 minute for {malas}} other{About {count} minutes for {malas}}}'**
+  String guru_yoga_hands_free_takes(int count, String malas);
 }
 
 class _AppLocalizationsDelegate

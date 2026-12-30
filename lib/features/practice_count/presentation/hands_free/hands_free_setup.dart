@@ -1,11 +1,14 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter_pecha/core/constants/app_assets.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_thoughts_style.dart';
 import 'package:flutter_pecha/features/practice_count/domain/hands_free_settings.dart';
+import 'package:flutter_pecha/features/practice_count/domain/practice_count.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/providers/hands_free_settings_provider.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_card.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_choices.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_numbers.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,9 +19,15 @@ class HandsFreeWords {
     this.intro,
     this.recite,
     this.reciteHint,
-    required this.act,
-    required this.actHint,
+    this.reciting,
+    this.act = '',
+    this.actHint = '',
     this.actNow,
+    this.roundsTitle,
+    this.fewerRounds,
+    this.moreRounds,
+    this.roundsDone,
+    this.pausedHint,
     required this.soundHint,
   });
 
@@ -27,11 +36,22 @@ class HandsFreeWords {
   final String? recite;
   final String? reciteHint;
 
+  /// While it is time for it; [recite], when null.
+  final String? reciting;
+
+  /// Not used when there is nothing to do after reciting.
   final String act;
   final String actHint;
 
   /// While it is time for it; [act], when null.
   final String? actNow;
+
+  /// What a round is called; those for rounds, when null.
+  final String? roundsTitle;
+  final String? fewerRounds;
+  final String? moreRounds;
+  final String? roundsDone;
+  final String? pausedHint;
 
   /// What the bell and the click mean.
   final String soundHint;
@@ -58,6 +78,7 @@ class HandsFreeSetup extends ConsumerWidget {
     final l10n = context.l10n;
     final settings = ref.watch(this.settings);
     final notifier = ref.read(this.settings.notifier);
+    final limits = settings.limits;
     final softer = Theme.of(
       context,
     ).colorScheme.onSurface.withValues(alpha: 0.7);
@@ -68,7 +89,17 @@ class HandsFreeSetup extends ConsumerWidget {
         spacing: 10,
         children: [
           Text(
-            settings.target == 0
+            settings.countsMantras
+                ? l10n.guru_yoga_hands_free_takes(
+                  max(
+                    1,
+                    (settings.recite * _malaOr(settings.target) / 60).round(),
+                  ),
+                  l10n.guru_yoga_malas(
+                    _malaOr(settings.target) ~/ PracticeCount.mala,
+                  ),
+                )
+                : settings.target == 0
                 ? l10n.hands_free_one_takes(settings.round)
                 : l10n.hands_free_all_take(
                   practiceNumber(context, settings.target),
@@ -101,7 +132,7 @@ class HandsFreeSetup extends ConsumerWidget {
               spacing: 10,
               children: [
                 _Title(l10n.hands_free_sound),
-                _Choices(
+                PracticeChoices(
                   labels: [l10n.hands_free_chanting, l10n.hands_free_bell],
                   selected: 1,
                   onSelected: const [null, null],
@@ -122,18 +153,20 @@ class HandsFreeSetup extends ConsumerWidget {
                   title: words.recite ?? l10n.hands_free_recite,
                   hint: words.reciteHint ?? l10n.hands_free_recite_hint,
                   seconds: settings.recite,
+                  limits: limits,
                   onChanged:
                       (seconds) =>
                           notifier.set(settings.copyWith(recite: seconds)),
                 ),
-                HandsFreeTimeRow(
-                  title: words.act,
-                  hint: words.actHint,
-                  seconds: settings.act,
-                  onChanged:
-                      (seconds) =>
-                          notifier.set(settings.copyWith(act: seconds)),
-                ),
+                if (!settings.countsMantras)
+                  HandsFreeTimeRow(
+                    title: words.act,
+                    hint: words.actHint,
+                    seconds: settings.act,
+                    onChanged:
+                        (seconds) =>
+                            notifier.set(settings.copyWith(act: seconds)),
+                  ),
               ],
             ),
           ),
@@ -144,16 +177,18 @@ class HandsFreeSetup extends ConsumerWidget {
               spacing: 10,
               children: [
                 _Title(l10n.hands_free_stop_after),
-                _Choices(
+                PracticeChoices(
                   labels: [
-                    for (final target in HandsFreeSettings.targets)
+                    for (final target in limits.targets)
                       target == 0
                           ? l10n.hands_free_no_end
+                          : settings.countsMantras
+                          ? l10n.guru_yoga_malas(target ~/ PracticeCount.mala)
                           : practiceNumber(context, target),
                   ],
-                  selected: HandsFreeSettings.targets.indexOf(settings.target),
+                  selected: limits.targets.indexOf(settings.target),
                   onSelected: [
-                    for (final target in HandsFreeSettings.targets)
+                    for (final target in limits.targets)
                       () => notifier.set(settings.copyWith(target: target)),
                   ],
                 ),
@@ -165,6 +200,9 @@ class HandsFreeSetup extends ConsumerWidget {
     );
   }
 }
+
+/// One mala, when it goes on until it is stopped.
+int _malaOr(int target) => target == 0 ? PracticeCount.mala : target;
 
 class _Title extends StatelessWidget {
   const _Title(this.text);
@@ -178,72 +216,6 @@ class _Title extends StatelessWidget {
   );
 }
 
-/// One of a few, side by side. Without an action one can't be chosen; it is
-/// faded when it isn't the one selected.
-class _Choices extends StatelessWidget {
-  const _Choices({
-    required this.labels,
-    required this.selected,
-    required this.onSelected,
-  });
-
-  final List<String> labels;
-  final int selected;
-  final List<VoidCallback?> onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final ink = theme.colorScheme.onSurface;
-    final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(Brand.radiusButton * 1.0),
-    );
-    return Container(
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: theme.scaffoldBackgroundColor,
-        borderRadius: BorderRadius.circular(Brand.radiusButton + 4),
-      ),
-      child: Row(
-        spacing: 4,
-        children: [
-          for (final (i, label) in labels.indexed)
-            Expanded(
-              child: Semantics(
-                selected: i == selected,
-                child: TextButton(
-                  onPressed: onSelected[i],
-                  style: TextButton.styleFrom(
-                    backgroundColor:
-                        i == selected ? fourThoughtsDeepMaroon : null,
-                    disabledBackgroundColor:
-                        i == selected ? fourThoughtsDeepMaroon : null,
-                    foregroundColor: i == selected ? Colors.white : ink,
-                    disabledForegroundColor:
-                        i == selected
-                            ? Colors.white
-                            : ink.withValues(alpha: 0.45),
-                    minimumSize: const Size(0, 40),
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    shape: shape,
-                  ),
-                  child: Text(
-                    label,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
 /// The time for one part of a round, with less and more.
 class HandsFreeTimeRow extends StatelessWidget {
   const HandsFreeTimeRow({
@@ -251,12 +223,14 @@ class HandsFreeTimeRow extends StatelessWidget {
     required this.title,
     this.hint,
     required this.seconds,
+    this.limits = HandsFreeLimits.rounds,
     required this.onChanged,
   });
 
   final String title;
   final String? hint;
   final int seconds;
+  final HandsFreeLimits limits;
   final ValueChanged<int> onChanged;
 
   @override
@@ -269,12 +243,12 @@ class HandsFreeTimeRow extends StatelessWidget {
       lessLabel: l10n.hands_free_less_time(title),
       moreLabel: l10n.hands_free_more_time(title),
       onLess:
-          seconds > HandsFreeSettings.minSeconds
-              ? () => onChanged(seconds - HandsFreeSettings.step)
+          seconds > limits.minSeconds
+              ? () => onChanged(seconds - limits.step)
               : null,
       onMore:
-          seconds < HandsFreeSettings.maxSeconds
-              ? () => onChanged(seconds + HandsFreeSettings.step)
+          seconds < limits.maxSeconds
+              ? () => onChanged(seconds + limits.step)
               : null,
     );
   }

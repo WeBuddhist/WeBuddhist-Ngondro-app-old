@@ -6556,4 +6556,153 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get mandala_hands_free_sound_hint =>
       'A bell starts each round, and a click tells you to clear the plate.';
+
+  @override
+  String get guru_yoga_title => 'Guru yoga';
+
+  @override
+  String get guru_yoga_so_far => 'How many mantras so far?';
+
+  @override
+  String get guru_yoga_see => 'See';
+
+  @override
+  String get guru_yoga_see_hint => 'The master sits above your head.';
+
+  @override
+  String get guru_yoga_invite => 'Invite';
+
+  @override
+  String get guru_yoga_invite_hint => 'Recite the seven lines 3 or 7 times.';
+
+  @override
+  String get guru_yoga_offer => 'Offer';
+
+  @override
+  String get guru_yoga_offer_hint => 'The seven branches.';
+
+  @override
+  String get guru_yoga_pray => 'Pray';
+
+  @override
+  String get guru_yoga_pray_hint => 'Let light and nectar flow into you.';
+
+  @override
+  String get guru_yoga_receive => 'Receive';
+
+  @override
+  String get guru_yoga_receive_hint =>
+      'Three lights come from the master to you.';
+
+  @override
+  String get guru_yoga_forehead => 'Forehead';
+
+  @override
+  String get guru_yoga_throat => 'Throat';
+
+  @override
+  String get guru_yoga_heart => 'Heart';
+
+  @override
+  String get guru_yoga_picture =>
+      'The master with his consort, from the painting';
+
+  @override
+  String get guru_yoga_next => 'Next';
+
+  @override
+  String get guru_yoga_to_mantra => 'Go to the mantra';
+
+  @override
+  String get guru_yoga_recite_mantra => 'Recite the mantra';
+
+  @override
+  String get guru_yoga_one_mantra => '1 mantra';
+
+  @override
+  String get guru_yoga_tap_counts => 'One tap counts';
+
+  @override
+  String get guru_yoga_tap_after_mala => 'Tap after each mala';
+
+  @override
+  String get guru_yoga_mantras => 'Mantras';
+
+  @override
+  String get guru_yoga_fewer_mantras => 'One mantra less';
+
+  @override
+  String get guru_yoga_more_mantras => 'One mantra more';
+
+  @override
+  String get guru_yoga_mantras_done => 'mantras done';
+
+  @override
+  String get guru_yoga_add_subtitle =>
+      'For mantras you counted on a mala or away from your phone.';
+
+  @override
+  String get guru_yoga_hands_free_intro =>
+      'Recite along with a steady beat. Each mantra counts by itself.';
+
+  @override
+  String get guru_yoga_hands_free_pace => 'Pace';
+
+  @override
+  String get guru_yoga_hands_free_pace_hint => 'Time for one mantra';
+
+  @override
+  String get guru_yoga_hands_free_sound_hint =>
+      'A click starts each mantra, and a bell each mala.';
+
+  @override
+  String get guru_yoga_paused_hint => 'The mala goes on from here';
+
+  @override
+  String guru_yoga_malas(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count malas',
+      one: '1 mala',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String guru_yoga_more_malas(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more malas',
+      one: '1 more mala',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String guru_yoga_mala(int number) {
+    return 'Mala $number';
+  }
+
+  @override
+  String guru_yoga_mala_of(int number, int count) {
+    return 'Mala $number / $count';
+  }
+
+  @override
+  String guru_yoga_count(String amount, String count) {
+    return 'Count $amount. $count today';
+  }
+
+  @override
+  String guru_yoga_hands_free_takes(int count, String malas) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'About $count minutes for $malas',
+      one: 'About 1 minute for $malas',
+    );
+    return '$_temp0';
+  }
 }

@@ -10,6 +10,7 @@ import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/four_t
 import 'package:flutter_pecha/features/four_thoughts/presentation/widgets/practice_language_button.dart';
 import 'package:flutter_pecha/features/learn/presentation/utils/reel_wakelock.dart';
 import 'package:flutter_pecha/features/mala/presentation/providers/mala_providers.dart';
+import 'package:flutter_pecha/features/practice_count/domain/hands_free_settings.dart';
 import 'package:flutter_pecha/features/practice_count/domain/practice_count.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/hands_free/hands_free_background.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/hands_free/hands_free_ring.dart';
@@ -17,6 +18,7 @@ import 'package:flutter_pecha/features/practice_count/presentation/hands_free/ha
 import 'package:flutter_pecha/features/practice_count/presentation/hands_free/hands_free_setup.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/providers/hands_free_settings_provider.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/providers/practice_count_notifier.dart';
+import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_beads.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_numbers.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -80,6 +82,7 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
       reciteSeconds: settings.recite,
       actSeconds: settings.act,
       target: settings.target,
+      bellEvery: settings.countsMantras ? PracticeCount.mala : 1,
       onBell: () => unawaited(bell.play()),
       onClick: click.play,
       onRound: () => widget.counter.add(1),
@@ -130,6 +133,7 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
       ..watch(malaSoundPlayerProvider)
       ..watch(handsFreeBackgroundProvider);
     final run = _run;
+    final settings = ref.watch(widget.settings);
     if (run == null) {
       return HandsFreeSetup(
         words: widget.words,
@@ -140,10 +144,12 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
     }
     final l10n = context.l10n;
     final stage = run.stage;
-    final recite = widget.words.recite ?? l10n.hands_free_recite;
+    final recite =
+        widget.words.reciting ?? widget.words.recite ?? l10n.hands_free_recite;
     final actNow = widget.words.actNow ?? widget.words.act;
     final picture = widget.picture;
     final colors = FourThoughtsColors.of(context);
+    final countsMantras = settings.countsMantras;
     return DefaultTextStyle.merge(
       style: TextStyle(color: colors.text),
       child: FourThoughtsPage(
@@ -173,6 +179,7 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
             Expanded(
               child: _Circle(
                 run,
+                hasBeads: countsMantras,
                 picture: picture?.call(run),
                 child: picture == null ? _Number(run) : null,
               ),
@@ -204,16 +211,26 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
               child: Text(switch (stage) {
                 HandsFreeStage.ready => l10n.hands_free_ready_hint,
                 HandsFreeStage.running =>
-                  run.isReciting
+                  countsMantras
+                      ? _mala(context, run)
+                      : run.isReciting
                       ? l10n.hands_free_next_part(actNow, run.secondsLeft)
                       : l10n.hands_free_next_round(run.secondsLeft),
-                HandsFreeStage.paused => l10n.hands_free_paused_hint,
+                HandsFreeStage.paused =>
+                  widget.words.pausedHint ?? l10n.hands_free_paused_hint,
                 HandsFreeStage.done => '\u00a0',
               }, style: TextStyle(fontSize: 14, color: colors.softText)),
             ),
             if (picture != null) ...[
               const SizedBox(height: 10),
-              _Line(height: 46, child: _Number.line(run)),
+              _Line(
+                height: 46,
+                child: _Number.line(
+                  run,
+                  countsMantras: countsMantras,
+                  done: widget.words.roundsDone,
+                ),
+              ),
             ],
             const SizedBox(height: 18),
             // As high as the highest, so that the circle never moves.
@@ -226,7 +243,7 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
               },
               children: [
                 widget.text,
-                _buildCorrections(context, run),
+                _buildCorrections(context, run, settings.limits),
                 const SizedBox.shrink(),
               ],
             ),
@@ -237,8 +254,24 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
     );
   }
 
-  Widget _buildCorrections(BuildContext context, HandsFreeRun run) {
+  /// Which mala it is. The bell is said while there is only one.
+  String _mala(BuildContext context, HandsFreeRun run) {
     final l10n = context.l10n;
+    final mala = run.rounds ~/ PracticeCount.mala + 1;
+    return switch (run.target ~/ PracticeCount.mala) {
+      0 => l10n.guru_yoga_mala(mala),
+      1 => l10n.refuge_bell_at_mala,
+      final malas => l10n.guru_yoga_mala_of(mala, malas),
+    };
+  }
+
+  Widget _buildCorrections(
+    BuildContext context,
+    HandsFreeRun run,
+    HandsFreeLimits limits,
+  ) {
+    final l10n = context.l10n;
+    final words = widget.words;
     final canAdd = run.target == 0 || run.rounds < run.target - 1;
     // Its rounds are the latest additions, one by one, until midnight.
     final canTakeOff = run.rounds > 0 && widget.count.additions.isNotEmpty;
@@ -251,23 +284,25 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
       child: Column(
         children: [
           HandsFreeStepRow(
-            title: l10n.hands_free_rounds_title,
+            title: words.roundsTitle ?? l10n.hands_free_rounds_title,
             value: practiceNumber(context, run.rounds),
-            lessLabel: l10n.hands_free_fewer_rounds,
-            moreLabel: l10n.hands_free_more_rounds,
+            lessLabel: words.fewerRounds ?? l10n.hands_free_fewer_rounds,
+            moreLabel: words.moreRounds ?? l10n.hands_free_more_rounds,
             onLess: canTakeOff ? () => _correct(run, -1) : null,
             onMore: canAdd ? () => _correct(run, 1) : null,
           ),
           HandsFreeTimeRow(
-            title: widget.words.recite ?? l10n.hands_free_recite,
+            title: words.recite ?? l10n.hands_free_recite,
             seconds: run.reciteSeconds,
+            limits: limits,
             onChanged: (seconds) => _setSeconds(run, recite: seconds),
           ),
-          HandsFreeTimeRow(
-            title: widget.words.act,
-            seconds: run.actSeconds,
-            onChanged: (seconds) => _setSeconds(run, act: seconds),
-          ),
+          if (run.actSeconds > 0)
+            HandsFreeTimeRow(
+              title: words.act,
+              seconds: run.actSeconds,
+              onChanged: (seconds) => _setSeconds(run, act: seconds),
+            ),
         ],
       ),
     );
@@ -304,9 +339,14 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
             onPressed: run.start,
           ),
           HandsFreeStage.done => _Two(
-            quietLabel: l10n.hands_free_again(
-              practiceNumber(context, run.target),
-            ),
+            quietLabel:
+                run.bellEvery == PracticeCount.mala
+                    ? l10n.guru_yoga_more_malas(
+                      run.target ~/ PracticeCount.mala,
+                    )
+                    : l10n.hands_free_again(
+                      practiceNumber(context, run.target),
+                    ),
             onQuiet: _start,
             label: l10n.hands_free_dedicate,
             onPressed: widget.onFinish,
@@ -334,9 +374,12 @@ class _Line extends StatelessWidget {
 /// A ring that fills with every round, part by part, around [picture] or
 /// [child]. Paused, the picture fades with the ring.
 class _Circle extends StatelessWidget {
-  const _Circle(this.run, {this.picture, this.child});
+  const _Circle(this.run, {this.hasBeads = false, this.picture, this.child});
 
   final HandsFreeRun run;
+
+  /// A bead for each mantra, in place of a ring for each round.
+  final bool hasBeads;
   final Widget? picture;
   final Widget? child;
 
@@ -362,11 +405,19 @@ class _Circle extends StatelessWidget {
                       opacity: run.stage == HandsFreeStage.paused ? 0.5 : 1,
                       child: RepaintBoundary(
                         child: CustomPaint(
-                          painter: HandsFreeRingPainter(
-                            run.progress,
-                            split: run.split,
-                            colors: FourThoughtsColors.of(context),
-                          ),
+                          painter:
+                              hasBeads
+                                  ? PracticeBeadsPainter(
+                                    run.stage == HandsFreeStage.done
+                                        ? PracticeCount.mala
+                                        : run.rounds % PracticeCount.mala,
+                                    colors: FourThoughtsColors.of(context),
+                                  )
+                                  : HandsFreeRingPainter(
+                                    run.progress,
+                                    split: run.split,
+                                    colors: FourThoughtsColors.of(context),
+                                  ),
                           child: Padding(
                             // The ring, and some space inside it.
                             padding: const EdgeInsets.all(21),
@@ -390,10 +441,17 @@ class _Circle extends StatelessWidget {
 /// The rounds, or the seconds left to get ready: large in the ring, or on one
 /// [line] below a picture.
 class _Number extends StatelessWidget {
-  const _Number(this.run) : isLine = false;
-  const _Number.line(this.run) : isLine = true;
+  const _Number(this.run) : isLine = false, countsMantras = false, done = null;
+  const _Number.line(this.run, {required this.countsMantras, this.done})
+    : isLine = true;
 
   final HandsFreeRun run;
+
+  /// Shows how far the mala under way has come.
+  final bool countsMantras;
+
+  /// After the number at the end; that for rounds, when null.
+  final String? done;
   final bool isLine;
 
   @override
@@ -402,7 +460,11 @@ class _Number extends StatelessWidget {
     final colors = FourThoughtsColors.of(context);
     final (number, unit) = switch (run.stage) {
       HandsFreeStage.ready => (run.secondsLeft, l10n.hands_free_seconds_unit),
-      HandsFreeStage.done => (run.rounds, l10n.hands_free_rounds_done),
+      HandsFreeStage.done => (run.rounds, done ?? l10n.hands_free_rounds_done),
+      _ when countsMantras => (
+        run.rounds % PracticeCount.mala,
+        l10n.hands_free_of(practiceNumber(context, PracticeCount.mala)),
+      ),
       _ when run.target == 0 => (run.rounds, l10n.hands_free_rounds_unit),
       _ => (
         run.rounds,

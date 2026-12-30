@@ -7,7 +7,11 @@ import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_pictur
 
 /// Refuge on Home.
 class RefugeSection extends StatelessWidget {
-  const RefugeSection({super.key});
+  const RefugeSection({super.key, this.isOpen = true, this.onOpen});
+
+  /// As in [PracticeCountSection].
+  final bool isOpen;
+  final VoidCallback? onOpen;
 
   @override
   Widget build(BuildContext context) => PracticeCountSection(
@@ -15,5 +19,7 @@ class RefugeSection extends StatelessWidget {
     picture: (_) => const RefugePicture(asset: Brand.fourThoughtsImage),
     provider: refugeCountProvider,
     routeName: 'home-refuge',
+    isOpen: isOpen,
+    onOpen: onOpen,
   );
 }

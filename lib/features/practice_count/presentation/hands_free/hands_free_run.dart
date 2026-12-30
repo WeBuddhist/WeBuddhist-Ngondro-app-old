@@ -8,12 +8,14 @@ enum HandsFreeStage { ready, running, paused, done }
 /// Rounds that count by themselves. First some seconds to get into place; then
 /// every round starts with a bell for reciting, and a click for what follows.
 /// It counts when its time is over; one left in the middle doesn't. Three bells
-/// after the last.
+/// after the last. Without anything to do after reciting, rounds follow each
+/// other.
 class HandsFreeRun extends ChangeNotifier {
   HandsFreeRun({
     required this.reciteSeconds,
     required this.actSeconds,
     required this.target,
+    this.bellEvery = 1,
     required this.onBell,
     required this.onClick,
     required this.onRound,
@@ -32,9 +34,12 @@ class HandsFreeRun extends ChangeNotifier {
 
   /// 0 goes on until it is stopped.
   final int target;
+
+  /// How many rounds from one bell to the next. The others start with a click.
+  final int bellEvery;
   final VoidCallback onBell;
 
-  /// Reciting is over.
+  /// Reciting is over, or a round starts without a bell.
   final VoidCallback onClick;
   final VoidCallback onRound;
 
@@ -113,7 +118,7 @@ class HandsFreeRun extends ChangeNotifier {
     if (_elapsed >= _length) {
       if (_stage == HandsFreeStage.ready) {
         _beginRound();
-      } else if (_isReciting) {
+      } else if (_isReciting && actSeconds > 0) {
         _isReciting = false;
         _elapsed = 0;
         onClick();
@@ -145,7 +150,7 @@ class HandsFreeRun extends ChangeNotifier {
     _isReciting = true;
     _elapsed = 0;
     _progress.value = 0;
-    onBell();
+    _rounds % bellEvery == 0 ? onBell() : onClick();
     notifyListeners();
   }
 
