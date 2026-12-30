@@ -9,6 +9,8 @@ import 'package:flutter_pecha/features/practice_count/presentation/widgets/pract
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_count_section.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_page.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/widgets/practice_two_texts.dart';
+import 'package:flutter_pecha/features/practice_path/domain/practice_path.dart';
+import 'package:flutter_pecha/features/practice_path/presentation/widgets/practice_path_reached.dart';
 
 /// At the end of a session: what was done today, and how far it has come.
 class PracticeCountSummary extends StatelessWidget {
@@ -159,6 +161,9 @@ class PracticeEndingPage extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
               child: dedication,
             ),
+          if (practicePathIsOn ? practicePathStepReachedToday(count) : null
+              case final step?)
+            PracticePathReached(step: step, isGoal: step == count.goal),
           PracticeCountSummary(count),
           if (onGround)
             Padding(padding: const EdgeInsets.only(top: 12), child: buttons),

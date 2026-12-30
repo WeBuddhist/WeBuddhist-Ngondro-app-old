@@ -4,6 +4,7 @@ import 'package:flutter_pecha/core/storage/storage_keys.dart';
 import 'package:flutter_pecha/features/guru_yoga/presentation/widgets/guru_yoga_section.dart';
 import 'package:flutter_pecha/features/mandala/presentation/widgets/mandala_section.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/providers/kept_choice_provider.dart';
+import 'package:flutter_pecha/features/practice_path/domain/practice_path.dart';
 import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_section.dart';
 import 'package:flutter_pecha/features/vajrasattva/presentation/widgets/vajrasattva_section.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -27,6 +28,9 @@ class HomePracticeCounts extends ConsumerWidget {
     if (Brand.featureMandala) BrandFeature.mandala,
     if (Brand.featureGuruYoga) BrandFeature.guruYoga,
   ];
+
+  /// The Practice tab has them instead when it is the path.
+  static bool get isShown => !practicePathIsOn && enabled.isNotEmpty;
 
   final List<BrandFeature> practices;
 

@@ -307,6 +307,9 @@ class StorageKeys {
   /// [BrandFeature].
   static const String homeOpenPractice = 'home_open_practice';
 
+  /// The practices of the path people opened early.
+  static const String practicePathOpened = 'practice_path_opened';
+
   /// Space the Connect tab last showed, by group id.
   static const String connectLastSpaceId = 'connect_last_space_id';
 

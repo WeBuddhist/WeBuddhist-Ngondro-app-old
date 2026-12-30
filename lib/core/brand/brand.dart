@@ -281,6 +281,12 @@ abstract final class Brand {
     'BRAND_FEATURE_GURU_YOGA',
   );
 
+  /// The Practice tab is a path of the counted practices, which leave Home.
+  /// Off, it is the hub of plans and chants. Built for Ngondro too.
+  static const bool featurePracticePath = bool.fromEnvironment(
+    'BRAND_FEATURE_PRACTICE_PATH',
+  );
+
   /// The shortcuts row and My practices on Home. Off, both stay in the
   /// Practice tab.
   static const bool featureHomePractices = bool.fromEnvironment(
@@ -325,6 +331,7 @@ abstract final class Brand {
     BrandFeature.vajrasattva => featureVajrasattva,
     BrandFeature.mandala => featureMandala,
     BrandFeature.guruYoga => featureGuruYoga,
+    BrandFeature.practicePath => featurePracticePath,
     BrandFeature.homePractices => featureHomePractices,
     BrandFeature.homeVerse => featureHomeVerse,
     BrandFeature.homeShare => featureHomeShare,
@@ -384,6 +391,7 @@ abstract final class Brand {
     'BRAND_FEATURE_VAJRASATTVA': featureVajrasattva,
     'BRAND_FEATURE_MANDALA': featureMandala,
     'BRAND_FEATURE_GURU_YOGA': featureGuruYoga,
+    'BRAND_FEATURE_PRACTICE_PATH': featurePracticePath,
     'BRAND_FEATURE_HOME_PRACTICES': featureHomePractices,
     'BRAND_FEATURE_HOME_VERSE': featureHomeVerse,
     'BRAND_FEATURE_HOME_SHARE': featureHomeShare,
@@ -413,6 +421,7 @@ enum BrandFeature {
   vajrasattva,
   mandala,
   guruYoga,
+  practicePath,
   homePractices,
   homeVerse,
   homeShare,

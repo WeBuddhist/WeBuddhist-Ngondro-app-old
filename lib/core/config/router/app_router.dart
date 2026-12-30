@@ -67,6 +67,8 @@ import 'package:flutter_pecha/features/practice/data/models/my_recitation_collec
 import 'package:flutter_pecha/features/practice/presentation/screens/my_recitation_collection_screen.dart';
 import 'package:flutter_pecha/features/practice/presentation/screens/bookmarks_screen.dart';
 import 'package:flutter_pecha/features/practice/presentation/screens/practice_explore_screen.dart';
+import 'package:flutter_pecha/features/practice_path/domain/practice_path.dart';
+import 'package:flutter_pecha/features/practice_path/presentation/screens/practice_path_screen.dart';
 import 'package:flutter_pecha/features/practice/presentation/screens/practice_screen.dart';
 import 'package:flutter_pecha/features/practice/presentation/screens/select_plan_screen.dart';
 import 'package:flutter_pecha/features/practice/presentation/screens/select_recitation_screen.dart';
@@ -748,7 +750,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: "/practice",
         name: "practice",
-        builder: (context, state) => const PracticeExploreScreen(),
+        builder:
+            (context, state) =>
+                practicePathIsOn
+                    ? const PracticePathScreen()
+                    : const PracticeExploreScreen(),
       ),
       GoRoute(
         path: "/practice/my-practices",

@@ -91,7 +91,7 @@ Top level (root navigator):
 | `/help-contact` | help-contact | `HelpContactScreen` (extra: `HelpTopic?`, Clarity-masked) |
 | `/groups/:groupId/chat` | group-chat | `GroupChatScreen` (`?messageId=`) |
 | `/mala` | mala | `MalaScreen` (extra map: `presetId`, `groupAccumulatorId`, `groupAccumulatorEnded`) |
-| `/practice` | practice | `PracticeExploreScreen` |
+| `/practice` | practice | `PracticeExploreScreen`, or `PracticePathScreen` when `BRAND_FEATURE_PRACTICE_PATH` is on |
 | `/practice/my-practices` | my-practices | `PracticeScreen(showAppBar: true)` |
 | `/practice/edit-routine` | edit-routine | `EditRoutineScreen` (extra map: `initialPlan`, `initialRecitation`, `initialSeries`, `initialMantra`, `enrollSeriesId`, `initialTimer`, `initialGroupCollection`, `initialMyCollection`, `initialGroupAccumulator`) |
 | `/practice/edit-routine/select-plan` | select-plan | `SelectPlanScreen` |

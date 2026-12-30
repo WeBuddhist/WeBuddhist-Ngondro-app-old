@@ -13341,4 +13341,80 @@ class TolgeeAppLocalizations extends AppLocalizations {
     <String, Object>{'speed': speed},
     () => _fallback.practice_voice_speed_value(speed),
   );
+
+  @override
+  String practice_path_number(String number, String count) =>
+      TolgeeBridge.format(
+        localeName,
+        'practice_path_number',
+        <String, Object>{'number': number, 'count': count},
+        () => _fallback.practice_path_number(number, count),
+      );
+
+  @override
+  String get practice_path_ready => TolgeeBridge.get(
+    localeName,
+    'practice_path_ready',
+    () => _fallback.practice_path_ready,
+  );
+
+  @override
+  String practice_path_opens_after(String practice) => TolgeeBridge.format(
+    localeName,
+    'practice_path_opens_after',
+    <String, Object>{'practice': practice},
+    () => _fallback.practice_path_opens_after(practice),
+  );
+
+  @override
+  String practice_path_completed(String count) => TolgeeBridge.format(
+    localeName,
+    'practice_path_completed',
+    <String, Object>{'count': count},
+    () => _fallback.practice_path_completed(count),
+  );
+
+  @override
+  String get practice_path_step_reached => TolgeeBridge.get(
+    localeName,
+    'practice_path_step_reached',
+    () => _fallback.practice_path_step_reached,
+  );
+
+  @override
+  String practice_path_reached(String count) => TolgeeBridge.format(
+    localeName,
+    'practice_path_reached',
+    <String, Object>{'count': count},
+    () => _fallback.practice_path_reached(count),
+  );
+
+  @override
+  String get practice_path_more => TolgeeBridge.get(
+    localeName,
+    'practice_path_more',
+    () => _fallback.practice_path_more,
+  );
+
+  @override
+  String practice_path_locked_message(String practice) => TolgeeBridge.format(
+    localeName,
+    'practice_path_locked_message',
+    <String, Object>{'practice': practice},
+    () => _fallback.practice_path_locked_message(practice),
+  );
+
+  @override
+  String get practice_path_open_now => TolgeeBridge.get(
+    localeName,
+    'practice_path_open_now',
+    () => _fallback.practice_path_open_now,
+  );
+
+  @override
+  String get practice_path_not_yet => TolgeeBridge.get(
+    localeName,
+    'practice_path_not_yet',
+    () => _fallback.practice_path_not_yet,
+  );
 }
