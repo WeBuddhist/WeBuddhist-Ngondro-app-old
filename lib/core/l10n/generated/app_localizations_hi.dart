@@ -6487,6 +6487,30 @@ class AppLocalizationsHi extends AppLocalizations {
   String get refuge_keep_counting => 'गिनती जारी रखें';
 
   @override
+  String get bodhicitta_title => 'बोधिचित्त उत्पाद';
+
+  @override
+  String get bodhicitta_short_title => 'बोधिचित्त';
+
+  @override
+  String get bodhicitta_immeasurables => 'चार अप्रमाण';
+
+  @override
+  String get bodhicitta_begin => 'श्लोक शुरू करें';
+
+  @override
+  String get bodhicitta_tap_after => 'हर श्लोक के बाद टैप करें';
+
+  @override
+  String bodhicitta_count_one(String count) {
+    return 'एक श्लोक गिनें। आज $count';
+  }
+
+  @override
+  String get bodhicitta_hands_free_sound_hint =>
+      'हर श्लोक घंटी से शुरू होता है।';
+
+  @override
   String get vajrasattva_title => 'वज्रसत्व';
 
   @override

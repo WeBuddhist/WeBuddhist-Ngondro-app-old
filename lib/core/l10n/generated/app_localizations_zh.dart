@@ -6171,6 +6171,29 @@ class AppLocalizationsZh extends AppLocalizations {
   String get refuge_keep_counting => '繼續計數';
 
   @override
+  String get bodhicitta_title => '發菩提心';
+
+  @override
+  String get bodhicitta_short_title => '菩提心';
+
+  @override
+  String get bodhicitta_immeasurables => '四無量心';
+
+  @override
+  String get bodhicitta_begin => '開始念誦偈頌';
+
+  @override
+  String get bodhicitta_tap_after => '每念完一遍，點一下';
+
+  @override
+  String bodhicitta_count_one(String count) {
+    return '計一遍偈頌。今天 $count';
+  }
+
+  @override
+  String get bodhicitta_hands_free_sound_hint => '每遍偈頌以鐘聲開始。';
+
+  @override
   String get vajrasattva_title => '金剛薩埵';
 
   @override
@@ -12496,6 +12519,29 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get refuge_keep_counting => '继续计数';
+
+  @override
+  String get bodhicitta_title => '发菩提心';
+
+  @override
+  String get bodhicitta_short_title => '菩提心';
+
+  @override
+  String get bodhicitta_immeasurables => '四无量心';
+
+  @override
+  String get bodhicitta_begin => '开始念诵偈颂';
+
+  @override
+  String get bodhicitta_tap_after => '每念完一遍，点一下';
+
+  @override
+  String bodhicitta_count_one(String count) {
+    return '计一遍偈颂。今天 $count';
+  }
+
+  @override
+  String get bodhicitta_hands_free_sound_hint => '每遍偈颂以钟声开始。';
 
   @override
   String get vajrasattva_title => '金刚萨埵';

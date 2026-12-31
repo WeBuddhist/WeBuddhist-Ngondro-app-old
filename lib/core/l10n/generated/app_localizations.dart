@@ -11137,6 +11137,48 @@ abstract class AppLocalizations {
   /// **'Keep counting'**
   String get refuge_keep_counting;
 
+  /// Bodhicitta practice: name of the practice, on the path, on Home and where it is first set up
+  ///
+  /// In en, this message translates to:
+  /// **'Cultivating bodhicitta'**
+  String get bodhicitta_title;
+
+  /// Bodhicitta practice: short name, title of the page where verses are counted
+  ///
+  /// In en, this message translates to:
+  /// **'Bodhicitta'**
+  String get bodhicitta_short_title;
+
+  /// Bodhicitta practice: title of the page before counting, with the prayer of the four immeasurables
+  ///
+  /// In en, this message translates to:
+  /// **'The four immeasurables'**
+  String get bodhicitta_immeasurables;
+
+  /// Bodhicitta practice: button from the four immeasurables to counting the verse
+  ///
+  /// In en, this message translates to:
+  /// **'Begin the verse'**
+  String get bodhicitta_begin;
+
+  /// Bodhicitta practice: on the large place to tap, which counts one verse
+  ///
+  /// In en, this message translates to:
+  /// **'Tap after each verse'**
+  String get bodhicitta_tap_after;
+
+  /// Bodhicitta practice: read out by screen readers for the place to tap
+  ///
+  /// In en, this message translates to:
+  /// **'Count one verse. {count} today'**
+  String bodhicitta_count_one(String count);
+
+  /// Bodhicitta practice, hands-free: what the bell means
+  ///
+  /// In en, this message translates to:
+  /// **'A bell starts each verse.'**
+  String get bodhicitta_hands_free_sound_hint;
+
   /// Vajrasattva practice: name of the practice, on Home and on its pages
   ///
   /// In en, this message translates to:

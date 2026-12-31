@@ -7,8 +7,9 @@ const practicePathIsOn =
     Brand.featurePracticePath &&
     Brand.featurePractice &&
     (Brand.featureRefuge ||
-        Brand.featureVajrasattva ||
+        Brand.featureBodhicitta ||
         Brand.featureMandala ||
+        Brand.featureVajrasattva ||
         Brand.featureGuruYoga);
 
 /// Of the goal, in hundredths.

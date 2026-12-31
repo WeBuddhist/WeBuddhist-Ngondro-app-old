@@ -266,6 +266,11 @@ abstract final class Brand {
     'BRAND_FEATURE_REFUGE',
   );
 
+  /// Bodhicitta and its counter. Built for Ngondro too.
+  static const bool featureBodhicitta = bool.fromEnvironment(
+    'BRAND_FEATURE_BODHICITTA',
+  );
+
   /// The Vajrasattva practice and its counter. Built for Ngondro too.
   static const bool featureVajrasattva = bool.fromEnvironment(
     'BRAND_FEATURE_VAJRASATTVA',
@@ -328,6 +333,7 @@ abstract final class Brand {
     BrandFeature.fourThoughts => featureFourThoughts,
     BrandFeature.fourThoughtsLaunch => featureFourThoughtsLaunch,
     BrandFeature.refuge => featureRefuge,
+    BrandFeature.bodhicitta => featureBodhicitta,
     BrandFeature.vajrasattva => featureVajrasattva,
     BrandFeature.mandala => featureMandala,
     BrandFeature.guruYoga => featureGuruYoga,
@@ -388,6 +394,7 @@ abstract final class Brand {
     'BRAND_FEATURE_FOUR_THOUGHTS': featureFourThoughts,
     'BRAND_FEATURE_FOUR_THOUGHTS_LAUNCH': featureFourThoughtsLaunch,
     'BRAND_FEATURE_REFUGE': featureRefuge,
+    'BRAND_FEATURE_BODHICITTA': featureBodhicitta,
     'BRAND_FEATURE_VAJRASATTVA': featureVajrasattva,
     'BRAND_FEATURE_MANDALA': featureMandala,
     'BRAND_FEATURE_GURU_YOGA': featureGuruYoga,
@@ -418,6 +425,7 @@ enum BrandFeature {
   fourThoughts,
   fourThoughtsLaunch,
   refuge,
+  bodhicitta,
   vajrasattva,
   mandala,
   guruYoga,

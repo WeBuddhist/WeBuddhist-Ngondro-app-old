@@ -17,8 +17,9 @@ void main() {
     WidgetTester tester, {
     List<BrandFeature> practices = const [
       BrandFeature.refuge,
-      BrandFeature.vajrasattva,
+      BrandFeature.bodhicitta,
       BrandFeature.mandala,
+      BrandFeature.vajrasattva,
       BrandFeature.guruYoga,
     ],
   }) async {
@@ -51,14 +52,18 @@ void main() {
 
   testWidgets('one card is open, and it is remembered', (tester) async {
     await pump(tester);
-    expectOpen(tester, 'Refuge and prostrations', next: 'Vajrasattva');
+    expectOpen(
+      tester,
+      'Refuge and prostrations',
+      next: 'Cultivating bodhicitta',
+    );
     await tester.tap(find.text('Mandala offering'));
     await tester.pumpAndSettle();
-    expectOpen(tester, 'Mandala offering', next: 'Guru yoga');
-    expect(find.text('Not started yet'), findsNWidgets(4));
+    expectOpen(tester, 'Mandala offering', next: 'Vajrasattva');
+    expect(find.text('Not started yet'), findsNWidgets(5));
 
     await pump(tester);
-    expectOpen(tester, 'Mandala offering', next: 'Guru yoga');
+    expectOpen(tester, 'Mandala offering', next: 'Vajrasattva');
     // Switched off since: the first opens.
     await pump(
       tester,

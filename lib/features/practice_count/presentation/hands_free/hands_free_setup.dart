@@ -191,7 +191,7 @@ class HandsFreeSetup extends ConsumerWidget {
                         (seconds) =>
                             notifier.set(settings.copyWith(recite: seconds)),
                   ),
-                if (!settings.countsMantras)
+                if (limits.hasAct)
                   HandsFreeTimeRow(
                     title: words.act,
                     hint: words.actHint,

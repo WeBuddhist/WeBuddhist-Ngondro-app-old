@@ -33,10 +33,11 @@ Index and LLM usage guide: [lib/features/doc/README.md](../lib/features/doc/READ
 | [group_profile](../lib/features/group_profile/doc/README.md) | Group pages, events, members, collective accumulators, collections |
 | [four_thoughts](../lib/features/four_thoughts/doc/README.md) | The four thoughts: Home card + timed practice (Ngondro) |
 | [refuge](../lib/features/refuge/doc/README.md) | Refuge and prostrations: Home section + counter (Ngondro) |
+| [bodhicitta](../lib/features/bodhicitta/doc/README.md) | Bodhicitta: Home section + the four immeasurables, and a verse counter that can be hands-free (Ngondro) |
 | [vajrasattva](../lib/features/vajrasattva/doc/README.md) | Vajrasattva: Home section + guided mantra practice with a counter (Ngondro) |
 | [mandala](../lib/features/mandala/doc/README.md) | Mandala offering: Home section + the plate, and a counter that can be hands-free (Ngondro) |
 | [guru_yoga](../lib/features/guru_yoga/doc/README.md) | Guru yoga: Home section + the prayers page by page, and a mantra counter by one or by mala (Ngondro) |
-| [practice_count](../lib/features/practice_count/doc/README.md) | What refuge, Vajrasattva, the mandala offering and guru yoga share: the count kept on the phone, its pages and Home section |
+| [practice_count](../lib/features/practice_count/doc/README.md) | What refuge, bodhicitta, the mandala offering, Vajrasattva and guru yoga share: the count kept on the phone, its pages and Home section |
 | [practice_path](../lib/features/practice_path/doc/README.md) | The Practice tab as a path of the counted practices, in steps (Ngondro) |
 | [home](../lib/features/home/doc/README.md) | Home dashboard + main navigation shell |
 | [learn](../lib/features/learn/doc/README.md) | Placeholder tab (not in navigation) |
