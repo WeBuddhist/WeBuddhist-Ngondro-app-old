@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/config/locale/locale_notifier.dart';
+import 'package:flutter_pecha/core/constants/app_assets.dart';
 import 'package:flutter_pecha/core/l10n/generated/app_localizations.dart';
 import 'package:flutter_pecha/core/localization/app_language.dart';
 import 'package:flutter_pecha/core/localization/languages_providers.dart';
@@ -15,6 +16,7 @@ import 'package:flutter_pecha/features/group_profile/presentation/utils/group_ev
 import 'package:fpdart/fpdart.dart';
 import 'package:flutter_pecha/features/group_profile/presentation/providers/group_event_composer_providers.dart';
 import 'package:flutter_pecha/features/group_profile/presentation/screens/group_event_composer_screen.dart';
+import 'package:flutter_pecha/features/group_profile/presentation/widgets/group_event_date_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_pecha/core/cache/screen_cache/screen_cache_notifier.dart';
@@ -304,6 +306,24 @@ Future<void> _goToStepTwo(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// In the open calendar, which starts on today's month: on the last day of a
+/// month, tomorrow is on the next page.
+Future<void> _pickTomorrow(WidgetTester tester) async {
+  final today = DateTime.now();
+  final tomorrow = DateTime(today.year, today.month, today.day + 1);
+  if (tomorrow.month != today.month) {
+    await tester.tap(
+      find.descendant(
+        of: find.byType(GroupEventDateSheet),
+        matching: find.byIcon(AppAssets.caretRight),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+  await tester.tap(find.text('${tomorrow.day}').last);
+  await tester.pumpAndSettle();
+}
+
 void whenWhereTests() {
   testWidgets('step two asks for a date, then a venue', (tester) async {
     await _pump(tester);
@@ -318,9 +338,7 @@ void whenWhereTests() {
     await tester.tap(find.text('Choose a date'));
     await tester.pumpAndSettle();
     expect(find.text('Date'), findsWidgets);
-    final tomorrow = DateTime.now().add(const Duration(days: 1));
-    await tester.tap(find.text('${tomorrow.day}').last);
-    await tester.pumpAndSettle();
+    await _pickTomorrow(tester);
 
     expect(find.text('Pick a date to continue'), findsNothing);
     expect(find.text('Choose a venue to continue'), findsOneWidget);
@@ -390,9 +408,7 @@ Future<void> _goToStepThree(WidgetTester tester) async {
   await tester.ensureVisible(find.text('Choose a date'));
   await tester.tap(find.text('Choose a date'));
   await tester.pumpAndSettle();
-  final tomorrow = DateTime.now().add(const Duration(days: 1));
-  await tester.tap(find.text('${tomorrow.day}').last);
-  await tester.pumpAndSettle();
+  await _pickTomorrow(tester);
   await tester.tap(find.text('Continue'));
   await tester.pumpAndSettle();
 }
@@ -600,9 +616,7 @@ void draftTests() {
 
     await tester.tap(find.text('Choose a date'));
     await tester.pumpAndSettle();
-    final tomorrow = DateTime.now().add(const Duration(days: 1));
-    await tester.tap(find.text('${tomorrow.day}').last);
-    await tester.pumpAndSettle();
+    await _pickTomorrow(tester);
     expect(find.text('Pick a date to continue'), findsNothing);
   });
 
