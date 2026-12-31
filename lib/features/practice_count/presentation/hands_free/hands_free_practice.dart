@@ -293,7 +293,7 @@ class _HandsFreePracticeState extends ConsumerState<HandsFreePractice> {
                 HandsFreeStage.running =>
                   countsMantras
                       ? _mala(context, run)
-                      : run.isReciting
+                      : run.isReciting && run.act > Duration.zero
                       ? l10n.hands_free_next_part(actNow, run.secondsLeft)
                       : l10n.hands_free_next_round(run.secondsLeft),
                 HandsFreeStage.paused =>

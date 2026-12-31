@@ -6515,6 +6515,30 @@ class AppLocalizationsBo extends AppLocalizations {
   String get refuge_keep_counting => 'གྲངས་ཀ་མུ་མཐུད།';
 
   @override
+  String get bodhicitta_title => 'བྱང་ཆུབ་ཏུ་སེམས་བསྐྱེད་པ།';
+
+  @override
+  String get bodhicitta_short_title => 'སེམས་བསྐྱེད།';
+
+  @override
+  String get bodhicitta_immeasurables => 'ཚད་མེད་བཞི།';
+
+  @override
+  String get bodhicitta_begin => 'ཚིགས་བཅད་འདོན་འགོ་འཛུགས།';
+
+  @override
+  String get bodhicitta_tap_after => 'ཚིགས་བཅད་རེའི་རྗེས་སུ་མནན།';
+
+  @override
+  String bodhicitta_count_one(String count) {
+    return 'ཚིགས་བཅད་གཅིག་གྲངས་ཀ་རྒྱོབ། དེ་རིང་ $count';
+  }
+
+  @override
+  String get bodhicitta_hands_free_sound_hint =>
+      'ཚིགས་བཅད་རེ་དྲིལ་བུས་འགོ་འཛུགས།';
+
+  @override
   String get vajrasattva_title => 'རྡོ་རྗེ་སེམས་དཔའ།';
 
   @override

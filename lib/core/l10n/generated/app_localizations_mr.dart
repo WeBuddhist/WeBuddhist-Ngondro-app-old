@@ -6495,6 +6495,29 @@ class AppLocalizationsMr extends AppLocalizations {
   String get refuge_keep_counting => 'Keep counting';
 
   @override
+  String get bodhicitta_title => 'Cultivating bodhicitta';
+
+  @override
+  String get bodhicitta_short_title => 'Bodhicitta';
+
+  @override
+  String get bodhicitta_immeasurables => 'The four immeasurables';
+
+  @override
+  String get bodhicitta_begin => 'Begin the verse';
+
+  @override
+  String get bodhicitta_tap_after => 'Tap after each verse';
+
+  @override
+  String bodhicitta_count_one(String count) {
+    return 'Count one verse. $count today';
+  }
+
+  @override
+  String get bodhicitta_hands_free_sound_hint => 'A bell starts each verse.';
+
+  @override
   String get vajrasattva_title => 'Vajrasattva';
 
   @override

@@ -71,6 +71,16 @@ void main() {
     });
   });
 
+  test('the practices follow the order of the text', () {
+    expect(PracticePathPractice.values, [
+      PracticePathPractice.refuge,
+      PracticePathPractice.bodhicitta,
+      PracticePathPractice.mandala,
+      PracticePathPractice.vajrasattva,
+      PracticePathPractice.guruYoga,
+    ]);
+  });
+
   group('screen', () {
     setUp(() async {
       SharedPreferences.setMockInitialValues({});
@@ -131,7 +141,7 @@ void main() {
       tester,
     ) async {
       await pump(tester);
-      expect(find.text('Practice 1 / 4'), findsOneWidget);
+      expect(find.text('Practice 1 / 5'), findsOneWidget);
       expect(find.text('Ready to start'), findsOneWidget);
       expect(find.byTooltip('Add or edit'), findsNothing);
       await tester.tap(find.text('Begin'));
@@ -170,14 +180,14 @@ void main() {
       await store(StorageKeys.refugeCount, counted(100000));
       await pump(tester);
       expect(find.text('100,000 completed'), findsOneWidget);
-      expect(find.text('Practice 1 / 4'), findsNothing);
-      expect(find.text('Practice 2 / 4'), findsOneWidget);
+      expect(find.text('Practice 1 / 5'), findsNothing);
+      expect(find.text('Practice 2 / 5'), findsOneWidget);
       expect(find.text('Begin'), findsOneWidget);
       // Its steps can be seen again, and folded.
       await tester.tap(find.text('100,000 completed'));
       await tester.pumpAndSettle();
-      expect(find.text('Practice 1 / 4'), findsOneWidget);
-      await tester.tap(find.text('Practice 1 / 4'));
+      expect(find.text('Practice 1 / 5'), findsOneWidget);
+      await tester.tap(find.text('Practice 1 / 5'));
       await tester.pumpAndSettle();
       expect(find.text('100,000 completed'), findsOneWidget);
     });

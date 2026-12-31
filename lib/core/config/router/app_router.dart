@@ -13,6 +13,7 @@ import 'package:flutter_pecha/core/config/router/splash_hold_provider.dart';
 import 'package:flutter_pecha/features/auth/presentation/providers/state_providers.dart';
 import 'package:flutter_pecha/features/auth/presentation/screens/login_page.dart';
 import 'package:flutter_pecha/features/auth/presentation/screens/splash_screen.dart';
+import 'package:flutter_pecha/features/bodhicitta/presentation/screens/bodhicitta_screen.dart';
 import 'package:flutter_pecha/features/calendar/presentation/screens/calendar_astrology_screen.dart';
 import 'package:flutter_pecha/features/calendar/presentation/screens/tibetan_calendar_screen.dart';
 import 'package:flutter_pecha/features/connect/presentation/screens/connect_post_detail_screen.dart';
@@ -542,6 +543,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     (_, __) => Brand.featureRefuge ? null : AppRoutes.home,
                 builder:
                     (_, state) => RefugeScreen(
+                      entry: PracticeEntry.of(state.uri.queryParameters),
+                    ),
+              ),
+              GoRoute(
+                path: "bodhicitta",
+                name: "home-bodhicitta",
+                parentNavigatorKey: rootNavigatorKey,
+                redirect:
+                    (_, __) => Brand.featureBodhicitta ? null : AppRoutes.home,
+                builder:
+                    (_, state) => BodhicittaScreen(
                       entry: PracticeEntry.of(state.uri.queryParameters),
                     ),
               ),

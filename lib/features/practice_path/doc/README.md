@@ -1,6 +1,6 @@
 # Practice path
 
-The Practice tab as a path: the counted practices ([refuge](../../refuge/doc/README.md), [Vajrasattva](../../vajrasattva/doc/README.md), the [mandala offering](../../mandala/doc/README.md), [guru yoga](../../guru_yoga/doc/README.md)) one after the other, each in steps. Only with `BRAND_FEATURE_PRACTICE_PATH` on, and at least one of them (`practicePathIsOn`).
+The Practice tab as a path: the counted practices ([refuge](../../refuge/doc/README.md), [bodhicitta](../../bodhicitta/doc/README.md), the [mandala offering](../../mandala/doc/README.md), [Vajrasattva](../../vajrasattva/doc/README.md), [guru yoga](../../guru_yoga/doc/README.md)) one after the other, each in steps. Only with `BRAND_FEATURE_PRACTICE_PATH` on, and at least one of them (`practicePathIsOn`).
 
 **The tab as it was** is untouched in `features/practice` (`PracticeExploreScreen`: search, bookmarks, plans, chants, spaces), and so are Home's cards (`HomePracticeCounts`). Turn the switch off in `brand.json` and both are back.
 

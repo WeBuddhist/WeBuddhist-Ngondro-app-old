@@ -3,7 +3,7 @@
 A counted part of the ngöndro: heaps placed on a plate while the verse is recited, and wiped off again. Built on [practice_count](../../practice_count/doc/README.md).
 
 - **On** with `BRAND_FEATURE_MANDALA`. The buttons and the bell are the four thoughts'.
-- **Home** (`MandalaSection`), below Vajrasattva.
+- **Home** (`MandalaSection`), below bodhicitta.
 - **Screen** (`MandalaScreen`, `/home/mandala`), open to guests:
   1. *First time* (`PracticeSetup`): the offerings done before the app, and how many there will be in all.
   2. *See the offering* (`MandalaOfferingPage`), at the start of every session: the plate with its heaps numbered in order, and the verse.

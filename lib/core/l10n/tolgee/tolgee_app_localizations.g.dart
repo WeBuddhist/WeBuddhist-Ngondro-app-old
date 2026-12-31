@@ -12836,6 +12836,56 @@ class TolgeeAppLocalizations extends AppLocalizations {
   );
 
   @override
+  String get bodhicitta_title => TolgeeBridge.get(
+    localeName,
+    'bodhicitta_title',
+    () => _fallback.bodhicitta_title,
+  );
+
+  @override
+  String get bodhicitta_short_title => TolgeeBridge.get(
+    localeName,
+    'bodhicitta_short_title',
+    () => _fallback.bodhicitta_short_title,
+  );
+
+  @override
+  String get bodhicitta_immeasurables => TolgeeBridge.get(
+    localeName,
+    'bodhicitta_immeasurables',
+    () => _fallback.bodhicitta_immeasurables,
+  );
+
+  @override
+  String get bodhicitta_begin => TolgeeBridge.get(
+    localeName,
+    'bodhicitta_begin',
+    () => _fallback.bodhicitta_begin,
+  );
+
+  @override
+  String get bodhicitta_tap_after => TolgeeBridge.get(
+    localeName,
+    'bodhicitta_tap_after',
+    () => _fallback.bodhicitta_tap_after,
+  );
+
+  @override
+  String bodhicitta_count_one(String count) => TolgeeBridge.format(
+    localeName,
+    'bodhicitta_count_one',
+    <String, Object>{'count': count},
+    () => _fallback.bodhicitta_count_one(count),
+  );
+
+  @override
+  String get bodhicitta_hands_free_sound_hint => TolgeeBridge.get(
+    localeName,
+    'bodhicitta_hands_free_sound_hint',
+    () => _fallback.bodhicitta_hands_free_sound_hint,
+  );
+
+  @override
   String get vajrasattva_title => TolgeeBridge.get(
     localeName,
     'vajrasattva_title',

@@ -26,10 +26,12 @@ class HomeScreenConstants {
 
   /// The four thoughts card's share of the space between the app bar and the
   /// tabs. What's left holds today's practice with its button, and the counts
-  /// of refuge, Vajrasattva, the mandala offering and guru yoga.
+  /// of refuge, bodhicitta, the mandala offering, Vajrasattva and guru yoga.
   static const double fourThoughtsHeightShare =
       practicePathIsOn
           ? 0.68
+          : Brand.featureBodhicitta
+          ? 0.28
           : Brand.featureGuruYoga
           ? 0.32
           : Brand.featureMandala
