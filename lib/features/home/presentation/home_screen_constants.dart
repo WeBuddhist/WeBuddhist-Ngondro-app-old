@@ -1,4 +1,5 @@
 import 'package:flutter_pecha/core/brand/brand.dart';
+import 'package:flutter_pecha/features/practice_path/domain/practice_path.dart';
 import 'package:flutter/material.dart';
 
 /// Constants used in the HomeScreen
@@ -25,9 +26,13 @@ class HomeScreenConstants {
 
   /// The four thoughts card's share of the space between the app bar and the
   /// tabs. What's left holds today's practice with its button, and the counts
-  /// of refuge, Vajrasattva, the mandala offering and guru yoga.
+  /// of refuge, bodhicitta, the mandala offering, Vajrasattva and guru yoga.
   static const double fourThoughtsHeightShare =
-      Brand.featureGuruYoga
+      practicePathIsOn
+          ? 0.68
+          : Brand.featureBodhicitta
+          ? 0.28
+          : Brand.featureGuruYoga
           ? 0.32
           : Brand.featureMandala
           ? 0.36

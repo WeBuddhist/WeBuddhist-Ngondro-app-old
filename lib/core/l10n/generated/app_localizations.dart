@@ -11137,6 +11137,48 @@ abstract class AppLocalizations {
   /// **'Keep counting'**
   String get refuge_keep_counting;
 
+  /// Bodhicitta practice: name of the practice, on the path, on Home and where it is first set up
+  ///
+  /// In en, this message translates to:
+  /// **'Cultivating bodhicitta'**
+  String get bodhicitta_title;
+
+  /// Bodhicitta practice: short name, title of the page where verses are counted
+  ///
+  /// In en, this message translates to:
+  /// **'Bodhicitta'**
+  String get bodhicitta_short_title;
+
+  /// Bodhicitta practice: title of the page before counting, with the prayer of the four immeasurables
+  ///
+  /// In en, this message translates to:
+  /// **'The four immeasurables'**
+  String get bodhicitta_immeasurables;
+
+  /// Bodhicitta practice: button from the four immeasurables to counting the verse
+  ///
+  /// In en, this message translates to:
+  /// **'Begin the verse'**
+  String get bodhicitta_begin;
+
+  /// Bodhicitta practice: on the large place to tap, which counts one verse
+  ///
+  /// In en, this message translates to:
+  /// **'Tap after each verse'**
+  String get bodhicitta_tap_after;
+
+  /// Bodhicitta practice: read out by screen readers for the place to tap
+  ///
+  /// In en, this message translates to:
+  /// **'Count one verse. {count} today'**
+  String bodhicitta_count_one(String count);
+
+  /// Bodhicitta practice, hands-free: what the bell means
+  ///
+  /// In en, this message translates to:
+  /// **'A bell starts each verse.'**
+  String get bodhicitta_hands_free_sound_hint;
+
   /// Vajrasattva practice: name of the practice, on Home and on its pages
   ///
   /// In en, this message translates to:
@@ -11562,6 +11604,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{speed}×'**
   String practice_voice_speed_value(String speed);
+
+  /// Practice tab, the path of counted practices: which practice it is on the path, e.g. Practice 1 / 4
+  ///
+  /// In en, this message translates to:
+  /// **'Practice {number} / {count}'**
+  String practice_path_number(String number, String count);
+
+  /// Practice tab, the path of counted practices: on a practice that is open and not begun
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to start'**
+  String get practice_path_ready;
+
+  /// Practice tab, the path of counted practices: on a practice that is still closed; the name of the one before it, e.g. Refuge and prostrations
+  ///
+  /// In en, this message translates to:
+  /// **'Opens after {practice}'**
+  String practice_path_opens_after(String practice);
+
+  /// Practice tab, the path of counted practices: a practice whose goal is reached, e.g. 100,000 completed
+  ///
+  /// In en, this message translates to:
+  /// **'{count} completed'**
+  String practice_path_completed(String count);
+
+  /// Practice tab, the path of counted practices: below the number of a step that is done
+  ///
+  /// In en, this message translates to:
+  /// **'You reached this step'**
+  String get practice_path_step_reached;
+
+  /// Practice tab, the path of counted practices: on the page with the dedication, on the day a step is reached, e.g. You reached 50,000
+  ///
+  /// In en, this message translates to:
+  /// **'You reached {count}'**
+  String practice_path_reached(String count);
+
+  /// Practice tab, the path of counted practices: name of the plus button beside a practice, for screen readers; it opens a menu with Add manually and Edit
+  ///
+  /// In en, this message translates to:
+  /// **'Add or edit'**
+  String get practice_path_more;
+
+  /// Practice tab, the path of counted practices: after a tap on a practice that is still closed; the name of the one before it
+  ///
+  /// In en, this message translates to:
+  /// **'It comes after {practice}. If your teacher has already given it to you, you can open it now.'**
+  String practice_path_locked_message(String practice);
+
+  /// Practice tab, the path of counted practices: button that opens a closed practice early
+  ///
+  /// In en, this message translates to:
+  /// **'Open it now'**
+  String get practice_path_open_now;
+
+  /// Practice tab, the path of counted practices: button that leaves a closed practice closed
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get practice_path_not_yet;
 }
 
 class _AppLocalizationsDelegate

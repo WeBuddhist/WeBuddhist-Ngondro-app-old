@@ -16,6 +16,8 @@ import 'package:flutter_pecha/features/connect/presentation/screens/connect_tab_
 import 'package:flutter_pecha/features/home/presentation/screens/home_screen.dart';
 import 'package:flutter_pecha/features/home/presentation/widgets/verse_home_widget_sync.dart';
 import 'package:flutter_pecha/features/practice/presentation/screens/practice_explore_screen.dart';
+import 'package:flutter_pecha/features/practice_path/domain/practice_path.dart';
+import 'package:flutter_pecha/features/practice_path/presentation/screens/practice_path_screen.dart';
 import 'package:flutter_pecha/shared/widgets/appBottomNavBar/app_bottom_nav_bar.dart';
 import 'package:flutter_pecha/shared/widgets/appBottomNavBar/app_bottom_nav_item.dart';
 import 'package:flutter_pecha/shared/widgets/appBottomNavBar/floating_bottom_nav_bar.dart';
@@ -84,7 +86,10 @@ List<AppBottomBarItemModel<int>> mainNavigationItems(
       AppBottomBarItemModel(
         type: MainTab.practice.index,
         label: localizations.nav_practice,
-        selectedWidget: const PracticeExploreScreen(),
+        selectedWidget:
+            practicePathIsOn
+                ? const PracticePathScreen()
+                : const PracticeExploreScreen(),
         selectedIcon: const MeditationIcon(fill: true),
         unSelectedIcon: const MeditationIcon(),
       ),

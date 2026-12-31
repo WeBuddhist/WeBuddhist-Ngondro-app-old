@@ -13,6 +13,7 @@ import 'package:flutter_pecha/core/config/router/splash_hold_provider.dart';
 import 'package:flutter_pecha/features/auth/presentation/providers/state_providers.dart';
 import 'package:flutter_pecha/features/auth/presentation/screens/login_page.dart';
 import 'package:flutter_pecha/features/auth/presentation/screens/splash_screen.dart';
+import 'package:flutter_pecha/features/bodhicitta/presentation/screens/bodhicitta_screen.dart';
 import 'package:flutter_pecha/features/calendar/presentation/screens/calendar_astrology_screen.dart';
 import 'package:flutter_pecha/features/calendar/presentation/screens/tibetan_calendar_screen.dart';
 import 'package:flutter_pecha/features/connect/presentation/screens/connect_post_detail_screen.dart';
@@ -67,6 +68,8 @@ import 'package:flutter_pecha/features/practice/data/models/my_recitation_collec
 import 'package:flutter_pecha/features/practice/presentation/screens/my_recitation_collection_screen.dart';
 import 'package:flutter_pecha/features/practice/presentation/screens/bookmarks_screen.dart';
 import 'package:flutter_pecha/features/practice/presentation/screens/practice_explore_screen.dart';
+import 'package:flutter_pecha/features/practice_path/domain/practice_path.dart';
+import 'package:flutter_pecha/features/practice_path/presentation/screens/practice_path_screen.dart';
 import 'package:flutter_pecha/features/practice/presentation/screens/practice_screen.dart';
 import 'package:flutter_pecha/features/practice/presentation/screens/select_plan_screen.dart';
 import 'package:flutter_pecha/features/practice/presentation/screens/select_recitation_screen.dart';
@@ -544,6 +547,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     ),
               ),
               GoRoute(
+                path: "bodhicitta",
+                name: "home-bodhicitta",
+                parentNavigatorKey: rootNavigatorKey,
+                redirect:
+                    (_, __) => Brand.featureBodhicitta ? null : AppRoutes.home,
+                builder:
+                    (_, state) => BodhicittaScreen(
+                      entry: PracticeEntry.of(state.uri.queryParameters),
+                    ),
+              ),
+              GoRoute(
                 path: "vajrasattva",
                 name: "home-vajrasattva",
                 parentNavigatorKey: rootNavigatorKey,
@@ -748,7 +762,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: "/practice",
         name: "practice",
-        builder: (context, state) => const PracticeExploreScreen(),
+        builder:
+            (context, state) =>
+                practicePathIsOn
+                    ? const PracticePathScreen()
+                    : const PracticeExploreScreen(),
       ),
       GoRoute(
         path: "/practice/my-practices",

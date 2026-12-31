@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter_pecha/core/storage/storage_keys.dart';
+import 'package:flutter_pecha/features/bodhicitta/presentation/widgets/bodhicitta_section.dart';
 import 'package:flutter_pecha/features/guru_yoga/presentation/widgets/guru_yoga_section.dart';
 import 'package:flutter_pecha/features/mandala/presentation/widgets/mandala_section.dart';
 import 'package:flutter_pecha/features/practice_count/presentation/providers/kept_choice_provider.dart';
+import 'package:flutter_pecha/features/practice_path/domain/practice_path.dart';
 import 'package:flutter_pecha/features/refuge/presentation/widgets/refuge_section.dart';
 import 'package:flutter_pecha/features/vajrasattva/presentation/widgets/vajrasattva_section.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,10 +25,14 @@ class HomePracticeCounts extends ConsumerWidget {
   /// In the order they are practised.
   static const enabled = [
     if (Brand.featureRefuge) BrandFeature.refuge,
-    if (Brand.featureVajrasattva) BrandFeature.vajrasattva,
+    if (Brand.featureBodhicitta) BrandFeature.bodhicitta,
     if (Brand.featureMandala) BrandFeature.mandala,
+    if (Brand.featureVajrasattva) BrandFeature.vajrasattva,
     if (Brand.featureGuruYoga) BrandFeature.guruYoga,
   ];
+
+  /// The Practice tab has them instead when it is the path.
+  static bool get isShown => !practicePathIsOn && enabled.isNotEmpty;
 
   final List<BrandFeature> practices;
 
@@ -67,6 +73,10 @@ class HomePracticeCounts extends ConsumerWidget {
     required bool isOpen,
     required VoidCallback onOpen,
   }) => switch (practice) {
+    BrandFeature.bodhicitta => BodhicittaSection(
+      isOpen: isOpen,
+      onOpen: onOpen,
+    ),
     BrandFeature.vajrasattva => VajrasattvaSection(
       isOpen: isOpen,
       onOpen: onOpen,

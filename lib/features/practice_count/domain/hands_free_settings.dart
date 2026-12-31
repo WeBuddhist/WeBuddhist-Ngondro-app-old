@@ -6,14 +6,30 @@ import 'package:equatable/equatable.dart';
 enum HandsFreeLimits {
   rounds(minSeconds: 5, maxSeconds: 120, step: 5, targets: [21, 108, 0]),
 
+  /// The same, with nothing to do after reciting.
+  verses(
+    minSeconds: 5,
+    maxSeconds: 120,
+    step: 5,
+    targets: [21, 108, 0],
+    hasAct: false,
+  ),
+
   /// For a short mantra: to the second, and whole malas.
-  mantras(minSeconds: 2, maxSeconds: 15, step: 1, targets: [108, 324, 0]);
+  mantras(
+    minSeconds: 2,
+    maxSeconds: 15,
+    step: 1,
+    targets: [108, 324, 0],
+    hasAct: false,
+  );
 
   const HandsFreeLimits({
     required this.minSeconds,
     required this.maxSeconds,
     required this.step,
     required this.targets,
+    this.hasAct = true,
   });
 
   final int minSeconds;
@@ -22,6 +38,9 @@ enum HandsFreeLimits {
 
   /// 0 goes on until it is stopped.
   final List<int> targets;
+
+  /// Something is done after reciting.
+  final bool hasAct;
 
   int _within(int seconds) => seconds.clamp(minSeconds, maxSeconds);
 }
@@ -35,6 +54,15 @@ class HandsFreeSettings extends Equatable {
     this.target = 108,
     this.limits = HandsFreeLimits.rounds,
   });
+
+  /// One verse after another, with nothing to do in between.
+  const HandsFreeSettings.verses({int recite = 20, int target = 108})
+    : this(
+        recite: recite,
+        act: 0,
+        target: target,
+        limits: HandsFreeLimits.verses,
+      );
 
   /// One mantra after another, with nothing to do in between.
   const HandsFreeSettings.mantras({int pace = 3, int target = 108})
@@ -85,7 +113,7 @@ class HandsFreeSettings extends Equatable {
   HandsFreeSettings copyWith({int? recite, int? act, int? target}) =>
       HandsFreeSettings(
         recite: limits._within(recite ?? this.recite),
-        act: countsMantras ? 0 : limits._within(act ?? this.act),
+        act: limits.hasAct ? limits._within(act ?? this.act) : 0,
         target: target ?? this.target,
         limits: limits,
       );

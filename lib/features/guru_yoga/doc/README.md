@@ -3,7 +3,7 @@
 The last counted part of the ngöndro: the mantra of the master, after his presence is pictured, invited and prayed to. Built on [practice_count](../../practice_count/doc/README.md).
 
 - **On** with `BRAND_FEATURE_GURU_YOGA`. The buttons, the bell and the picture (`Brand.fourThoughtsImage`, close up on its main figure) are the four thoughts'.
-- **Home** (`GuruYogaSection`), below the mandala offering.
+- **Home** (`GuruYogaSection`), below Vajrasattva.
 - **Screen** (`GuruYogaScreen`, `/home/guru-yoga`), open to guests:
   1. *First time* (`PracticeSetup`): the mantras said before the app, and how many there will be in all.
   2. *Before the mantra* (`GuruYogaRecitation`), four pages in the order of the text: see, invite, offer and pray, receive. "Go to the mantra" on the first skips the others.

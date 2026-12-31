@@ -3,7 +3,7 @@
 A counted part of the ngöndro: the mantra of a hundred syllables, with the visualisation before it and the confession after it. Built on [practice_count](../../practice_count/doc/README.md).
 
 - **On** with `BRAND_FEATURE_VAJRASATTVA`. The buttons and the bell are the four thoughts'.
-- **Home** (`VajrasattvaSection`), below refuge.
+- **Home** (`VajrasattvaSection`), below the mandala offering.
 - **Screen** (`VajrasattvaScreen`, `/home/vajrasattva`), open to guests:
   1. *First time*: the mantras done before the app, and how many there will be in all.
   2. *Visualise* (`VajrasattvaVisualisation`), at the start of every session.

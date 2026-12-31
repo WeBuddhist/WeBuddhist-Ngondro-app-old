@@ -5828,101 +5828,98 @@ class AppLocalizationsZh extends AppLocalizations {
   String get home_widget_open_app => '開啟 WeBuddhist';
 
   @override
-  String get four_thoughts_reflect => 'Reflect on this';
+  String get four_thoughts_reflect => '思維此義';
 
   @override
-  String get four_thoughts_show_image => 'Show thangka';
+  String get four_thoughts_show_image => '顯示唐卡';
 
   @override
-  String get four_thoughts_show_verse => 'Show verse';
+  String get four_thoughts_show_verse => '顯示偈頌';
 
   @override
-  String get four_thoughts_image_label => 'Thangka painting';
+  String get four_thoughts_image_label => '唐卡';
 
   @override
-  String get four_thoughts_practice_title => 'Reflect today 🙏';
+  String get four_thoughts_practice_title => '今日思維 🙏';
 
   @override
-  String get four_thoughts_practice_partway_title => 'Carry on when you can';
+  String get four_thoughts_practice_partway_title => '有空時再繼續';
 
   @override
   String four_thoughts_practice_partway_subtitle(int done) {
-    return '$done of 4 thoughts done. They are kept until midnight.';
+    return '已完成 4 個思維中的 $done 個，進度保留至午夜。';
   }
 
   @override
   String four_thoughts_practice_partway_again(int done) {
-    return '$done of 4 thoughts done, if you wish to carry on.';
+    return '已完成 4 個思維中的 $done 個，願意的話可以繼續。';
   }
 
   @override
-  String get four_thoughts_practice_continue => 'Continue';
+  String get four_thoughts_practice_continue => '繼續';
 
   @override
-  String get four_thoughts_practice_done_title => 'You practised today';
+  String get four_thoughts_practice_done_title => '您今天已修持';
 
   @override
-  String get four_thoughts_practice_done_subtitle =>
-      'You reflected on all four thoughts.';
+  String get four_thoughts_practice_done_subtitle => '您已思維全部四個主題。';
 
   @override
-  String get four_thoughts_practice_again => 'Reflect again';
+  String get four_thoughts_practice_again => '再次思維';
 
   @override
-  String get four_thoughts_time_begin => 'Begin';
+  String get four_thoughts_time_begin => '開始';
 
   @override
-  String get four_thoughts_leave => 'Leave';
+  String get four_thoughts_leave => '離開';
 
   @override
   String four_thoughts_position(int number) {
-    return 'Thought $number of 4';
+    return '四個思維之 $number';
   }
 
   @override
-  String get four_thoughts_paused => 'Paused';
+  String get four_thoughts_paused => '已暫停';
 
   @override
-  String get four_thoughts_stay => 'Stay as long as you like.';
+  String get four_thoughts_stay => '想停留多久都可以。';
 
   @override
-  String get four_thoughts_pause => 'Pause';
+  String get four_thoughts_pause => '暫停';
 
   @override
-  String get four_thoughts_resume => 'Resume';
+  String get four_thoughts_resume => '繼續';
 
   @override
-  String get four_thoughts_skip => 'Skip';
+  String get four_thoughts_skip => '跳過';
 
   @override
-  String get four_thoughts_next => 'Next thought';
+  String get four_thoughts_next => '下一個思維';
 
   @override
-  String get four_thoughts_dedicate => 'Dedicate your practice';
+  String get four_thoughts_dedicate => '迴向修持功德';
 
   @override
   String four_thoughts_days_in_a_row(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'days in a row',
-      one: 'day in a row',
+      other: '天連續修持',
     );
     return '$_temp0';
   }
 
   @override
-  String get four_thoughts_sign_in_to_keep =>
-      'Sign in to keep your practice days';
+  String get four_thoughts_sign_in_to_keep => '登入以保存您的修持天數';
 
   @override
-  String get refuge_title => 'Refuge and prostrations';
+  String get refuge_title => '皈依大禮拜';
 
   @override
-  String get refuge_short_title => 'Refuge';
+  String get refuge_short_title => '皈依';
 
   @override
-  String get refuge_not_started => 'Not started yet';
+  String get refuge_not_started => '尚未開始';
 
   @override
   String refuge_total(String total, String goal) {
@@ -5931,161 +5928,157 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String refuge_today(String count) {
-    return '$count today';
+    return '今天 $count';
   }
 
   @override
-  String get refuge_none_today => 'None yet today';
+  String get refuge_none_today => '今天還沒有';
 
   @override
-  String get refuge_add_by_hand => 'Add manually';
+  String get refuge_add_by_hand => '手動新增';
 
   @override
-  String get refuge_edit_title => 'Edit count';
+  String get refuge_edit_title => '編輯計數';
 
   @override
-  String get refuge_edit_today => 'Today';
+  String get refuge_edit_today => '今天';
 
   @override
-  String get refuge_edit_today_hint => 'The total changes with it.';
+  String get refuge_edit_today_hint => '總數會隨之更改。';
 
   @override
-  String get refuge_edit_total => 'Total so far';
+  String get refuge_edit_total => '目前總數';
 
   @override
-  String get refuge_so_far => 'How many have you done so far?';
+  String get refuge_so_far => '到目前為止您完成了多少？';
 
   @override
-  String get refuge_so_far_hint => 'Leave it at 0 if you are starting now.';
+  String get refuge_so_far_hint => '如果現在才開始，請保留 0。';
 
   @override
-  String get refuge_goal => 'How many will you do in all?';
+  String get refuge_goal => '您總共要完成多少？';
 
   @override
-  String get refuge_goal_hint => 'Use the number your teacher gave you.';
+  String get refuge_goal_hint => '請填寫您的老師所給的數目。';
 
   @override
-  String get refuge_kept_on_phone => 'Your counts stay on this phone.';
+  String get refuge_kept_on_phone => '您的計數只保存在這支手機上。';
 
   @override
-  String get refuge_start => 'Start counting';
+  String get refuge_start => '開始計數';
 
   @override
   String refuge_count_line(String total, String goal) {
-    return 'today, $total / $goal in all';
+    return '今天，總計 $total / $goal';
   }
 
   @override
-  String get refuge_tap_after_round => 'Tap after each round';
+  String get refuge_tap_after_round => '每做完一次，點一下';
 
   @override
-  String get refuge_tap_anywhere => 'Tap anywhere to count';
+  String get refuge_tap_anywhere => '點任何地方即可計數';
 
   @override
   String refuge_malas_done(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count malas done',
-      one: '1 mala done',
+      other: '已完成 $count 圈念珠',
     );
     return '$_temp0';
   }
 
   @override
   String refuge_count_one(String count) {
-    return 'Count one round. $count today';
+    return '計一次。今天 $count';
   }
 
   @override
-  String get refuge_bell_at_mala => 'Bell at 108';
+  String get refuge_bell_at_mala => '滿 108 響鐘';
 
   @override
-  String get hands_free => 'Hands-free';
+  String get hands_free => '免持模式';
 
   @override
-  String get hands_free_intro =>
-      'Each round counts by itself. You don\'t need to touch the phone.';
+  String get hands_free_intro => '每次都會自動計數，不需要碰手機。';
 
   @override
-  String get hands_free_sound => 'What you hear';
+  String get hands_free_sound => '您會聽到的聲音';
 
   @override
-  String get hands_free_chanting => 'Chanting';
+  String get hands_free_chanting => '念誦聲';
 
   @override
-  String get hands_free_bell => 'Bell only';
+  String get hands_free_bell => '只有鐘聲';
 
   @override
-  String get hands_free_chanting_soon =>
-      'Chanting comes when the recording is ready.';
+  String get hands_free_chanting_soon => '錄音準備好後會加入念誦聲。';
 
   @override
-  String get hands_free_recite => 'Recite';
+  String get hands_free_recite => '念誦';
 
   @override
-  String get hands_free_recite_hint => 'Time for the prayer';
+  String get hands_free_recite_hint => '念誦祈請文的時間';
 
   @override
   String hands_free_seconds(int count) {
-    return '$count s';
+    return '$count 秒';
   }
 
   @override
   String hands_free_less_time(String part) {
-    return '$part: less time';
+    return '$part：減少時間';
   }
 
   @override
   String hands_free_more_time(String part) {
-    return '$part: more time';
+    return '$part：增加時間';
   }
 
   @override
-  String get hands_free_stop_after => 'Stop after';
+  String get hands_free_stop_after => '何時停止';
 
   @override
-  String get hands_free_no_end => 'I stop it';
+  String get hands_free_no_end => '我自己停止';
 
   @override
   String hands_free_all_take(String rounds, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$rounds rounds take about $count minutes',
-      one: '$rounds rounds take about 1 minute',
+      other: '$rounds 次約需 $count 分鐘',
     );
     return '$_temp0';
   }
 
   @override
   String hands_free_one_takes(int count) {
-    return 'One round takes $count seconds';
+    return '每次需 $count 秒';
   }
 
   @override
-  String get hands_free_start => 'Start';
+  String get hands_free_start => '開始';
 
   @override
-  String get hands_free_start_now => 'Start now';
+  String get hands_free_start_now => '立即開始';
 
   @override
-  String get hands_free_ready => 'Get ready';
+  String get hands_free_ready => '準備';
 
   @override
-  String get hands_free_ready_hint => 'Put the phone where you can hear it';
+  String get hands_free_ready_hint => '把手機放在聽得到的地方';
 
   @override
-  String get hands_free_seconds_unit => 'seconds';
+  String get hands_free_seconds_unit => '秒';
 
   @override
   String hands_free_next_part(String part, int count) {
-    return '$part in $count';
+    return '$count 秒後$part';
   }
 
   @override
   String hands_free_next_round(int count) {
-    return 'Next round in $count';
+    return '$count 秒後下一次';
   }
 
   @override
@@ -6094,285 +6087,293 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get hands_free_rounds_unit => 'rounds';
+  String get hands_free_rounds_unit => '次';
 
   @override
-  String get hands_free_rounds_done => 'rounds done';
+  String get hands_free_rounds_done => '次已完成';
 
   @override
-  String get hands_free_paused_hint => 'The round goes on from here';
+  String get hands_free_paused_hint => '會從這裡繼續';
 
   @override
-  String get hands_free_rounds_title => 'Rounds';
+  String get hands_free_rounds_title => '次數';
 
   @override
-  String get hands_free_fewer_rounds => 'One round less';
+  String get hands_free_fewer_rounds => '減少一次';
 
   @override
-  String get hands_free_more_rounds => 'One round more';
+  String get hands_free_more_rounds => '增加一次';
 
   @override
   String hands_free_total(String today, String total, String goal) {
-    return '$today today, $total / $goal in all';
+    return '今天 $today，總計 $total / $goal';
   }
 
   @override
-  String get hands_free_rest => 'Rest for a moment';
+  String get hands_free_rest => '稍作休息';
 
   @override
   String hands_free_again(String count) {
-    return '$count more';
+    return '再做 $count 次';
   }
 
   @override
-  String get hands_free_dedicate => 'Dedicate';
+  String get hands_free_dedicate => '迴向';
 
   @override
-  String get refuge_hands_free_act => 'Prostrate';
+  String get refuge_hands_free_act => '禮拜';
 
   @override
-  String get refuge_hands_free_act_hint => 'Time to bow down and stand up';
+  String get refuge_hands_free_act_hint => '拜下並起身的時間';
 
   @override
-  String get refuge_hands_free_sound_hint =>
-      'A bell starts each round, and a click tells you to prostrate.';
+  String get refuge_hands_free_sound_hint => '每次以鐘聲開始，聽到嗒聲時禮拜。';
 
   @override
-  String get refuge_finish => 'Finish';
+  String get refuge_finish => '完成';
 
   @override
-  String get refuge_add_subtitle =>
-      'For rounds you counted on a mala or away from your phone.';
+  String get refuge_add_subtitle => '用於以念珠或未用手機時計算的次數。';
 
   @override
-  String get refuge_add_question => 'How many?';
+  String get refuge_add_question => '多少？';
 
   @override
   String refuge_new_total(String total, String goal) {
-    return 'New total: $total / $goal';
+    return '新總數：$total / $goal';
   }
 
   @override
   String refuge_add_amount(String count) {
-    return 'Add $count';
+    return '新增 $count';
   }
 
   @override
-  String get refuge_enter_number => 'Enter a number';
+  String get refuge_enter_number => '請輸入數字';
 
   @override
   String refuge_added(String count) {
-    return '$count added';
+    return '已新增 $count';
   }
 
   @override
-  String get refuge_today_label => 'today';
+  String get refuge_today_label => '今天';
 
   @override
   String refuge_to_go(String count) {
-    return '$count to go';
+    return '還剩 $count';
   }
 
   @override
-  String get refuge_complete => 'Complete';
+  String get refuge_complete => '圓滿';
 
   @override
-  String get refuge_keep_counting => 'Keep counting';
+  String get refuge_keep_counting => '繼續計數';
 
   @override
-  String get vajrasattva_title => 'Vajrasattva';
+  String get bodhicitta_title => '發菩提心';
 
   @override
-  String get vajrasattva_so_far => 'How many long mantras so far?';
+  String get bodhicitta_short_title => '菩提心';
 
   @override
-  String get vajrasattva_begin_mantra => 'Begin the mantra';
+  String get bodhicitta_immeasurables => '四無量心';
 
   @override
-  String get vajrasattva_tap_after => 'Tap after each mantra';
+  String get bodhicitta_begin => '開始念誦偈頌';
+
+  @override
+  String get bodhicitta_tap_after => '每念完一遍，點一下';
+
+  @override
+  String bodhicitta_count_one(String count) {
+    return '計一遍偈頌。今天 $count';
+  }
+
+  @override
+  String get bodhicitta_hands_free_sound_hint => '每遍偈頌以鐘聲開始。';
+
+  @override
+  String get vajrasattva_title => '金剛薩埵';
+
+  @override
+  String get vajrasattva_so_far => '到目前為止念了多少遍長咒？';
+
+  @override
+  String get vajrasattva_begin_mantra => '開始持咒';
+
+  @override
+  String get vajrasattva_tap_after => '每念完一遍咒語，點一下';
 
   @override
   String vajrasattva_count_one(String count) {
-    return 'Count one mantra. $count today';
+    return '計一遍咒語。今天 $count';
   }
 
   @override
-  String get vajrasattva_larger_text => 'Larger text';
+  String get vajrasattva_larger_text => '放大文字';
 
   @override
-  String get vajrasattva_add_subtitle =>
-      'For mantras counted on a mala, 108 a round.';
+  String get vajrasattva_add_subtitle => '用於以念珠計算的咒語，每圈 108 遍。';
 
   @override
-  String get vajrasattva_confess => 'Confess';
+  String get vajrasattva_confess => '懺悔';
 
   @override
-  String get vajrasattva_purified => 'Purified';
+  String get vajrasattva_purified => '清淨';
 
   @override
-  String get vajrasattva_recite_short =>
-      'You and all beings become Vajrasattva. Recite a few times:';
+  String get vajrasattva_recite_short => '您與一切眾生皆成為金剛薩埵。念誦數遍：';
 
   @override
-  String get mandala_title => 'Mandala offering';
+  String get mandala_title => '供曼達';
 
   @override
-  String get mandala_short_title => 'Mandala';
+  String get mandala_short_title => '曼達';
 
   @override
-  String get mandala_plate =>
-      'The offering plate from above, with seven numbered heaps';
+  String get mandala_plate => '從上方看的曼達盤，上面有七個編號的供堆';
 
   @override
-  String get mandala_heaps =>
-      '1 Mount Meru, 2 to 5 the four continents, 6 the sun, 7 the moon';
+  String get mandala_heaps => '1 須彌山，2 至 5 四大洲，6 太陽，7 月亮';
 
   @override
-  String get mandala_begin => 'Begin offering';
+  String get mandala_begin => '開始供曼達';
 
   @override
-  String get mandala_tap_after => 'Tap after each offering';
+  String get mandala_tap_after => '每供一次，點一下';
 
   @override
   String mandala_count_one(String count) {
-    return 'Count one offering. $count today';
+    return '計一次供養。今天 $count';
   }
 
   @override
-  String get mandala_add_subtitle =>
-      'For offerings you counted on a mala or away from your phone.';
+  String get mandala_add_subtitle => '用於以念珠或未用手機時計算的供養。';
 
   @override
-  String get mandala_hands_free_intro =>
-      'Each round counts by itself. Both hands stay free for the plate.';
+  String get mandala_hands_free_intro => '每次都會自動計數，雙手可專心於曼達盤。';
 
   @override
-  String get mandala_hands_free_offer => 'Offer';
+  String get mandala_hands_free_offer => '供養';
 
   @override
-  String get mandala_hands_free_offer_hint => 'Recite and place the heaps';
+  String get mandala_hands_free_offer_hint => '念誦並放上供堆';
 
   @override
-  String get mandala_hands_free_clear => 'Clear';
+  String get mandala_hands_free_clear => '清盤';
 
   @override
-  String get mandala_hands_free_clear_hint => 'Wipe the plate clean';
+  String get mandala_hands_free_clear_hint => '把盤面擦乾淨';
 
   @override
-  String get mandala_hands_free_clear_now => 'Clear the plate';
+  String get mandala_hands_free_clear_now => '清空曼達盤';
 
   @override
-  String get mandala_hands_free_sound_hint =>
-      'A bell starts each round, and a click tells you to clear the plate.';
+  String get mandala_hands_free_sound_hint => '每次以鐘聲開始，聽到嗒聲時清空曼達盤。';
 
   @override
-  String get guru_yoga_title => 'Guru yoga';
+  String get guru_yoga_title => '上師瑜伽';
 
   @override
-  String get guru_yoga_so_far => 'How many mantras so far?';
+  String get guru_yoga_so_far => '到目前為止念了多少遍咒語？';
 
   @override
-  String get guru_yoga_see => 'See';
+  String get guru_yoga_see => '觀想';
 
   @override
-  String get guru_yoga_see_hint => 'The master sits above your head.';
+  String get guru_yoga_see_hint => '上師安坐於您的頭頂上方。';
 
   @override
-  String get guru_yoga_invite => 'Invite';
+  String get guru_yoga_invite => '迎請';
 
   @override
-  String get guru_yoga_invite_hint => 'Recite the seven lines 3 or 7 times.';
+  String get guru_yoga_invite_hint => '念誦七句祈請文 3 或 7 遍。';
 
   @override
-  String get guru_yoga_offer => 'Offer';
+  String get guru_yoga_offer => '供養';
 
   @override
-  String get guru_yoga_offer_hint => 'The seven branches.';
+  String get guru_yoga_offer_hint => '七支供養。';
 
   @override
-  String get guru_yoga_pray => 'Pray';
+  String get guru_yoga_pray => '祈請';
 
   @override
-  String get guru_yoga_pray_hint => 'Let light and nectar flow into you.';
+  String get guru_yoga_pray_hint => '讓光明與甘露流入您身中。';
 
   @override
-  String get guru_yoga_receive => 'Receive';
+  String get guru_yoga_receive => '領受';
 
   @override
-  String get guru_yoga_receive_hint =>
-      'Three lights come from the master to you.';
+  String get guru_yoga_receive_hint => '三道光從上師照向您。';
 
   @override
-  String get guru_yoga_forehead => 'Forehead';
+  String get guru_yoga_forehead => '額間';
 
   @override
-  String get guru_yoga_throat => 'Throat';
+  String get guru_yoga_throat => '喉間';
 
   @override
-  String get guru_yoga_heart => 'Heart';
+  String get guru_yoga_heart => '心間';
 
   @override
-  String get guru_yoga_picture =>
-      'The master with his consort, from the painting';
+  String get guru_yoga_picture => '唐卡中的上師與佛母';
 
   @override
-  String get guru_yoga_next => 'Next';
+  String get guru_yoga_next => '下一步';
 
   @override
-  String get guru_yoga_to_mantra => 'Go to the mantra';
+  String get guru_yoga_to_mantra => '前往持咒';
 
   @override
-  String get guru_yoga_recite_mantra => 'Recite the mantra';
+  String get guru_yoga_recite_mantra => '持誦咒語';
 
   @override
-  String get guru_yoga_one_mantra => '1 mantra';
+  String get guru_yoga_one_mantra => '1 遍咒語';
 
   @override
-  String get guru_yoga_tap_counts => 'One tap counts';
+  String get guru_yoga_tap_counts => '每點一下計';
 
   @override
-  String get guru_yoga_tap_after_mala => 'Tap after each mala';
+  String get guru_yoga_tap_after_mala => '每念完一圈念珠，點一下';
 
   @override
-  String get guru_yoga_mantras => 'Mantras';
+  String get guru_yoga_mantras => '咒語遍數';
 
   @override
-  String get guru_yoga_fewer_mantras => 'One mantra less';
+  String get guru_yoga_fewer_mantras => '減少一遍';
 
   @override
-  String get guru_yoga_more_mantras => 'One mantra more';
+  String get guru_yoga_more_mantras => '增加一遍';
 
   @override
-  String get guru_yoga_mantras_done => 'mantras done';
+  String get guru_yoga_mantras_done => '遍咒語已完成';
 
   @override
-  String get guru_yoga_add_subtitle =>
-      'For mantras you counted on a mala or away from your phone.';
+  String get guru_yoga_add_subtitle => '用於以念珠或未用手機時計算的咒語。';
 
   @override
-  String get guru_yoga_hands_free_intro =>
-      'Recite along with a steady beat. Each mantra counts by itself.';
+  String get guru_yoga_hands_free_intro => '跟著穩定的節拍持誦，每遍咒語都會自動計數。';
 
   @override
-  String get guru_yoga_hands_free_pace => 'Pace';
+  String get guru_yoga_hands_free_pace => '速度';
 
   @override
-  String get guru_yoga_hands_free_pace_hint => 'Time for one mantra';
+  String get guru_yoga_hands_free_pace_hint => '每遍咒語的時間';
 
   @override
-  String get guru_yoga_hands_free_sound_hint =>
-      'A click starts each mantra, and a bell each mala.';
+  String get guru_yoga_hands_free_sound_hint => '每遍咒語以嗒聲開始，每圈念珠以鐘聲開始。';
 
   @override
-  String get guru_yoga_paused_hint => 'The mala goes on from here';
+  String get guru_yoga_paused_hint => '這圈念珠會從這裡繼續';
 
   @override
   String guru_yoga_malas(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count malas',
-      one: '1 mala',
+      other: '$count 圈念珠',
     );
     return '$_temp0';
   }
@@ -6382,25 +6383,24 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count more malas',
-      one: '1 more mala',
+      other: '再念 $count 圈',
     );
     return '$_temp0';
   }
 
   @override
   String guru_yoga_mala(int number) {
-    return 'Mala $number';
+    return '第 $number 圈';
   }
 
   @override
   String guru_yoga_mala_of(int number, int count) {
-    return 'Mala $number / $count';
+    return '第 $number / $count 圈';
   }
 
   @override
   String guru_yoga_count(String amount, String count) {
-    return 'Count $amount. $count today';
+    return '計 $amount。今天 $count';
   }
 
   @override
@@ -6408,38 +6408,76 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'About $count minutes for $malas',
-      one: 'About 1 minute for $malas',
+      other: '$malas約需 $count 分鐘',
     );
     return '$_temp0';
   }
 
   @override
-  String get guru_yoga_hands_free_voice_hint =>
-      'The voice repeats the mantra, and a bell starts each mala.';
+  String get guru_yoga_hands_free_voice_hint => '人聲會重複念誦咒語，每圈念珠以鐘聲開始。';
 
   @override
-  String get practice_voice_on => 'Turn the chanting on';
+  String get practice_voice_on => '開啟念誦聲';
 
   @override
-  String get practice_voice_off => 'Turn the chanting off';
+  String get practice_voice_off => '關閉念誦聲';
 
   @override
-  String get practice_voice_speed => 'Speed';
+  String get practice_voice_speed => '速度';
 
   @override
-  String get practice_voice_speed_hint => 'How fast the voice recites';
+  String get practice_voice_speed_hint => '人聲念誦的快慢';
 
   @override
-  String get practice_voice_slower => 'Slower';
+  String get practice_voice_slower => '慢一點';
 
   @override
-  String get practice_voice_faster => 'Faster';
+  String get practice_voice_faster => '快一點';
 
   @override
   String practice_voice_speed_value(String speed) {
     return '$speed×';
   }
+
+  @override
+  String practice_path_number(String number, String count) {
+    return '修持 $number / $count';
+  }
+
+  @override
+  String get practice_path_ready => '可以開始了';
+
+  @override
+  String practice_path_opens_after(String practice) {
+    return '完成「$practice」後開啟';
+  }
+
+  @override
+  String practice_path_completed(String count) {
+    return '已完成 $count';
+  }
+
+  @override
+  String get practice_path_step_reached => '您已到達這一步';
+
+  @override
+  String practice_path_reached(String count) {
+    return '您已達到 $count';
+  }
+
+  @override
+  String get practice_path_more => '新增或編輯';
+
+  @override
+  String practice_path_locked_message(String practice) {
+    return '這項修持排在「$practice」之後。如果您的老師已經傳授給您，現在就可以開啟。';
+  }
+
+  @override
+  String get practice_path_open_now => '現在開啟';
+
+  @override
+  String get practice_path_not_yet => '先不要';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -12138,4 +12176,656 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get home_widget_open_app => '打开 WeBuddhist';
+
+  @override
+  String get four_thoughts_reflect => '思维此义';
+
+  @override
+  String get four_thoughts_show_image => '显示唐卡';
+
+  @override
+  String get four_thoughts_show_verse => '显示偈颂';
+
+  @override
+  String get four_thoughts_image_label => '唐卡';
+
+  @override
+  String get four_thoughts_practice_title => '今日思维 🙏';
+
+  @override
+  String get four_thoughts_practice_partway_title => '有空时再继续';
+
+  @override
+  String four_thoughts_practice_partway_subtitle(int done) {
+    return '已完成 4 个思维中的 $done 个，进度保留至午夜。';
+  }
+
+  @override
+  String four_thoughts_practice_partway_again(int done) {
+    return '已完成 4 个思维中的 $done 个，愿意的话可以继续。';
+  }
+
+  @override
+  String get four_thoughts_practice_continue => '继续';
+
+  @override
+  String get four_thoughts_practice_done_title => '您今天已修持';
+
+  @override
+  String get four_thoughts_practice_done_subtitle => '您已思维全部四个主题。';
+
+  @override
+  String get four_thoughts_practice_again => '再次思维';
+
+  @override
+  String get four_thoughts_time_begin => '开始';
+
+  @override
+  String get four_thoughts_leave => '离开';
+
+  @override
+  String four_thoughts_position(int number) {
+    return '四个思维之 $number';
+  }
+
+  @override
+  String get four_thoughts_paused => '已暂停';
+
+  @override
+  String get four_thoughts_stay => '想停留多久都可以。';
+
+  @override
+  String get four_thoughts_pause => '暂停';
+
+  @override
+  String get four_thoughts_resume => '继续';
+
+  @override
+  String get four_thoughts_skip => '跳过';
+
+  @override
+  String get four_thoughts_next => '下一个思维';
+
+  @override
+  String get four_thoughts_dedicate => '回向修持功德';
+
+  @override
+  String four_thoughts_days_in_a_row(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '天连续修持',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get four_thoughts_sign_in_to_keep => '登录以保存您的修持天数';
+
+  @override
+  String get refuge_title => '皈依大礼拜';
+
+  @override
+  String get refuge_short_title => '皈依';
+
+  @override
+  String get refuge_not_started => '尚未开始';
+
+  @override
+  String refuge_total(String total, String goal) {
+    return '$total / $goal';
+  }
+
+  @override
+  String refuge_today(String count) {
+    return '今天 $count';
+  }
+
+  @override
+  String get refuge_none_today => '今天还没有';
+
+  @override
+  String get refuge_add_by_hand => '手动添加';
+
+  @override
+  String get refuge_edit_title => '编辑计数';
+
+  @override
+  String get refuge_edit_today => '今天';
+
+  @override
+  String get refuge_edit_today_hint => '总数会随之更改。';
+
+  @override
+  String get refuge_edit_total => '目前总数';
+
+  @override
+  String get refuge_so_far => '到目前为止您完成了多少？';
+
+  @override
+  String get refuge_so_far_hint => '如果现在才开始，请保留 0。';
+
+  @override
+  String get refuge_goal => '您总共要完成多少？';
+
+  @override
+  String get refuge_goal_hint => '请填写您的老师所给的数目。';
+
+  @override
+  String get refuge_kept_on_phone => '您的计数只保存在这部手机上。';
+
+  @override
+  String get refuge_start => '开始计数';
+
+  @override
+  String refuge_count_line(String total, String goal) {
+    return '今天，总计 $total / $goal';
+  }
+
+  @override
+  String get refuge_tap_after_round => '每做完一次，点一下';
+
+  @override
+  String get refuge_tap_anywhere => '点任何地方即可计数';
+
+  @override
+  String refuge_malas_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已完成 $count 圈念珠',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String refuge_count_one(String count) {
+    return '计一次。今天 $count';
+  }
+
+  @override
+  String get refuge_bell_at_mala => '满 108 响钟';
+
+  @override
+  String get hands_free => '免提模式';
+
+  @override
+  String get hands_free_intro => '每次都会自动计数，不需要碰手机。';
+
+  @override
+  String get hands_free_sound => '您会听到的声音';
+
+  @override
+  String get hands_free_chanting => '念诵声';
+
+  @override
+  String get hands_free_bell => '只有钟声';
+
+  @override
+  String get hands_free_chanting_soon => '录音准备好后会加入念诵声。';
+
+  @override
+  String get hands_free_recite => '念诵';
+
+  @override
+  String get hands_free_recite_hint => '念诵祈请文的时间';
+
+  @override
+  String hands_free_seconds(int count) {
+    return '$count 秒';
+  }
+
+  @override
+  String hands_free_less_time(String part) {
+    return '$part：减少时间';
+  }
+
+  @override
+  String hands_free_more_time(String part) {
+    return '$part：增加时间';
+  }
+
+  @override
+  String get hands_free_stop_after => '何时停止';
+
+  @override
+  String get hands_free_no_end => '我自己停止';
+
+  @override
+  String hands_free_all_take(String rounds, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$rounds 次约需 $count 分钟',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hands_free_one_takes(int count) {
+    return '每次需 $count 秒';
+  }
+
+  @override
+  String get hands_free_start => '开始';
+
+  @override
+  String get hands_free_start_now => '立即开始';
+
+  @override
+  String get hands_free_ready => '准备';
+
+  @override
+  String get hands_free_ready_hint => '把手机放在听得到的地方';
+
+  @override
+  String get hands_free_seconds_unit => '秒';
+
+  @override
+  String hands_free_next_part(String part, int count) {
+    return '$count 秒后$part';
+  }
+
+  @override
+  String hands_free_next_round(int count) {
+    return '$count 秒后下一次';
+  }
+
+  @override
+  String hands_free_of(String count) {
+    return '/ $count';
+  }
+
+  @override
+  String get hands_free_rounds_unit => '次';
+
+  @override
+  String get hands_free_rounds_done => '次已完成';
+
+  @override
+  String get hands_free_paused_hint => '会从这里继续';
+
+  @override
+  String get hands_free_rounds_title => '次数';
+
+  @override
+  String get hands_free_fewer_rounds => '减少一次';
+
+  @override
+  String get hands_free_more_rounds => '增加一次';
+
+  @override
+  String hands_free_total(String today, String total, String goal) {
+    return '今天 $today，总计 $total / $goal';
+  }
+
+  @override
+  String get hands_free_rest => '稍作休息';
+
+  @override
+  String hands_free_again(String count) {
+    return '再做 $count 次';
+  }
+
+  @override
+  String get hands_free_dedicate => '回向';
+
+  @override
+  String get refuge_hands_free_act => '礼拜';
+
+  @override
+  String get refuge_hands_free_act_hint => '拜下并起身的时间';
+
+  @override
+  String get refuge_hands_free_sound_hint => '每次以钟声开始，听到嗒声时礼拜。';
+
+  @override
+  String get refuge_finish => '完成';
+
+  @override
+  String get refuge_add_subtitle => '用于以念珠或未用手机时计算的次数。';
+
+  @override
+  String get refuge_add_question => '多少？';
+
+  @override
+  String refuge_new_total(String total, String goal) {
+    return '新总数：$total / $goal';
+  }
+
+  @override
+  String refuge_add_amount(String count) {
+    return '添加 $count';
+  }
+
+  @override
+  String get refuge_enter_number => '请输入数字';
+
+  @override
+  String refuge_added(String count) {
+    return '已添加 $count';
+  }
+
+  @override
+  String get refuge_today_label => '今天';
+
+  @override
+  String refuge_to_go(String count) {
+    return '还剩 $count';
+  }
+
+  @override
+  String get refuge_complete => '圆满';
+
+  @override
+  String get refuge_keep_counting => '继续计数';
+
+  @override
+  String get bodhicitta_title => '发菩提心';
+
+  @override
+  String get bodhicitta_short_title => '菩提心';
+
+  @override
+  String get bodhicitta_immeasurables => '四无量心';
+
+  @override
+  String get bodhicitta_begin => '开始念诵偈颂';
+
+  @override
+  String get bodhicitta_tap_after => '每念完一遍，点一下';
+
+  @override
+  String bodhicitta_count_one(String count) {
+    return '计一遍偈颂。今天 $count';
+  }
+
+  @override
+  String get bodhicitta_hands_free_sound_hint => '每遍偈颂以钟声开始。';
+
+  @override
+  String get vajrasattva_title => '金刚萨埵';
+
+  @override
+  String get vajrasattva_so_far => '到目前为止念了多少遍长咒？';
+
+  @override
+  String get vajrasattva_begin_mantra => '开始持咒';
+
+  @override
+  String get vajrasattva_tap_after => '每念完一遍咒语，点一下';
+
+  @override
+  String vajrasattva_count_one(String count) {
+    return '计一遍咒语。今天 $count';
+  }
+
+  @override
+  String get vajrasattva_larger_text => '放大文字';
+
+  @override
+  String get vajrasattva_add_subtitle => '用于以念珠计算的咒语，每圈 108 遍。';
+
+  @override
+  String get vajrasattva_confess => '忏悔';
+
+  @override
+  String get vajrasattva_purified => '清净';
+
+  @override
+  String get vajrasattva_recite_short => '您与一切众生皆成为金刚萨埵。念诵数遍：';
+
+  @override
+  String get mandala_title => '供曼扎';
+
+  @override
+  String get mandala_short_title => '曼扎';
+
+  @override
+  String get mandala_plate => '从上方看的曼扎盘，上面有七个编号的供堆';
+
+  @override
+  String get mandala_heaps => '1 须弥山，2 至 5 四大洲，6 太阳，7 月亮';
+
+  @override
+  String get mandala_begin => '开始供曼扎';
+
+  @override
+  String get mandala_tap_after => '每供一次，点一下';
+
+  @override
+  String mandala_count_one(String count) {
+    return '计一次供养。今天 $count';
+  }
+
+  @override
+  String get mandala_add_subtitle => '用于以念珠或未用手机时计算的供养。';
+
+  @override
+  String get mandala_hands_free_intro => '每次都会自动计数，双手可专心于曼扎盘。';
+
+  @override
+  String get mandala_hands_free_offer => '供养';
+
+  @override
+  String get mandala_hands_free_offer_hint => '念诵并放上供堆';
+
+  @override
+  String get mandala_hands_free_clear => '清盘';
+
+  @override
+  String get mandala_hands_free_clear_hint => '把盘面擦干净';
+
+  @override
+  String get mandala_hands_free_clear_now => '清空曼扎盘';
+
+  @override
+  String get mandala_hands_free_sound_hint => '每次以钟声开始，听到嗒声时清空曼扎盘。';
+
+  @override
+  String get guru_yoga_title => '上师瑜伽';
+
+  @override
+  String get guru_yoga_so_far => '到目前为止念了多少遍咒语？';
+
+  @override
+  String get guru_yoga_see => '观想';
+
+  @override
+  String get guru_yoga_see_hint => '上师安坐于您的头顶上方。';
+
+  @override
+  String get guru_yoga_invite => '迎请';
+
+  @override
+  String get guru_yoga_invite_hint => '念诵七句祈请文 3 或 7 遍。';
+
+  @override
+  String get guru_yoga_offer => '供养';
+
+  @override
+  String get guru_yoga_offer_hint => '七支供养。';
+
+  @override
+  String get guru_yoga_pray => '祈请';
+
+  @override
+  String get guru_yoga_pray_hint => '让光明与甘露流入您身中。';
+
+  @override
+  String get guru_yoga_receive => '领受';
+
+  @override
+  String get guru_yoga_receive_hint => '三道光从上师照向您。';
+
+  @override
+  String get guru_yoga_forehead => '额间';
+
+  @override
+  String get guru_yoga_throat => '喉间';
+
+  @override
+  String get guru_yoga_heart => '心间';
+
+  @override
+  String get guru_yoga_picture => '唐卡中的上师与佛母';
+
+  @override
+  String get guru_yoga_next => '下一步';
+
+  @override
+  String get guru_yoga_to_mantra => '前往持咒';
+
+  @override
+  String get guru_yoga_recite_mantra => '持诵咒语';
+
+  @override
+  String get guru_yoga_one_mantra => '1 遍咒语';
+
+  @override
+  String get guru_yoga_tap_counts => '每点一下计';
+
+  @override
+  String get guru_yoga_tap_after_mala => '每念完一圈念珠，点一下';
+
+  @override
+  String get guru_yoga_mantras => '咒语遍数';
+
+  @override
+  String get guru_yoga_fewer_mantras => '减少一遍';
+
+  @override
+  String get guru_yoga_more_mantras => '增加一遍';
+
+  @override
+  String get guru_yoga_mantras_done => '遍咒语已完成';
+
+  @override
+  String get guru_yoga_add_subtitle => '用于以念珠或未用手机时计算的咒语。';
+
+  @override
+  String get guru_yoga_hands_free_intro => '跟着稳定的节拍持诵，每遍咒语都会自动计数。';
+
+  @override
+  String get guru_yoga_hands_free_pace => '速度';
+
+  @override
+  String get guru_yoga_hands_free_pace_hint => '每遍咒语的时间';
+
+  @override
+  String get guru_yoga_hands_free_sound_hint => '每遍咒语以嗒声开始，每圈念珠以钟声开始。';
+
+  @override
+  String get guru_yoga_paused_hint => '这圈念珠会从这里继续';
+
+  @override
+  String guru_yoga_malas(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 圈念珠',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String guru_yoga_more_malas(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '再念 $count 圈',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String guru_yoga_mala(int number) {
+    return '第 $number 圈';
+  }
+
+  @override
+  String guru_yoga_mala_of(int number, int count) {
+    return '第 $number / $count 圈';
+  }
+
+  @override
+  String guru_yoga_count(String amount, String count) {
+    return '计 $amount。今天 $count';
+  }
+
+  @override
+  String guru_yoga_hands_free_takes(int count, String malas) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$malas约需 $count 分钟',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guru_yoga_hands_free_voice_hint => '人声会重复念诵咒语，每圈念珠以钟声开始。';
+
+  @override
+  String get practice_voice_on => '开启念诵声';
+
+  @override
+  String get practice_voice_off => '关闭念诵声';
+
+  @override
+  String get practice_voice_speed => '速度';
+
+  @override
+  String get practice_voice_speed_hint => '人声念诵的快慢';
+
+  @override
+  String get practice_voice_slower => '慢一点';
+
+  @override
+  String get practice_voice_faster => '快一点';
+
+  @override
+  String practice_voice_speed_value(String speed) {
+    return '$speed×';
+  }
+
+  @override
+  String practice_path_number(String number, String count) {
+    return '修持 $number / $count';
+  }
+
+  @override
+  String get practice_path_ready => '可以开始了';
+
+  @override
+  String practice_path_opens_after(String practice) {
+    return '完成「$practice」后开启';
+  }
+
+  @override
+  String practice_path_completed(String count) {
+    return '已完成 $count';
+  }
+
+  @override
+  String get practice_path_step_reached => '您已到达这一步';
+
+  @override
+  String practice_path_reached(String count) {
+    return '您已达到 $count';
+  }
+
+  @override
+  String get practice_path_more => '添加或编辑';
+
+  @override
+  String practice_path_locked_message(String practice) {
+    return '这项修持排在「$practice」之后。如果您的老师已经传授给您，现在就可以开启。';
+  }
+
+  @override
+  String get practice_path_open_now => '现在开启';
+
+  @override
+  String get practice_path_not_yet => '先不要';
 }

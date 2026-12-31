@@ -91,7 +91,7 @@ Top level (root navigator):
 | `/help-contact` | help-contact | `HelpContactScreen` (extra: `HelpTopic?`, Clarity-masked) |
 | `/groups/:groupId/chat` | group-chat | `GroupChatScreen` (`?messageId=`) |
 | `/mala` | mala | `MalaScreen` (extra map: `presetId`, `groupAccumulatorId`, `groupAccumulatorEnded`) |
-| `/practice` | practice | `PracticeExploreScreen` |
+| `/practice` | practice | `PracticeExploreScreen`, or `PracticePathScreen` when `BRAND_FEATURE_PRACTICE_PATH` is on |
 | `/practice/my-practices` | my-practices | `PracticeScreen(showAppBar: true)` |
 | `/practice/edit-routine` | edit-routine | `EditRoutineScreen` (extra map: `initialPlan`, `initialRecitation`, `initialSeries`, `initialMantra`, `enrollSeriesId`, `initialTimer`, `initialGroupCollection`, `initialMyCollection`, `initialGroupAccumulator`) |
 | `/practice/edit-routine/select-plan` | select-plan | `SelectPlanScreen` |
@@ -124,6 +124,7 @@ above the shell:
 | `/home/events/:eventId` | home-group-event | `GroupEventDetailScreen` (`?prayers=1`, extra `HomeLiveEventEntry?`) — root |
 | `/home/four-thoughts` | home-four-thoughts | `FourThoughtsScreen`; opens Home when `BRAND_FEATURE_FOUR_THOUGHTS` is off — root |
 | `/home/refuge` | home-refuge | `RefugeScreen`; `?add=1` opens adding by hand, `?edit=1` correcting the count; opens Home when `BRAND_FEATURE_REFUGE` is off — root |
+| `/home/bodhicitta` | home-bodhicitta | `BodhicittaScreen`; `?add=1` opens adding by hand, `?edit=1` correcting the count; opens Home when `BRAND_FEATURE_BODHICITTA` is off — root |
 | `/home/vajrasattva` | home-vajrasattva | `VajrasattvaScreen`; `?add=1` opens adding by hand, `?edit=1` correcting the count; opens Home when `BRAND_FEATURE_VAJRASATTVA` is off — root |
 | `/home/mandala` | home-mandala | `MandalaScreen`; `?add=1` opens adding by hand, `?edit=1` correcting the count; opens Home when `BRAND_FEATURE_MANDALA` is off — root |
 | `/home/guru-yoga` | home-guru-yoga | `GuruYogaScreen`; `?add=1` opens adding by hand, `?edit=1` correcting the count; opens Home when `BRAND_FEATURE_GURU_YOGA` is off — root |

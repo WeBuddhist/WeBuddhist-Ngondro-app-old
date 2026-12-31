@@ -277,6 +277,9 @@ class StorageKeys {
   /// will be in all.
   static const String refugeCount = 'refuge_count';
 
+  /// The same for the verses of bodhicitta.
+  static const String bodhicittaCount = 'bodhicitta_count';
+
   /// The same for the long mantras of Vajrasattva.
   static const String vajrasattvaCount = 'vajrasattva_count';
 
@@ -289,6 +292,9 @@ class StorageKeys {
   /// JSON of how rounds of refuge count by themselves: the time for each part,
   /// and when to stop.
   static const String refugeHandsFree = 'hands_free';
+
+  /// The same for the verses of bodhicitta.
+  static const String bodhicittaHandsFree = 'bodhicitta_hands_free';
 
   /// The same for the mandala offerings.
   static const String mandalaHandsFree = 'mandala_hands_free';
@@ -306,6 +312,9 @@ class StorageKeys {
   /// The counted practice whose card is open on Home, by the name of its
   /// [BrandFeature].
   static const String homeOpenPractice = 'home_open_practice';
+
+  /// The practices of the path people opened early.
+  static const String practicePathOpened = 'practice_path_opened';
 
   /// Space the Connect tab last showed, by group id.
   static const String connectLastSpaceId = 'connect_last_space_id';

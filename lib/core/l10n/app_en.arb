@@ -4093,6 +4093,39 @@
   "@refuge_keep_counting": {
     "description": "Refuge counter: button at the end that goes back to counting"
   },
+  "bodhicitta_title": "Cultivating bodhicitta",
+  "@bodhicitta_title": {
+    "description": "Bodhicitta practice: name of the practice, on the path, on Home and where it is first set up"
+  },
+  "bodhicitta_short_title": "Bodhicitta",
+  "@bodhicitta_short_title": {
+    "description": "Bodhicitta practice: short name, title of the page where verses are counted"
+  },
+  "bodhicitta_immeasurables": "The four immeasurables",
+  "@bodhicitta_immeasurables": {
+    "description": "Bodhicitta practice: title of the page before counting, with the prayer of the four immeasurables"
+  },
+  "bodhicitta_begin": "Begin the verse",
+  "@bodhicitta_begin": {
+    "description": "Bodhicitta practice: button from the four immeasurables to counting the verse"
+  },
+  "bodhicitta_tap_after": "Tap after each verse",
+  "@bodhicitta_tap_after": {
+    "description": "Bodhicitta practice: on the large place to tap, which counts one verse"
+  },
+  "bodhicitta_count_one": "Count one verse. {count} today",
+  "@bodhicitta_count_one": {
+    "description": "Bodhicitta practice: read out by screen readers for the place to tap",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "bodhicitta_hands_free_sound_hint": "A bell starts each verse.",
+  "@bodhicitta_hands_free_sound_hint": {
+    "description": "Bodhicitta practice, hands-free: what the bell means"
+  },
   "vajrasattva_title": "Vajrasattva",
   "@vajrasattva_title": {
     "description": "Vajrasattva practice: name of the practice, on Home and on its pages"
@@ -4430,5 +4463,73 @@
         "type": "String"
       }
     }
+  },
+  "practice_path_number": "Practice {number} / {count}",
+  "@practice_path_number": {
+    "description": "Practice tab, the path of counted practices: which practice it is on the path, e.g. Practice 1 / 4",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "practice_path_ready": "Ready to start",
+  "@practice_path_ready": {
+    "description": "Practice tab, the path of counted practices: on a practice that is open and not begun"
+  },
+  "practice_path_opens_after": "Opens after {practice}",
+  "@practice_path_opens_after": {
+    "description": "Practice tab, the path of counted practices: on a practice that is still closed; the name of the one before it, e.g. Refuge and prostrations",
+    "placeholders": {
+      "practice": {
+        "type": "String"
+      }
+    }
+  },
+  "practice_path_completed": "{count} completed",
+  "@practice_path_completed": {
+    "description": "Practice tab, the path of counted practices: a practice whose goal is reached, e.g. 100,000 completed",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "practice_path_step_reached": "You reached this step",
+  "@practice_path_step_reached": {
+    "description": "Practice tab, the path of counted practices: below the number of a step that is done"
+  },
+  "practice_path_reached": "You reached {count}",
+  "@practice_path_reached": {
+    "description": "Practice tab, the path of counted practices: on the page with the dedication, on the day a step is reached, e.g. You reached 50,000",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "practice_path_more": "Add or edit",
+  "@practice_path_more": {
+    "description": "Practice tab, the path of counted practices: name of the plus button beside a practice, for screen readers; it opens a menu with Add manually and Edit"
+  },
+  "practice_path_locked_message": "It comes after {practice}. If your teacher has already given it to you, you can open it now.",
+  "@practice_path_locked_message": {
+    "description": "Practice tab, the path of counted practices: after a tap on a practice that is still closed; the name of the one before it",
+    "placeholders": {
+      "practice": {
+        "type": "String"
+      }
+    }
+  },
+  "practice_path_open_now": "Open it now",
+  "@practice_path_open_now": {
+    "description": "Practice tab, the path of counted practices: button that opens a closed practice early"
+  },
+  "practice_path_not_yet": "Not yet",
+  "@practice_path_not_yet": {
+    "description": "Practice tab, the path of counted practices: button that leaves a closed practice closed"
   }
 }

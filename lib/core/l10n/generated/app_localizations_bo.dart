@@ -6166,101 +6166,100 @@ class AppLocalizationsBo extends AppLocalizations {
   String get home_widget_open_app => 'WeBuddhist ཁ་ཕྱེ།';
 
   @override
-  String get four_thoughts_reflect => 'Reflect on this';
+  String get four_thoughts_reflect => 'འདི་ལ་བསམ་བློ་ཐོངས།';
 
   @override
-  String get four_thoughts_show_image => 'Show thangka';
+  String get four_thoughts_show_image => 'ཐང་ཀ་སྟོན།';
 
   @override
-  String get four_thoughts_show_verse => 'Show verse';
+  String get four_thoughts_show_verse => 'ཚིགས་བཅད་སྟོན།';
 
   @override
-  String get four_thoughts_image_label => 'Thangka painting';
+  String get four_thoughts_image_label => 'ཐང་ཀ';
 
   @override
-  String get four_thoughts_practice_title => 'Reflect today 🙏';
+  String get four_thoughts_practice_title => 'དེ་རིང་བསམ་བློ་ཐོངས། 🙏';
 
   @override
-  String get four_thoughts_practice_partway_title => 'Carry on when you can';
+  String get four_thoughts_practice_partway_title => 'ཁོམ་སྐབས་མུ་མཐུད།';
 
   @override
   String four_thoughts_practice_partway_subtitle(int done) {
-    return '$done of 4 thoughts done. They are kept until midnight.';
+    return 'བློ་ལྡོག་བཞི་ལས་ $done ཚར་སོང་། མཚན་གུང་བར་ཉར་ཚགས་བྱེད།';
   }
 
   @override
   String four_thoughts_practice_partway_again(int done) {
-    return '$done of 4 thoughts done, if you wish to carry on.';
+    return 'བློ་ལྡོག་བཞི་ལས་ $done ཚར་སོང་། འདོད་ན་མུ་མཐུད།';
   }
 
   @override
-  String get four_thoughts_practice_continue => 'Continue';
+  String get four_thoughts_practice_continue => 'མུ་མཐུད།';
 
   @override
-  String get four_thoughts_practice_done_title => 'You practised today';
+  String get four_thoughts_practice_done_title => 'དེ་རིང་ཉམས་ལེན་བྱས་སོང་།';
 
   @override
   String get four_thoughts_practice_done_subtitle =>
-      'You reflected on all four thoughts.';
+      'བློ་ལྡོག་རྣམ་བཞི་ཚང་མར་བསམ་བློ་བཏང་སོང་།';
 
   @override
-  String get four_thoughts_practice_again => 'Reflect again';
+  String get four_thoughts_practice_again => 'ཡང་བསྐྱར་བསམ་བློ་ཐོངས།';
 
   @override
-  String get four_thoughts_time_begin => 'Begin';
+  String get four_thoughts_time_begin => 'འགོ་འཛུགས།';
 
   @override
-  String get four_thoughts_leave => 'Leave';
+  String get four_thoughts_leave => 'ཕྱིར་ཐོན།';
 
   @override
   String four_thoughts_position(int number) {
-    return 'Thought $number of 4';
+    return 'བློ་ལྡོག་བཞི་ལས་ $number པ།';
   }
 
   @override
-  String get four_thoughts_paused => 'Paused';
+  String get four_thoughts_paused => 'མཚམས་བཞག་ཟིན།';
 
   @override
-  String get four_thoughts_stay => 'Stay as long as you like.';
+  String get four_thoughts_stay => 'ཇི་ཙམ་འདོད་ཀྱང་འདིར་བསྡད་ཆོག';
 
   @override
-  String get four_thoughts_pause => 'Pause';
+  String get four_thoughts_pause => 'མཚམས་འཇོག';
 
   @override
-  String get four_thoughts_resume => 'Resume';
+  String get four_thoughts_resume => 'མུ་མཐུད།';
 
   @override
-  String get four_thoughts_skip => 'Skip';
+  String get four_thoughts_skip => 'མཆོང་།';
 
   @override
-  String get four_thoughts_next => 'Next thought';
+  String get four_thoughts_next => 'བློ་ལྡོག་རྗེས་མ།';
 
   @override
-  String get four_thoughts_dedicate => 'Dedicate your practice';
+  String get four_thoughts_dedicate => 'དགེ་བ་བསྔོ།';
 
   @override
   String four_thoughts_days_in_a_row(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'days in a row',
-      one: 'day in a row',
+      other: 'ཉིན་རྒྱུན་མཐུད།',
     );
     return '$_temp0';
   }
 
   @override
   String get four_thoughts_sign_in_to_keep =>
-      'Sign in to keep your practice days';
+      'ཉམས་ལེན་གྱི་ཉིན་གྲངས་ཉར་ཚགས་བྱེད་པར་ནང་འཛུལ་བྱོས།';
 
   @override
-  String get refuge_title => 'Refuge and prostrations';
+  String get refuge_title => 'སྐྱབས་འགྲོ་དང་ཕྱག་འཚལ།';
 
   @override
-  String get refuge_short_title => 'Refuge';
+  String get refuge_short_title => 'སྐྱབས་འགྲོ།';
 
   @override
-  String get refuge_not_started => 'Not started yet';
+  String get refuge_not_started => 'ད་དུང་འགོ་བཙུགས་མེད།';
 
   @override
   String refuge_total(String total, String goal) {
@@ -6269,161 +6268,159 @@ class AppLocalizationsBo extends AppLocalizations {
 
   @override
   String refuge_today(String count) {
-    return '$count today';
+    return 'དེ་རིང་ $count';
   }
 
   @override
-  String get refuge_none_today => 'None yet today';
+  String get refuge_none_today => 'དེ་རིང་ད་དུང་མེད།';
 
   @override
-  String get refuge_add_by_hand => 'Add manually';
+  String get refuge_add_by_hand => 'ལག་པས་སྣོན།';
 
   @override
-  String get refuge_edit_title => 'Edit count';
+  String get refuge_edit_title => 'གྲངས་ཀ་བཟོ་བཅོས།';
 
   @override
-  String get refuge_edit_today => 'Today';
+  String get refuge_edit_today => 'དེ་རིང་།';
 
   @override
-  String get refuge_edit_today_hint => 'The total changes with it.';
+  String get refuge_edit_today_hint => 'ཁྱོན་བསྡོམས་ཀྱང་དེ་དང་བསྟུན་ནས་འགྱུར།';
 
   @override
-  String get refuge_edit_total => 'Total so far';
+  String get refuge_edit_total => 'ད་བར་གྱི་ཁྱོན་བསྡོམས།';
 
   @override
-  String get refuge_so_far => 'How many have you done so far?';
+  String get refuge_so_far => 'ད་བར་ག་ཚོད་བསགས་ཡོད།';
 
   @override
-  String get refuge_so_far_hint => 'Leave it at 0 if you are starting now.';
+  String get refuge_so_far_hint => 'ད་ལྟ་འགོ་འཛུགས་བཞིན་ཡོད་ན་ 0 རང་འཇོག་རོགས།';
 
   @override
-  String get refuge_goal => 'How many will you do in all?';
+  String get refuge_goal => 'ཁྱོན་བསྡོམས་ག་ཚོད་གསོག་རྒྱུ་ཡིན།';
 
   @override
-  String get refuge_goal_hint => 'Use the number your teacher gave you.';
+  String get refuge_goal_hint => 'དགེ་རྒན་གྱིས་གསུངས་པའི་གྲངས་ཀ་བྲིས་རོགས།';
 
   @override
-  String get refuge_kept_on_phone => 'Your counts stay on this phone.';
+  String get refuge_kept_on_phone => 'གྲངས་ཀ་ཁ་པར་འདིའི་ནང་ཉར་ཡོད།';
 
   @override
-  String get refuge_start => 'Start counting';
+  String get refuge_start => 'གྲངས་ཀ་འགོ་འཛུགས།';
 
   @override
   String refuge_count_line(String total, String goal) {
-    return 'today, $total / $goal in all';
+    return 'དེ་རིང་། ཁྱོན་བསྡོམས་ $total / $goal';
   }
 
   @override
-  String get refuge_tap_after_round => 'Tap after each round';
+  String get refuge_tap_after_round => 'ཐེངས་རེའི་རྗེས་སུ་མནན།';
 
   @override
-  String get refuge_tap_anywhere => 'Tap anywhere to count';
+  String get refuge_tap_anywhere => 'གྲངས་ཀ་རྒྱག་པར་གང་དུའང་མནན་ཆོག';
 
   @override
   String refuge_malas_done(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count malas done',
-      one: '1 mala done',
+      other: 'ཕྲེང་བ་ $count ཚར་སོང་།',
     );
     return '$_temp0';
   }
 
   @override
   String refuge_count_one(String count) {
-    return 'Count one round. $count today';
+    return 'ཐེངས་གཅིག་གྲངས་ཀ་རྒྱོབ། དེ་རིང་ $count';
   }
 
   @override
-  String get refuge_bell_at_mala => 'Bell at 108';
+  String get refuge_bell_at_mala => '108 ལ་དྲིལ་བུ་གྲགས།';
 
   @override
-  String get hands_free => 'Hands-free';
+  String get hands_free => 'ལག་པ་མ་དགོས་པ།';
 
   @override
   String get hands_free_intro =>
-      'Each round counts by itself. You don\'t need to touch the phone.';
+      'ཐེངས་རེ་རེ་རང་འགུལ་གྱིས་གྲངས་ཀ་རྒྱག ཁ་པར་ལ་ཐུག་མི་དགོས།';
 
   @override
-  String get hands_free_sound => 'What you hear';
+  String get hands_free_sound => 'གོ་རྒྱུའི་སྒྲ།';
 
   @override
-  String get hands_free_chanting => 'Chanting';
+  String get hands_free_chanting => 'འདོན་དབྱངས།';
 
   @override
-  String get hands_free_bell => 'Bell only';
+  String get hands_free_bell => 'དྲིལ་བུ་ཁོ་ན།';
 
   @override
   String get hands_free_chanting_soon =>
-      'Chanting comes when the recording is ready.';
+      'སྒྲ་འཇུག་གྲ་སྒྲིག་བྱུང་རྗེས་འདོན་དབྱངས་ཡོང་།';
 
   @override
-  String get hands_free_recite => 'Recite';
+  String get hands_free_recite => 'འདོན།';
 
   @override
-  String get hands_free_recite_hint => 'Time for the prayer';
+  String get hands_free_recite_hint => 'འདོན་པའི་དུས་ཚོད།';
 
   @override
   String hands_free_seconds(int count) {
-    return '$count s';
+    return 'སྐར་ཆ་ $count';
   }
 
   @override
   String hands_free_less_time(String part) {
-    return '$part: less time';
+    return '$part དུས་ཚོད་ཉུང་དུ།';
   }
 
   @override
   String hands_free_more_time(String part) {
-    return '$part: more time';
+    return '$part དུས་ཚོད་མང་དུ།';
   }
 
   @override
-  String get hands_free_stop_after => 'Stop after';
+  String get hands_free_stop_after => 'མཚམས་འཇོག་ས།';
 
   @override
-  String get hands_free_no_end => 'I stop it';
+  String get hands_free_no_end => 'རང་གིས་མཚམས་འཇོག';
 
   @override
   String hands_free_all_take(String rounds, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$rounds rounds take about $count minutes',
-      one: '$rounds rounds take about 1 minute',
+      other: 'ཐེངས་ $rounds ལ་སྐར་མ་ $count ཙམ་འགོར།',
     );
     return '$_temp0';
   }
 
   @override
   String hands_free_one_takes(int count) {
-    return 'One round takes $count seconds';
+    return 'ཐེངས་གཅིག་ལ་སྐར་ཆ་ $count འགོར།';
   }
 
   @override
-  String get hands_free_start => 'Start';
+  String get hands_free_start => 'འགོ་འཛུགས།';
 
   @override
-  String get hands_free_start_now => 'Start now';
+  String get hands_free_start_now => 'ད་ལྟ་འགོ་འཛུགས།';
 
   @override
-  String get hands_free_ready => 'Get ready';
+  String get hands_free_ready => 'གྲ་སྒྲིག་བྱོས།';
 
   @override
-  String get hands_free_ready_hint => 'Put the phone where you can hear it';
+  String get hands_free_ready_hint => 'སྒྲ་གོ་ས་ཞིག་ཏུ་ཁ་པར་ཞོག';
 
   @override
-  String get hands_free_seconds_unit => 'seconds';
+  String get hands_free_seconds_unit => 'སྐར་ཆ།';
 
   @override
   String hands_free_next_part(String part, int count) {
-    return '$part in $count';
+    return 'སྐར་ཆ་ $count རྗེས། $part';
   }
 
   @override
   String hands_free_next_round(int count) {
-    return 'Next round in $count';
+    return 'སྐར་ཆ་ $count རྗེས་ཐེངས་རྗེས་མ།';
   }
 
   @override
@@ -6432,285 +6429,307 @@ class AppLocalizationsBo extends AppLocalizations {
   }
 
   @override
-  String get hands_free_rounds_unit => 'rounds';
+  String get hands_free_rounds_unit => 'ཐེངས།';
 
   @override
-  String get hands_free_rounds_done => 'rounds done';
+  String get hands_free_rounds_done => 'ཐེངས་ཚར་སོང་།';
 
   @override
-  String get hands_free_paused_hint => 'The round goes on from here';
+  String get hands_free_paused_hint => 'ཐེངས་འདི་འདི་ནས་མུ་མཐུད་ཡོང་།';
 
   @override
-  String get hands_free_rounds_title => 'Rounds';
+  String get hands_free_rounds_title => 'ཐེངས་གྲངས།';
 
   @override
-  String get hands_free_fewer_rounds => 'One round less';
+  String get hands_free_fewer_rounds => 'ཐེངས་གཅིག་ཉུང་དུ།';
 
   @override
-  String get hands_free_more_rounds => 'One round more';
+  String get hands_free_more_rounds => 'ཐེངས་གཅིག་མང་དུ།';
 
   @override
   String hands_free_total(String today, String total, String goal) {
-    return '$today today, $total / $goal in all';
+    return 'དེ་རིང་ $today ཁྱོན་བསྡོམས་ $total / $goal';
   }
 
   @override
-  String get hands_free_rest => 'Rest for a moment';
+  String get hands_free_rest => 'ཏོག་ཙམ་ངལ་གསོས།';
 
   @override
   String hands_free_again(String count) {
-    return '$count more';
+    return 'ད་དུང་ $count';
   }
 
   @override
-  String get hands_free_dedicate => 'Dedicate';
+  String get hands_free_dedicate => 'བསྔོ་བ།';
 
   @override
-  String get refuge_hands_free_act => 'Prostrate';
+  String get refuge_hands_free_act => 'ཕྱག་འཚལ།';
 
   @override
-  String get refuge_hands_free_act_hint => 'Time to bow down and stand up';
+  String get refuge_hands_free_act_hint => 'ཕྱག་འཚལ་ནས་ཡར་ལངས་པའི་དུས་ཚོད།';
 
   @override
   String get refuge_hands_free_sound_hint =>
-      'A bell starts each round, and a click tells you to prostrate.';
+      'དྲིལ་བུས་ཐེངས་རེ་འགོ་འཛུགས། ཏག་སྒྲ་གྲགས་དུས་ཕྱག་འཚལ།';
 
   @override
-  String get refuge_finish => 'Finish';
+  String get refuge_finish => 'མཇུག་སྒྲིལ།';
 
   @override
   String get refuge_add_subtitle =>
-      'For rounds you counted on a mala or away from your phone.';
+      'ཕྲེང་བའམ་ཁ་པར་མ་སྤྱད་པར་བགྲངས་པ་རྣམས་སྣོན་པར།';
 
   @override
-  String get refuge_add_question => 'How many?';
+  String get refuge_add_question => 'ག་ཚོད།';
 
   @override
   String refuge_new_total(String total, String goal) {
-    return 'New total: $total / $goal';
+    return 'ཁྱོན་བསྡོམས་གསར་པ། $total / $goal';
   }
 
   @override
   String refuge_add_amount(String count) {
-    return 'Add $count';
+    return '$count སྣོན།';
   }
 
   @override
-  String get refuge_enter_number => 'Enter a number';
+  String get refuge_enter_number => 'གྲངས་ཀ་འབྲི་རོགས།';
 
   @override
   String refuge_added(String count) {
-    return '$count added';
+    return '$count བསྣན་ཟིན།';
   }
 
   @override
-  String get refuge_today_label => 'today';
+  String get refuge_today_label => 'དེ་རིང་།';
 
   @override
   String refuge_to_go(String count) {
-    return '$count to go';
+    return 'ད་དུང་ $count ལྷག་ཡོད།';
   }
 
   @override
-  String get refuge_complete => 'Complete';
+  String get refuge_complete => 'ཚར་སོང་།';
 
   @override
-  String get refuge_keep_counting => 'Keep counting';
+  String get refuge_keep_counting => 'གྲངས་ཀ་མུ་མཐུད།';
 
   @override
-  String get vajrasattva_title => 'Vajrasattva';
+  String get bodhicitta_title => 'བྱང་ཆུབ་ཏུ་སེམས་བསྐྱེད་པ།';
 
   @override
-  String get vajrasattva_so_far => 'How many long mantras so far?';
+  String get bodhicitta_short_title => 'སེམས་བསྐྱེད།';
 
   @override
-  String get vajrasattva_begin_mantra => 'Begin the mantra';
+  String get bodhicitta_immeasurables => 'ཚད་མེད་བཞི།';
 
   @override
-  String get vajrasattva_tap_after => 'Tap after each mantra';
+  String get bodhicitta_begin => 'ཚིགས་བཅད་འདོན་འགོ་འཛུགས།';
+
+  @override
+  String get bodhicitta_tap_after => 'ཚིགས་བཅད་རེའི་རྗེས་སུ་མནན།';
+
+  @override
+  String bodhicitta_count_one(String count) {
+    return 'ཚིགས་བཅད་གཅིག་གྲངས་ཀ་རྒྱོབ། དེ་རིང་ $count';
+  }
+
+  @override
+  String get bodhicitta_hands_free_sound_hint =>
+      'ཚིགས་བཅད་རེ་དྲིལ་བུས་འགོ་འཛུགས།';
+
+  @override
+  String get vajrasattva_title => 'རྡོ་རྗེ་སེམས་དཔའ།';
+
+  @override
+  String get vajrasattva_so_far => 'ད་བར་ཡིག་བརྒྱ་ག་ཚོད་བསགས་ཡོད།';
+
+  @override
+  String get vajrasattva_begin_mantra => 'སྔགས་འདོན་འགོ་འཛུགས།';
+
+  @override
+  String get vajrasattva_tap_after => 'སྔགས་རེའི་རྗེས་སུ་མནན།';
 
   @override
   String vajrasattva_count_one(String count) {
-    return 'Count one mantra. $count today';
+    return 'སྔགས་གཅིག་གྲངས་ཀ་རྒྱོབ། དེ་རིང་ $count';
   }
 
   @override
-  String get vajrasattva_larger_text => 'Larger text';
+  String get vajrasattva_larger_text => 'ཡི་གེ་ཆེ་རུ་གཏོང་།';
 
   @override
   String get vajrasattva_add_subtitle =>
-      'For mantras counted on a mala, 108 a round.';
+      'ཕྲེང་བས་བགྲངས་པའི་སྔགས་སྣོན་པར། ཕྲེང་བ་རེར་ 108 ཡིན།';
 
   @override
-  String get vajrasattva_confess => 'Confess';
+  String get vajrasattva_confess => 'བཤགས་པ།';
 
   @override
-  String get vajrasattva_purified => 'Purified';
+  String get vajrasattva_purified => 'སྡིག་སྒྲིབ་དག་པ།';
 
   @override
   String get vajrasattva_recite_short =>
-      'You and all beings become Vajrasattva. Recite a few times:';
+      'རང་དང་སེམས་ཅན་ཐམས་ཅད་རྡོ་རྗེ་སེམས་དཔར་གྱུར། ཐེངས་ཁ་ཤས་འདོན།';
 
   @override
-  String get mandala_title => 'Mandala offering';
+  String get mandala_title => 'མཎྜལ་འབུལ་བ།';
 
   @override
-  String get mandala_short_title => 'Mandala';
+  String get mandala_short_title => 'མཎྜལ།';
 
   @override
   String get mandala_plate =>
-      'The offering plate from above, with seven numbered heaps';
+      'སྟེང་ནས་མཐོང་བའི་མཎྜལ་གྱི་གཞོང་པ། ཚོམ་བུ་བདུན་ལ་ཨང་རྟགས་ཡོད།';
 
   @override
   String get mandala_heaps =>
-      '1 Mount Meru, 2 to 5 the four continents, 6 the sun, 7 the moon';
+      '1 རི་རྒྱལ་ལྷུན་པོ། 2 ནས་ 5 གླིང་བཞི། 6 ཉི་མ། 7 ཟླ་བ།';
 
   @override
-  String get mandala_begin => 'Begin offering';
+  String get mandala_begin => 'འབུལ་འགོ་འཛུགས།';
 
   @override
-  String get mandala_tap_after => 'Tap after each offering';
+  String get mandala_tap_after => 'ཕུལ་རེའི་རྗེས་སུ་མནན།';
 
   @override
   String mandala_count_one(String count) {
-    return 'Count one offering. $count today';
+    return 'མཎྜལ་གཅིག་གྲངས་ཀ་རྒྱོབ། དེ་རིང་ $count';
   }
 
   @override
   String get mandala_add_subtitle =>
-      'For offerings you counted on a mala or away from your phone.';
+      'ཕྲེང་བའམ་ཁ་པར་མ་སྤྱད་པར་བགྲངས་པའི་མཎྜལ་སྣོན་པར།';
 
   @override
   String get mandala_hands_free_intro =>
-      'Each round counts by itself. Both hands stay free for the plate.';
+      'ཐེངས་རེ་རེ་རང་འགུལ་གྱིས་གྲངས་ཀ་རྒྱག ལག་པ་གཉིས་ཀ་གཞོང་པའི་ཆེད་དུ་ཁོམ་ཡོང་།';
 
   @override
-  String get mandala_hands_free_offer => 'Offer';
+  String get mandala_hands_free_offer => 'འབུལ།';
 
   @override
-  String get mandala_hands_free_offer_hint => 'Recite and place the heaps';
+  String get mandala_hands_free_offer_hint => 'འདོན་བཞིན་ཚོམ་བུ་བཀོད།';
 
   @override
-  String get mandala_hands_free_clear => 'Clear';
+  String get mandala_hands_free_clear => 'ཕྱིས།';
 
   @override
-  String get mandala_hands_free_clear_hint => 'Wipe the plate clean';
+  String get mandala_hands_free_clear_hint => 'གཞོང་པ་གཙང་མར་ཕྱིས།';
 
   @override
-  String get mandala_hands_free_clear_now => 'Clear the plate';
+  String get mandala_hands_free_clear_now => 'གཞོང་པ་ཕྱིས།';
 
   @override
   String get mandala_hands_free_sound_hint =>
-      'A bell starts each round, and a click tells you to clear the plate.';
+      'དྲིལ་བུས་ཐེངས་རེ་འགོ་འཛུགས། ཏག་སྒྲ་གྲགས་དུས་གཞོང་པ་ཕྱིས།';
 
   @override
-  String get guru_yoga_title => 'Guru yoga';
+  String get guru_yoga_title => 'བླ་མའི་རྣལ་འབྱོར།';
 
   @override
-  String get guru_yoga_so_far => 'How many mantras so far?';
+  String get guru_yoga_so_far => 'ད་བར་སྔགས་ག་ཚོད་བསགས་ཡོད།';
 
   @override
-  String get guru_yoga_see => 'See';
+  String get guru_yoga_see => 'དམིགས་པ།';
 
   @override
-  String get guru_yoga_see_hint => 'The master sits above your head.';
+  String get guru_yoga_see_hint => 'བླ་མ་རང་གི་སྤྱི་བོའི་སྟེང་དུ་བཞུགས།';
 
   @override
-  String get guru_yoga_invite => 'Invite';
+  String get guru_yoga_invite => 'སྤྱན་འདྲེན།';
 
   @override
-  String get guru_yoga_invite_hint => 'Recite the seven lines 3 or 7 times.';
+  String get guru_yoga_invite_hint =>
+      'ཚིག་བདུན་གསོལ་འདེབས་ཐེངས་ 3 ཡང་ན་ 7 འདོན།';
 
   @override
-  String get guru_yoga_offer => 'Offer';
+  String get guru_yoga_offer => 'འབུལ།';
 
   @override
-  String get guru_yoga_offer_hint => 'The seven branches.';
+  String get guru_yoga_offer_hint => 'ཡན་ལག་བདུན་པ།';
 
   @override
-  String get guru_yoga_pray => 'Pray';
+  String get guru_yoga_pray => 'གསོལ་བ་འདེབས།';
 
   @override
-  String get guru_yoga_pray_hint => 'Let light and nectar flow into you.';
+  String get guru_yoga_pray_hint => 'འོད་ཟེར་དང་བདུད་རྩི་རང་ལ་བབས་པར་མོས།';
 
   @override
-  String get guru_yoga_receive => 'Receive';
+  String get guru_yoga_receive => 'དབང་བཞི་ལེན།';
 
   @override
-  String get guru_yoga_receive_hint =>
-      'Three lights come from the master to you.';
+  String get guru_yoga_receive_hint => 'བླ་མ་ལས་འོད་ཟེར་གསུམ་རང་ལ་འཕྲོ།';
 
   @override
-  String get guru_yoga_forehead => 'Forehead';
+  String get guru_yoga_forehead => 'དཔྲལ་བ།';
 
   @override
-  String get guru_yoga_throat => 'Throat';
+  String get guru_yoga_throat => 'མགྲིན་པ།';
 
   @override
-  String get guru_yoga_heart => 'Heart';
+  String get guru_yoga_heart => 'ཐུགས་ཀ';
 
   @override
-  String get guru_yoga_picture =>
-      'The master with his consort, from the painting';
+  String get guru_yoga_picture => 'ཐང་ཀའི་ནང་གི་བླ་མ་ཡབ་ཡུམ།';
 
   @override
-  String get guru_yoga_next => 'Next';
+  String get guru_yoga_next => 'རྗེས་མ།';
 
   @override
-  String get guru_yoga_to_mantra => 'Go to the mantra';
+  String get guru_yoga_to_mantra => 'སྔགས་སུ་སྐྱོད།';
 
   @override
-  String get guru_yoga_recite_mantra => 'Recite the mantra';
+  String get guru_yoga_recite_mantra => 'སྔགས་འདོན།';
 
   @override
-  String get guru_yoga_one_mantra => '1 mantra';
+  String get guru_yoga_one_mantra => 'སྔགས་ 1';
 
   @override
-  String get guru_yoga_tap_counts => 'One tap counts';
+  String get guru_yoga_tap_counts => 'ཐེངས་གཅིག་མནན་ན་བགྲང་རྒྱུ།';
 
   @override
-  String get guru_yoga_tap_after_mala => 'Tap after each mala';
+  String get guru_yoga_tap_after_mala => 'ཕྲེང་བ་རེའི་རྗེས་སུ་མནན།';
 
   @override
-  String get guru_yoga_mantras => 'Mantras';
+  String get guru_yoga_mantras => 'སྔགས།';
 
   @override
-  String get guru_yoga_fewer_mantras => 'One mantra less';
+  String get guru_yoga_fewer_mantras => 'སྔགས་གཅིག་ཉུང་དུ།';
 
   @override
-  String get guru_yoga_more_mantras => 'One mantra more';
+  String get guru_yoga_more_mantras => 'སྔགས་གཅིག་མང་དུ།';
 
   @override
-  String get guru_yoga_mantras_done => 'mantras done';
+  String get guru_yoga_mantras_done => 'སྔགས་ཚར་སོང་།';
 
   @override
   String get guru_yoga_add_subtitle =>
-      'For mantras you counted on a mala or away from your phone.';
+      'ཕྲེང་བའམ་ཁ་པར་མ་སྤྱད་པར་བགྲངས་པའི་སྔགས་སྣོན་པར།';
 
   @override
   String get guru_yoga_hands_free_intro =>
-      'Recite along with a steady beat. Each mantra counts by itself.';
+      'བརྡ་སྒྲ་སྙོམས་པོ་དང་བསྟུན་ནས་འདོན། སྔགས་རེ་རེ་རང་འགུལ་གྱིས་གྲངས་ཀ་རྒྱག';
 
   @override
-  String get guru_yoga_hands_free_pace => 'Pace';
+  String get guru_yoga_hands_free_pace => 'མགྱོགས་ཚད།';
 
   @override
-  String get guru_yoga_hands_free_pace_hint => 'Time for one mantra';
+  String get guru_yoga_hands_free_pace_hint => 'སྔགས་གཅིག་གི་དུས་ཚོད།';
 
   @override
   String get guru_yoga_hands_free_sound_hint =>
-      'A click starts each mantra, and a bell each mala.';
+      'སྔགས་རེར་ཏག་སྒྲ་དང་། ཕྲེང་བ་རེར་དྲིལ་བུ་གྲགས།';
 
   @override
-  String get guru_yoga_paused_hint => 'The mala goes on from here';
+  String get guru_yoga_paused_hint => 'ཕྲེང་བ་འདི་ནས་མུ་མཐུད་ཡོང་།';
 
   @override
   String guru_yoga_malas(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count malas',
-      one: '1 mala',
+      other: 'ཕྲེང་བ་ $count',
     );
     return '$_temp0';
   }
@@ -6720,25 +6739,24 @@ class AppLocalizationsBo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count more malas',
-      one: '1 more mala',
+      other: 'ད་དུང་ཕྲེང་བ་ $count',
     );
     return '$_temp0';
   }
 
   @override
   String guru_yoga_mala(int number) {
-    return 'Mala $number';
+    return 'ཕྲེང་བ་ $number';
   }
 
   @override
   String guru_yoga_mala_of(int number, int count) {
-    return 'Mala $number / $count';
+    return 'ཕྲེང་བ་ $number / $count';
   }
 
   @override
   String guru_yoga_count(String amount, String count) {
-    return 'Count $amount. $count today';
+    return '$amount གྲངས་ཀ་རྒྱོབ། དེ་རིང་ $count';
   }
 
   @override
@@ -6746,36 +6764,75 @@ class AppLocalizationsBo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'About $count minutes for $malas',
-      one: 'About 1 minute for $malas',
+      other: '$malas ལ་སྐར་མ་ $count ཙམ་འགོར།',
     );
     return '$_temp0';
   }
 
   @override
   String get guru_yoga_hands_free_voice_hint =>
-      'The voice repeats the mantra, and a bell starts each mala.';
+      'སྐད་ཀྱིས་སྔགས་བསྐྱར་ནས་འདོན། ཕྲེང་བ་རེ་དྲིལ་བུས་འགོ་འཛུགས།';
 
   @override
-  String get practice_voice_on => 'Turn the chanting on';
+  String get practice_voice_on => 'འདོན་དབྱངས་ཁ་ཕྱེ།';
 
   @override
-  String get practice_voice_off => 'Turn the chanting off';
+  String get practice_voice_off => 'འདོན་དབྱངས་ཁ་རྒྱོབ།';
 
   @override
-  String get practice_voice_speed => 'Speed';
+  String get practice_voice_speed => 'མྱུར་ཚད།';
 
   @override
-  String get practice_voice_speed_hint => 'How fast the voice recites';
+  String get practice_voice_speed_hint => 'འདོན་པའི་མགྱོགས་ཚད།';
 
   @override
-  String get practice_voice_slower => 'Slower';
+  String get practice_voice_slower => 'དལ་དུ།';
 
   @override
-  String get practice_voice_faster => 'Faster';
+  String get practice_voice_faster => 'མགྱོགས་སུ།';
 
   @override
   String practice_voice_speed_value(String speed) {
     return '$speed×';
   }
+
+  @override
+  String practice_path_number(String number, String count) {
+    return 'ཉམས་ལེན་ $number / $count';
+  }
+
+  @override
+  String get practice_path_ready => 'འགོ་འཛུགས་ཆོག';
+
+  @override
+  String practice_path_opens_after(String practice) {
+    return 'རྗེས་སུ་ཁ་ཕྱེ། $practice';
+  }
+
+  @override
+  String practice_path_completed(String count) {
+    return '$count ཚར་སོང་།';
+  }
+
+  @override
+  String get practice_path_step_reached => 'རིམ་པ་འདིར་འབྱོར་སོང་།';
+
+  @override
+  String practice_path_reached(String count) {
+    return '$count ལ་འབྱོར་སོང་།';
+  }
+
+  @override
+  String get practice_path_more => 'སྣོན་པའམ་བཟོ་བཅོས།';
+
+  @override
+  String practice_path_locked_message(String practice) {
+    return 'འདི་ནི་གཤམ་གྱི་ཉམས་ལེན་གྱི་རྗེས་སུ་ཡོང་། $practice དགེ་རྒན་གྱིས་སྔོན་ནས་གནང་ཡོད་ན་ད་ལྟ་ཁ་ཕྱེས་ཆོག';
+  }
+
+  @override
+  String get practice_path_open_now => 'ད་ལྟ་ཁ་ཕྱེ།';
+
+  @override
+  String get practice_path_not_yet => 'ད་དུང་མིན།';
 }
